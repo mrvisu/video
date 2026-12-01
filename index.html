@@ -62,6 +62,23 @@
         *, *::before, *::after { box-sizing: border-box; }
         html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
         .glass { min-width: 0; }
+        #tab-reports, #tab-reports > .flex, #reportPhotographers, #reportHalls { min-width: 0; width: 100%; }
+        #reportPhotographers { align-content: start; grid-template-columns: minmax(0,1fr) !important; }
+        #reportPhotographers > div { display: flex; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; min-width: 0; width: 100%; padding: 1rem; gap: 1rem; border-radius: 1.1rem; overflow: hidden; }
+        #reportPhotographers > div > div:first-child { flex: 1 1 260px; min-width: 0; }
+        #reportPhotographers > div > div:last-child { flex: 2 1 360px; min-width: 0; width: auto; align-items: stretch; }
+        #reportPhotographers > div > div:first-child > div { flex-wrap: wrap; min-width: 0; }
+        #reportPhotographers > div > div:last-child > div { width: 100%; min-width: 0; grid-template-columns: repeat(3,minmax(0,1fr)); }
+        #reportPhotographers span, #reportPhotographers h5 { min-width: 0; overflow-wrap: anywhere; }
+        #tab-reports .grid { min-width: 0; }
+        @media (max-width: 700px) {
+          #reportPhotographers > div { flex-direction: column; align-items: stretch; }
+          #reportPhotographers > div > div:first-child, #reportPhotographers > div > div:last-child { width: 100%; flex-basis: auto; }
+          #reportPhotographers > div > div:last-child > div { grid-template-columns: 1fr; }
+          #tab-reports .flex.justify-between { flex-wrap: wrap; }
+          #tab-reports .flex.items-center.gap-3 { flex-wrap: wrap; }
+          #tab-reports .grid.grid-cols-2.sm\:grid-cols-4 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        }
         input, select, textarea, button { max-width: 100%; }
         img, svg { max-width: 100%; }
         @media (max-width: 640px) {
@@ -75,6 +92,7 @@
             #dailyEntryLog > div { min-width: 0; overflow-wrap: anywhere; }
             #dailyEntryLog h4 { white-space: normal; overflow-wrap: anywhere; }
             #reportPhotographers > div { align-items: stretch; flex-direction: column; gap: .75rem; }
+            #reportPhotographers { grid-template-columns: minmax(0,1fr) !important; }
             #reportPhotographers > div > div:last-child { align-items: stretch; width: 100%; }
             #reportPhotographers > div > div:first-child { min-width: 0; }
             #workGroupPhotographers > div { grid-template-columns: auto minmax(0,1fr); }
@@ -83,6 +101,20 @@
             #tab-reports .grid { min-width: 0; }
             button, a, select { touch-action: manipulation; }
         }
+        /* Premium responsive photographer-stat cards */
+        #reportPhotographers { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:1rem !important; align-items:stretch; }
+        #reportPhotographers > div { display:flex !important; flex-direction:column !important; align-items:stretch !important; justify-content:flex-start !important; min-width:0; width:100%; height:100%; padding:1rem; gap:.85rem; border:1px solid rgba(59,130,246,.32); border-right:3px solid #3b82f6; border-radius:1rem; background:linear-gradient(145deg,rgba(30,41,59,.58),rgba(9,9,11,.9)); box-shadow:0 8px 24px rgba(0,0,0,.18); }
+        #reportPhotographers > div:hover { transform:translateY(-2px); border-color:rgba(96,165,250,.65); box-shadow:0 12px 28px rgba(37,99,235,.12); }
+        #reportPhotographers > div > div:first-child, #reportPhotographers > div > div:last-child { min-width:0; width:100%; flex:initial; align-items:stretch; }
+        #reportPhotographers > div > div:first-child > div:first-child { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; }
+        #reportPhotographers > div > div:first-child > div:nth-child(2) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; }
+        #reportPhotographers > div > div:first-child > div:nth-child(2) span { white-space:normal; text-align:center; line-height:1.35; }
+        #reportPhotographers > div > div:last-child > div:first-child { display:grid; grid-template-columns:1fr; gap:.35rem; }
+        #reportPhotographers > div > div:last-child > div:first-child span { white-space:normal; text-align:right; line-height:1.4; }
+        #reportPhotographers > div > div:last-child > div:last-child { justify-content:flex-start; }
+        #reportPhotographers span, #reportPhotographers h5 { min-width:0; overflow-wrap:anywhere; }
+        @media (max-width:1100px) { #reportPhotographers { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+        @media (max-width:640px) { #reportPhotographers { grid-template-columns:minmax(0,1fr) !important; gap:.75rem !important; } #reportPhotographers > div { padding:.9rem; } }
     </style>
 </head>
 <body class="min-h-screen relative">
@@ -204,6 +236,7 @@
             </div>
             <div class="space-y-4">
                 <div><label class="text-xs text-zinc-400 mb-1 block">تاريخ العمل</label><input type="date" id="workGroupDate" onchange="window.refreshWorkGroupMessagePreview()" class="w-full p-3"></div>
+                <div><label class="text-xs text-zinc-400 mb-1 block">فترة العمل</label><select id="workGroupShift" onchange="window.refreshWorkGroupMessagePreview()" class="w-full p-3"><option value="نهاري">نهاري</option><option value="مسائي">مسائي</option><option value="طوال اليوم">طوال اليوم</option></select></div>
                 <div><label class="text-xs text-zinc-400 mb-1 block">قالب/مكان العمل</label><select id="workGroupHall" onchange="window.refreshWorkGroupMessagePreview()" class="w-full p-3"><option value="">اختيار القاعة من قائمة القاعات</option></select><p class="text-[10px] text-zinc-500 mt-1">يمكن تعديل القاعة لكل مصور من القائمة التالية.</p></div>
                 <div><div class="flex justify-between items-center mb-2"><label class="text-xs text-zinc-400">اختيار المصورين وتحديد قاعة كل مصور</label><button onclick="window.toggleAllWorkGroupPhotogs()" class="text-[10px] text-green-400 hover:text-white">تحديد/إلغاء الكل</button></div><div id="workGroupPhotographers" class="grid grid-cols-2 gap-2"></div></div>
                 <div><label class="text-xs text-zinc-400 mb-1 block">معاينة الرسالة</label><textarea id="workGroupMessagePreview" readonly rows="10" class="w-full p-3 text-xs leading-relaxed"></textarea></div>
@@ -276,6 +309,7 @@
                 <h1 class="text-2xl font-bold mb-1">مرحباً <span id="trackPhotogName" class="text-blue-400"></span></h1>
                 <p class="text-zinc-400 text-sm mb-4">لوحة متابعة الأعمال والحسابات الشخصية</p>
                 <div class="flex flex-wrap justify-center items-center gap-3">
+                    <button id="photogAvailabilityBtn" onclick="window.togglePhotogAvailability()" class="bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs px-4 py-2 rounded-full font-bold">متاح للعمل</button>
                     <button id="btnEnableNotifications" onclick="window.requestPushPermissions()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-xs px-4 py-2 rounded-full transition flex items-center gap-2"><i data-lucide="bell" class="w-3 h-3"></i> تفعيل الإشعارات</button>
                     <div id="headerUpcomingBadge" class="hidden bg-blue-500/20 border border-blue-500/30 text-blue-300 text-xs px-4 py-2 rounded-full transition flex items-center gap-2 font-bold"><i data-lucide="calendar-clock" class="w-4 h-4"></i> لديك <span id="headerUpcomingCount">0</span> أعمال قادمة</div>
                 </div>
@@ -333,49 +367,6 @@
         </div>
     </div>
 
-    <!-- عرض تتبع العميل -->
-    <div id="clientTrackingView" class="hidden min-h-screen p-4 flex flex-col items-center justify-center pb-24">
-        <div class="glass p-6 sm:p-8 w-full max-w-md card-shadow border border-white/10 relative overflow-hidden mb-6">
-            <div class="bg-white/5 p-2 mb-4 rounded-xl text-center text-emerald-400 font-bold text-xs flex items-center justify-center gap-2"><i data-lucide="sparkles" class="w-3 h-3"></i> <span class="dhikr-text transition-opacity duration-500">ألا بذكر الله تطمئن القلوب</span></div>
-            <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-r from-emerald-500 via-blue-500 to-cinema-red"></div>
-            <div class="text-center mb-8">
-                <h2 class="text-2xl font-bold mb-2">تتبع حالة الحجز</h2>
-                <p class="text-zinc-400 text-sm">العميل: <span id="trackClientName" class="font-bold text-white"></span></p>
-            </div>
-
-            <div id="trackClientDetailsSection" class="bg-white/5 p-4 rounded-xl border border-white/10 mb-6 hidden">
-                <h3 class="text-sm font-bold text-zinc-300 mb-2 flex items-center gap-2"><i data-lucide="info" class="text-blue-400 w-4 h-4"></i> تفاصيل الحجز</h3>
-                <p id="trackClientDetailsText" class="text-sm text-zinc-400 whitespace-pre-wrap leading-relaxed"></p>
-            </div>
-
-            <div id="trackClientServicesSection" class="bg-white/5 p-4 rounded-xl border border-white/10 mb-6 hidden">
-                <h3 class="text-sm font-bold text-zinc-300 mb-3 flex items-center gap-2"><i data-lucide="list-checks" class="text-emerald-400 w-4 h-4"></i> الخدمات</h3>
-                <div id="trackClientServicesList" class="space-y-2"></div>
-            </div>
-
-            <div class="bg-white/5 p-4 rounded-xl border border-white/10 mb-6">
-                <div id="trackClientSubtotalSection" class="flex justify-between text-sm mb-2 hidden"><span class="text-zinc-400">الإجمالي قبل الخصم:</span><span class="font-bold text-zinc-300 line-through" id="trackClientSubtotal">0 ج.م</span></div>
-                <div id="trackClientDiscountSection" class="flex justify-between text-sm mb-2 hidden"><span class="text-yellow-400 font-bold">الخصم:</span><span class="font-bold text-yellow-400" id="trackClientDiscount">-0 ج.م</span></div>
-                <div class="flex justify-between text-sm mb-2"><span class="text-zinc-400" id="trackClientTotalLabel">الإجمالي:</span><span class="font-bold text-white" id="trackClientTotal">0 ج.م</span></div>
-                <div class="flex justify-between text-sm mb-2"><span class="text-zinc-400">المدفوع:</span><span class="font-bold text-emerald-400" id="trackClientPaid">0 ج.م</span></div>
-                <div class="flex justify-between text-sm border-t border-white/10 pt-2 mt-2"><span class="text-zinc-400">المتبقي:</span><span class="font-bold text-red-400" id="trackClientBalance">0 ج.م</span></div>
-            </div>
-
-            <h3 class="text-sm font-bold text-zinc-300 mb-4">حالة العمل الحالية:</h3>
-            <div class="relative flex justify-between items-center mb-6">
-                <div class="absolute left-0 right-0 top-1/2 h-1 bg-white/10 -z-10 -translate-y-1/2 rounded"></div>
-                <div id="trackLineProg" class="absolute right-0 top-1/2 h-1 bg-emerald-500 -z-10 -translate-y-1/2 rounded transition-all duration-500" style="width: 0%;"></div>
-                <div class="flex flex-col items-center gap-2 relative z-10 w-1/4"><div id="step-confirmed" class="w-8 h-8 rounded-full bg-zinc-800 border-2 border-zinc-600 flex items-center justify-center text-zinc-400 transition-colors"><i data-lucide="calendar-check" class="w-4 h-4"></i></div><span class="text-[9px] text-center font-bold">تأكيد</span></div>
-                <div class="flex flex-col items-center gap-2 relative z-10 w-1/4"><div id="step-shooting" class="w-8 h-8 rounded-full bg-zinc-800 border-2 border-zinc-600 flex items-center justify-center text-zinc-400 transition-colors"><i data-lucide="video" class="w-4 h-4"></i></div><span class="text-[9px] text-center font-bold">تصوير</span></div>
-                <div class="flex flex-col items-center gap-2 relative z-10 w-1/4"><div id="step-editing" class="w-8 h-8 rounded-full bg-zinc-800 border-2 border-zinc-600 flex items-center justify-center text-zinc-400 transition-colors"><i data-lucide="scissors" class="w-4 h-4"></i></div><span class="text-[9px] text-center font-bold">مونتاج</span></div>
-                <div class="flex flex-col items-center gap-2 relative z-10 w-1/4"><div id="step-ready" class="w-8 h-8 rounded-full bg-zinc-800 border-2 border-zinc-600 flex items-center justify-center text-zinc-400 transition-colors"><i data-lucide="package-check" class="w-4 h-4"></i></div><span class="text-[9px] text-center font-bold">جاهز</span></div>
-            </div>
-
-            <div id="trackClientMessage" class="text-center p-3 rounded-lg text-sm font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">جاري مراجعة البيانات...</div>
-            <div id="trackNoBooking" class="hidden text-center mt-8"><i data-lucide="search-x" class="w-12 h-12 text-zinc-600 mx-auto mb-2"></i><p class="text-zinc-400">عذراً، لم نتمكن من العثور على حجوزات.</p></div>
-        </div>
-    </div>
-
     <!-- الإدارة الرئيسية -->
     <div id="mainContent" class="hidden">
         <nav class="sticky top-0 z-50 glass m-4 mb-8 flex flex-col sm:flex-row items-center justify-between px-4 sm:px-8 py-4 gap-4">
@@ -385,6 +376,7 @@
                 <button onclick="window.showTab('bookings')" class="hover:text-red-500 transition-all flex items-center gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap"><i data-lucide="calendar-plus" class="w-4 h-4"></i> الحجوزات</button>
                 <button onclick="window.showTab('inventory')" class="hover:text-red-500 transition-all flex items-center gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap"><i data-lucide="badge-dollar-sign" class="w-4 h-4"></i> اليومية</button>
                 <button onclick="window.showTab('reports')" class="hover:text-red-500 transition-all flex items-center gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap"><i data-lucide="pie-chart" class="w-4 h-4"></i> التقارير</button>
+                <button onclick="window.showTab('upcoming')" class="hover:text-yellow-400 transition-all flex items-center gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap"><i data-lucide="calendar-clock" class="w-4 h-4"></i> أعمال المصورين</button>
                 <button onclick="window.openWorkGroupWhatsApp()" class="text-green-400 hover:text-white transition-all flex items-center gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap"><i data-lucide="users-round" class="w-4 h-4"></i> جروب العمل</button>
             </div>
             <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
@@ -563,6 +555,22 @@
                 </div>
             </div>
             
+            <section id="tab-upcoming" class="hidden space-y-6 animate-in fade-in duration-300">
+                <div class="glass p-5 sm:p-7 border border-yellow-500/20">
+                    <h3 class="text-xl font-bold text-yellow-300 flex items-center gap-2 mb-2"><i data-lucide="calendar-clock"></i> تخطيط الأعمال القادمة</h3>
+                    <p class="text-xs text-zinc-400 mb-5">اختر تاريخ العمل والمصورين. سيظهر التكليف تلقائياً في رابط كل مصور.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                        <div><label class="text-xs text-zinc-400 block mb-1">التاريخ</label><input type="date" id="adminUpcomingDate" class="w-full p-3"></div>
+                        <div><label class="text-xs text-zinc-400 block mb-1">مكان العمل / القاعة</label><select id="adminUpcomingPlace" class="w-full p-3"><option value="">اختر القاعة</option></select><input type="text" id="adminUpcomingCustomPlace" class="w-full p-3 mt-2" placeholder="أو اكتب مكانًا آخر"></div>
+                        <div><label class="text-xs text-zinc-400 block mb-1">الفترة</label><select id="adminUpcomingShift" class="w-full p-3"><option value="نهاري">نهاري</option><option value="مسائي">مسائي</option><option value="طوال اليوم">طوال اليوم</option></select><label class="text-xs text-zinc-400 block mt-2 mb-1">تفاصيل إضافية</label><input type="text" id="adminUpcomingNote" class="w-full p-3" placeholder="ملاحظات اختيارية"></div>
+                    </div>
+                    <div class="flex justify-between items-center mb-2"><label class="text-sm font-bold text-white">تعيين المصورين</label><button onclick="window.toggleAdminUpcomingPhotogs()" class="text-xs text-blue-300">تحديد / إلغاء الكل</button></div>
+                    <div id="adminUpcomingPhotogs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mb-4"></div>
+                    <button onclick="window.saveUpcomingAssignment()" class="btn-grad px-6 py-3 rounded-xl font-bold flex items-center gap-2"><i data-lucide="user-round-plus"></i> حفظ وإضافة للأعمال القادمة</button>
+                </div>
+                <div class="glass p-5 sm:p-7"><div class="flex items-center justify-between mb-4"><h3 class="font-bold text-white">جدول التكليفات</h3><button onclick="window.openWorkGroupWhatsApp()" class="bg-green-600/20 text-green-300 px-3 py-2 rounded-lg text-xs font-bold">إنشاء رسالة مجموعة العمل</button></div><div id="adminUpcomingList" class="space-y-3"></div></div>
+            </section>
+
             <div id="tab-reports" class="hidden flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-300">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="glass p-4 sm:p-5 border border-emerald-500/20 rounded-2xl flex flex-col xl:flex-row justify-between items-start xl:items-center transition-all hover:border-emerald-500/40 gap-4">
@@ -576,8 +584,8 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-                    <div class="glass p-4 sm:p-6 border-t-4 border-blue-500 flex flex-col h-full max-h-[80vh]">
+                <div class="flex flex-col gap-6 sm:gap-8 min-w-0">
+                    <div class="glass p-4 sm:p-6 border-t-4 border-blue-500 flex flex-col min-w-0">
                         <div class="flex justify-between items-start sm:items-center mb-4 sm:mb-6 border-b border-white/10 pb-3 sm:pb-4 gap-2 flex-col sm:flex-row">
                             <div class="flex items-center gap-3">
                                 <h4 class="text-base sm:text-lg font-bold flex items-center gap-2"><i data-lucide="users" class="text-blue-400 w-4 h-4 sm:w-5 sm:h-5"></i> إحصائيات المصورين</h4>
@@ -590,10 +598,10 @@
                                 <span id="reportTotalWages" class="font-bold text-red-400 text-xs sm:text-sm">0</span>
                             </div>
                         </div>
-                        <div id="reportPhotographers" class="grid grid-cols-1 xl:grid-cols-2 gap-3 overflow-y-auto flex-grow pr-1"></div>
+                        <div id="reportPhotographers" class="grid grid-cols-1 gap-3 w-full min-w-0"></div>
                     </div>
                     
-                    <div class="glass p-4 sm:p-6 border-t-4 border-emerald-500 flex flex-col h-full max-h-[80vh]">
+                    <div class="glass p-4 sm:p-6 border-t-4 border-emerald-500 flex flex-col min-w-0">
                         <div class="flex justify-between items-center mb-4 sm:mb-6 border-b border-white/10 pb-3 sm:pb-4">
                             <h4 class="text-base sm:text-lg font-bold flex items-center gap-2"><i data-lucide="building-2" class="text-emerald-400 w-4 h-4 sm:w-5 sm:h-5"></i> إحصائيات القاعات والسجلات</h4>
                             <div class="text-left">
@@ -601,7 +609,7 @@
                                 <span id="reportNetProfit" class="font-bold text-emerald-400 text-xs sm:text-sm">0</span>
                             </div>
                         </div>
-                        <div id="reportHalls" class="space-y-3 overflow-y-auto flex-grow pr-1"></div>
+                        <div id="reportHalls" class="space-y-3 w-full min-w-0"></div>
                     </div>
                 </div>
             </div>
@@ -663,7 +671,7 @@
 
     <script>
         const el = id => document.getElementById(id);
-        var defaultState = { isLoggedIn: false, activeMonth: new Date().toISOString().slice(0, 7), bookings: [], dailyEntries: [], finances: { revenue: 0, expenses: 0 }, selectedServices: [], services: [{ id: 1, name: 'جلسة تصوير', price: 1000 }, { id: 2, name: 'مونتاج فيديو', price: 2500 }, { id: 3, name: 'مكياج', price: 800 }, { id: 4, name: 'طباعة', price: 400 }], templates: [{ id: 1, name: 'قاعة 1', price: 150 }, { id: 2, name: 'شغل الشارع', price: 300 }], photographers: [ { id: 1, name: 'أحمد', fee: 300, phone: '', token: null, isOnline: false, photoUrl: '' }, { id: 2, name: 'سارة', fee: 400, phone: '', token: null, isOnline: false, photoUrl: '' }, { id: 3, name: 'محمد', fee: 350, phone: '', token: null, isOnline: false, photoUrl: '' }, { id: 4, name: 'محمود المراكبى', fee: 400, phone: '', token: null, isOnline: false, photoUrl: '' } ] };
+        var defaultState = { isLoggedIn: false, activeMonth: new Date().toISOString().slice(0, 7), bookings: [], dailyEntries: [], upcomingJobs: [], finances: { revenue: 0, expenses: 0 }, selectedServices: [], services: [{ id: 1, name: 'جلسة تصوير', price: 1000 }, { id: 2, name: 'مونتاج فيديو', price: 2500 }, { id: 3, name: 'مكياج', price: 800 }, { id: 4, name: 'طباعة', price: 400 }], templates: [{ id: 1, name: 'قاعة 1', price: 150 }, { id: 2, name: 'شغل الشارع', price: 300 }], photographers: [ { id: 1, name: 'أحمد', fee: 300, phone: '', token: null, isOnline: false, photoUrl: '' }, { id: 2, name: 'سارة', fee: 400, phone: '', token: null, isOnline: false, photoUrl: '' }, { id: 3, name: 'محمد', fee: 350, phone: '', token: null, isOnline: false, photoUrl: '' }, { id: 4, name: 'محمود المراكبى', fee: 400, phone: '', token: null, isOnline: false, photoUrl: '' } ] };
         var state = JSON.parse(JSON.stringify(defaultState));
         var currentWhatsAppBookingId = null, currentEditBookingId = null, currentEditEntryId = null, currentCalMonth = new Date().getMonth(), currentCalYear = new Date().getFullYear(), isAppBooted = false, selectedCalendarDate = '';
         
@@ -1422,7 +1430,7 @@
                 
                 if(mL) mL.innerHTML += `<div class="flex flex-col gap-2 bg-black/30 p-3 rounded-lg border border-white/5 mb-2"><div class="flex gap-2 items-center"><input type="text" value="${p.name}" onchange="state.photographers[${i}].name=this.value;window.saveState();window.renderPhotographers();" class="flex-grow p-2 text-xs font-bold bg-white/5 border border-white/10 focus:border-blue-500 rounded-lg outline-none transition"><input type="number" value="${p.fee}" onchange="state.photographers[${i}].fee=parseFloat(this.value);window.saveState();window.renderPhotographers();" class="w-20 p-2 text-xs text-center font-bold bg-white/5 border border-white/10 focus:border-blue-500 rounded-lg outline-none transition" placeholder="الأجر"><button onclick="window.deletePhotographer(${i})" class="text-red-400 hover:text-white bg-red-500/10 hover:bg-red-500 transition p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div><div class="flex gap-2 items-center"><input type="tel" value="${p.phone || ''}" dir="ltr" placeholder="رقم واتساب المصور" onchange="state.photographers[${i}].phone=this.value.trim();window.saveState();window.renderPhotographers();" class="flex-grow p-2 text-xs bg-white/5 border border-white/10 focus:border-green-500 rounded-lg outline-none transition"><button onclick="event.stopPropagation();window.sendPhotogWhatsApp('${p.name.replace(/'/g, "\\'")}')" class="bg-green-500/10 text-green-400 hover:bg-green-500 hover:text-white border border-green-500/30 p-2 rounded-lg transition" title="إرسال تفاصيل للمصور عبر واتساب"><i data-lucide="message-circle" class="w-4 h-4"></i></button></div></div>`;
                 
-                rH += `<div onclick="window.showPhotogDetails('${p.name}')" class="cursor-pointer glass p-4 rounded-xl border-r-4 border-blue-500 hover:bg-white/5 transition flex items-center justify-between"><div><div class="flex items-center gap-2 mb-1"><h5 class="font-bold text-white text-sm">${p.name}</h5><div class="flex items-center mr-2">${oB}</div><button onclick="event.stopPropagation(); window.copyPhotogLink('${p.name}')" class="text-zinc-500 hover:text-blue-400 transition mr-2" title="نسخ رابط لوحة المصور"><i data-lucide="link" class="w-3 h-3"></i></button><button onclick="event.stopPropagation(); window.sendPhotogWhatsApp('${p.name.replace(/'/g, "\\'")}')" class="text-green-400 hover:text-white transition mr-1" title="إرسال تفاصيل عبر واتساب"><i data-lucide="message-circle" class="w-4 h-4"></i></button></div><div class="flex gap-2 mt-2 mb-1.5"><span class="text-[10px] text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-lg font-bold" title="أيام مستحقة غير مصفاة">أيام مستحقة: ${unsettledDaysSet.size}</span><span class="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-lg font-bold">مهام (الشهر): ${cC}</span><span class="text-[10px] text-yellow-400 bg-yellow-500/10 border border-yellow-500/20 px-2 py-0.5 rounded-lg font-bold">قادم: ${uC}</span></div></div><div class="flex flex-col items-end gap-2"><div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-center w-full"><span class="text-[9px] text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-1 rounded-lg">إجمالي يوميات المصور: ${currentMonthAllWages} ج.م</span><span class="text-[9px] text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2 py-1 rounded-lg">إيجار المعدات: ${currentMonthEquipmentRental} ج.م</span><span class="text-[9px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-lg font-bold">الإجمالي المستحق: ${currentMonthPendingFee + currentMonthPendingEquipment} ج.م</span></div><button onclick="event.stopPropagation();window.showPhotogDetails('${p.name.replace(/'/g, "\'")}')" class="text-[10px] text-blue-300 hover:text-white underline">فتح كشف الحساب</button><div class="flex flex-wrap gap-2 mt-2 justify-end">${p.deviceLockToken ? `<button onclick="event.stopPropagation(); window.unlockPhotogDevice(${i})" class="text-[9px] bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500 hover:text-white px-2 py-1 rounded transition border border-yellow-500/30"><i data-lucide="unlock" class="w-3 h-3 inline"></i> إعادة فتح</button>` : `<span class="text-[9px] text-zinc-500 bg-black/30 px-2 py-1 rounded border border-white/5"><i data-lucide="unlock" class="w-3 h-3 inline"></i> متاح للربط</span>`}${p.token ? `<button onclick="event.stopPropagation(); window.resetPhotogDevice(${i})" class="text-[9px] bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white px-2 py-1 rounded transition border border-red-500/30"><i data-lucide="refresh-cw" class="w-3 h-3 inline"></i> إبطال الرابط</button>` : ''}</div></div></div>`;
+                rH += `<div onclick="window.showPhotogDetails('${p.name}')" class="cursor-pointer glass p-4 rounded-xl border-r-4 border-blue-500 hover:bg-white/5 transition flex items-center justify-between"><div><div class="flex items-center gap-2 mb-1"><h5 class="font-bold text-white text-sm">${p.name}</h5><span class="text-[9px] px-2 py-0.5 rounded-full ${p.isAvailable===false?'bg-red-500/10 text-red-300':'bg-emerald-500/10 text-emerald-300'}">${p.isAvailable===false?'غير متاح':'متاح للعمل'}</span><div class="flex items-center mr-2">${oB}</div><button onclick="event.stopPropagation(); window.copyPhotogLink('${p.name}')" class="text-zinc-500 hover:text-blue-400 transition mr-2" title="نسخ رابط لوحة المصور"><i data-lucide="link" class="w-3 h-3"></i></button><button onclick="event.stopPropagation(); window.sendPhotogWhatsApp('${p.name.replace(/'/g, "\\'")}')" class="text-green-400 hover:text-white transition mr-1" title="إرسال تفاصيل عبر واتساب"><i data-lucide="message-circle" class="w-4 h-4"></i></button></div><div class="flex gap-2 mt-2 mb-1.5"><span class="text-[10px] text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-lg font-bold" title="أيام مستحقة غير مصفاة">أيام مستحقة: ${unsettledDaysSet.size}</span><span class="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-lg font-bold">مهام (الشهر): ${cC}</span><span class="text-[10px] text-yellow-400 bg-yellow-500/10 border border-yellow-500/20 px-2 py-0.5 rounded-lg font-bold">قادم: ${uC}</span></div></div><div class="flex flex-col items-end gap-2"><div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-center w-full"><span class="text-[9px] text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-1 rounded-lg">إجمالي يوميات المصور: ${currentMonthAllWages} ج.م</span><span class="text-[9px] text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2 py-1 rounded-lg">إيجار المعدات: ${currentMonthEquipmentRental} ج.م</span><span class="text-[9px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-lg font-bold">الإجمالي المستحق: ${currentMonthPendingFee + currentMonthPendingEquipment} ج.م</span></div><button onclick="event.stopPropagation();window.showPhotogDetails('${p.name.replace(/'/g, "\'")}')" class="text-[10px] text-blue-300 hover:text-white underline">فتح كشف الحساب</button><div class="flex flex-wrap gap-2 mt-2 justify-end">${p.deviceLockToken ? `<button onclick="event.stopPropagation(); window.unlockPhotogDevice(${i})" class="text-[9px] bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500 hover:text-white px-2 py-1 rounded transition border border-yellow-500/30"><i data-lucide="unlock" class="w-3 h-3 inline"></i> إعادة فتح</button>` : `<span class="text-[9px] text-zinc-500 bg-black/30 px-2 py-1 rounded border border-white/5"><i data-lucide="unlock" class="w-3 h-3 inline"></i> متاح للربط</span>`}${p.token ? `<button onclick="event.stopPropagation(); window.resetPhotogDevice(${i})" class="text-[9px] bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white px-2 py-1 rounded transition border border-red-500/30"><i data-lucide="refresh-cw" class="w-3 h-3 inline"></i> إبطال الرابط</button>` : ''}</div></div></div>`;
             });
             
             if(rL) { rL.innerHTML = rH; const rW = el('reportTotalWages'); if(rW) rW.innerText = tW + " ج.م"; }
@@ -1522,7 +1530,7 @@
    ${jobs.join('\n   ')}` : ''}`;
             });
             const formattedDate = new Date(`${date}T12:00:00`).toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-            return `🎬 جدول عمل المصورين\n━━━━━━━━━━━━━━\n📅 التاريخ: ${formattedDate}\n\n${lines.join('\n\n')}\n\nيرجى تأكيد الحضور والالتزام بموعد العمل.\nمع تمنياتنا بيوم عمل موفق — Mrakby.Visuals`;
+            return `🎬 جدول عمل المصورين\n━━━━━━━━━━━━━━\n📅 التاريخ: ${formattedDate}\n⏰ الفترة: ${el('workGroupShift')?.value || 'نهاري'}\n\n${lines.join('\n\n')}\n\nيرجى تأكيد الحضور والالتزام بموعد العمل.\nمع تمنياتنا بيوم عمل موفق — Mrakby.Visuals`;
         };
 
         window.refreshWorkGroupMessagePreview = function() {
@@ -1550,6 +1558,7 @@
         window.sendWorkGroupWhatsApp = function() {
             const message = window.buildWorkGroupMessage();
             if (!message) return window.showToast('اختر تاريخ العمل ومصوراً واحداً على الأقل', 'error');
+            window.persistWorkGroupAssignment();
             const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
             // Keep navigation directly within the user click to avoid popup blockers on mobile browsers.
             const waWindow = window.open(whatsappUrl, '_blank');
@@ -2190,6 +2199,7 @@
             el('photographerTrackingView').classList.remove('hidden');
 
             el('trackPhotogName').innerText = p.name;
+            window.updateAvailabilityButton(p);
             
             // تحديث الصورة في الواجهة
             if (p.photoUrl) {
@@ -2203,6 +2213,7 @@
             // if(mf) mf.value = state.activeMonth !== 'all' ? state.activeMonth : '';
 
             let uB = [], tE = 0, tGear = 0, tW = 0, jC = 0, tB = 0;
+            const assignedUpcoming = (state.upcomingJobs || []).filter(j => j.photographers?.includes(p.name) && j.date >= new Date().toISOString().slice(0,10));
             let uniqueDaysSet = new Set();
             let unsettledDaysSet = new Set();
             let items = [];
@@ -2276,6 +2287,9 @@
             window.currentPhotogDays = Array.from(uniqueDaysSet).sort((a,b) => new Date(b) - new Date(a));
 
             uB.sort((a,b) => new Date(a.date) - new Date(b.date));
+            if (assignedUpcoming.length) {
+                assignedUpcoming.forEach(j => uB.push({id:j.id, date:j.date, name:j.title || j.place || 'تكليف إداري', details:[j.place,j.shift,j.note].filter(Boolean).join(' · '), _assigned:true}));
+            }
             if (uB.length > 0) {
                 const uCnt = el('headerUpcomingCount'), uBadge = el('headerUpcomingBadge');
                 if(uCnt && uBadge) { uCnt.innerText = uB.length; uBadge.classList.remove('hidden'); }
@@ -2283,7 +2297,7 @@
                 el('trackPhotogUpcoming').innerHTML = uB.map(b => {
                     const isAlert = window.isTomorrow(b.date);
                     const alertHtml = isAlert ? `<div class="bg-red-500/20 text-red-400 text-[10px] px-2 py-1 rounded border border-red-500/30 animate-pulse font-bold flex items-center gap-1 mb-2 w-max"><i data-lucide="bell-ring" class="w-3 h-3"></i> تذكير: هذا العمل غداً!</div>` : '';
-                    return `<div onclick="window.showPhotogBookingInfo(${b.id})" class="glass p-4 rounded-xl border border-white/10 shadow-lg relative overflow-hidden transition hover:-translate-y-1 ${isAlert ? 'hover:border-red-500/50 bg-red-500/5' : 'hover:border-blue-500/30'} cursor-pointer group"><div class="absolute right-0 top-0 w-1 h-full ${isAlert ? 'bg-red-500' : 'bg-yellow-500'}"></div>${alertHtml}<div class="flex justify-between items-start mb-3"><div class="flex items-center gap-3"><div class="${isAlert ? 'bg-red-500/20' : 'bg-yellow-500/20'} p-2.5 rounded-full group-hover:scale-110 transition"><i data-lucide="camera" class="w-5 h-5 ${isAlert ? 'text-red-400' : 'text-yellow-400'}"></i></div><div><h4 class="font-bold text-white text-base mb-0.5">${b.name}</h4><p class="text-[10px] text-zinc-400 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> اضغط لمعرفة التفاصيل</p></div></div><div class="text-left"><span class="bg-black/50 text-yellow-400 border border-yellow-500/20 px-3 py-1 rounded-lg text-xs font-bold block mb-1.5 whitespace-nowrap">${new Date(b.date).toLocaleDateString('ar-EG')}</span></div></div></div>`;
+                    return `<div onclick="${b._assigned ? '' : `window.showPhotogBookingInfo(${b.id})`}" class="glass p-4 rounded-xl border border-white/10 shadow-lg relative overflow-hidden transition hover:-translate-y-1 ${isAlert ? 'hover:border-red-500/50 bg-red-500/5' : 'hover:border-blue-500/30'} cursor-pointer group"><div class="absolute right-0 top-0 w-1 h-full ${isAlert ? 'bg-red-500' : 'bg-yellow-500'}"></div>${alertHtml}<div class="flex justify-between items-start mb-3"><div class="flex items-center gap-3"><div class="${isAlert ? 'bg-red-500/20' : 'bg-yellow-500/20'} p-2.5 rounded-full group-hover:scale-110 transition"><i data-lucide="camera" class="w-5 h-5 ${isAlert ? 'text-red-400' : 'text-yellow-400'}"></i></div><div><h4 class="font-bold text-white text-base mb-0.5">${b.name}</h4><p class="text-[10px] text-zinc-400 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> ${b._assigned ? (b.details || 'تكليف إداري') : 'اضغط لمعرفة التفاصيل'}</p></div></div><div class="text-left"><span class="bg-black/50 text-yellow-400 border border-yellow-500/20 px-3 py-1 rounded-lg text-xs font-bold block mb-1.5 whitespace-nowrap">${new Date(b.date).toLocaleDateString('ar-EG')}</span></div></div></div>`;
                 }).join('');
             } else {
                 if(el('headerUpcomingBadge')) el('headerUpcomingBadge').classList.add('hidden');
@@ -2378,90 +2392,13 @@
             if(window.lucide) lucide.createIcons();
         };
 
-        window.renderClientTracking = function(phone) {
-            const num = phone.replace(/\D/g, '');
-            let b = [...(state.bookings || [])].sort((a,b) => new Date(b.date) - new Date(a.date)).find(x => x.phone && x.phone.replace(/\D/g, '') === num);
-            
-            el('mainContent').classList.add('hidden');
-            el('loginOverlay').classList.add('hidden');
-            el('clientTrackingView').classList.remove('flex');
-            el('clientTrackingView').classList.remove('hidden');
-            el('clientTrackingView').classList.add('flex');
-
-            if (b) {
-                b.clientSeen = true;
-                window.saveState();
-                
-                el('trackClientName').innerText = b.name;
-                el('trackClientTotal').innerText = `${b.total || 0} ج.م`;
-                el('trackClientPaid').innerText = `${b.deposit || 0} ج.م`;
-                el('trackClientBalance').innerText = `${b.balance || 0} ج.م`;
-
-                if (b.discount > 0) {
-                    el('trackClientSubtotalSection').classList.remove('hidden');
-                    el('trackClientDiscountSection').classList.remove('hidden');
-                    el('trackClientSubtotal').innerText = `${b.subtotal || 0} ج.م`;
-                    el('trackClientDiscount').innerText = `-${b.discount} ج.م`;
-                    el('trackClientTotalLabel').innerText = 'الإجمالي (بعد الخصم):';
-                } else {
-                    el('trackClientSubtotalSection').classList.add('hidden');
-                    el('trackClientDiscountSection').classList.add('hidden');
-                    el('trackClientTotalLabel').innerText = 'الإجمالي:';
-                }
-
-                if (b.details) {
-                    el('trackClientDetailsSection').classList.remove('hidden');
-                    el('trackClientDetailsText').innerText = b.details;
-                } else {
-                    el('trackClientDetailsSection').classList.add('hidden');
-                }
-
-                if (b.services && b.services.length > 0) {
-                    el('trackClientServicesSection').classList.remove('hidden');
-                    el('trackClientServicesList').innerHTML = b.services.map(s => `<div class="flex justify-between items-center text-xs bg-black/20 p-2 rounded border border-white/5"><span class="text-zinc-300">${s.name}</span></div>`).join('');
-                } else {
-                    el('trackClientServicesSection').classList.add('hidden');
-                }
-
-                const sM = { 'confirmed': 0, 'shooting': 33, 'editing': 66, 'ready': 100 }, m = { 'confirmed': 'تم تأكيد حجزك بنجاح، بانتظار موعد التصوير.', 'shooting': 'جاري العمل على تصوير وتجهيز المواد الخاصة بك.', 'editing': 'المواد حالياً في مرحلة المونتاج والتعديل النهائي.', 'ready': 'عملك جاهز للاستلام الآن! نرجو أن ينال إعجابكم.' };
-                let st = b.status === 'completed' ? 'ready' : (b.trackingStatus || 'confirmed');
-                
-                el('trackLineProg').style.width = sM[st] + '%';
-                ['confirmed', 'shooting', 'editing', 'ready'].forEach(x => {
-                    const e = el(`step-${x}`);
-                    if(sM[x] <= sM[st]) { e.classList.add('step-active'); e.classList.remove('text-zinc-400', 'bg-zinc-800', 'border-zinc-600'); }
-                    else { e.classList.remove('step-active'); e.classList.add('text-zinc-400', 'bg-zinc-800', 'border-zinc-600'); }
-                });
-                
-                el('trackClientMessage').innerText = m[st];
-                if (st === 'ready') {
-                    el('trackClientMessage').classList.replace('text-blue-400', 'text-emerald-400');
-                    el('trackClientMessage').classList.replace('bg-blue-500/10', 'bg-emerald-500/10');
-                    el('trackClientMessage').classList.replace('border-blue-500/20', 'border-emerald-500/20');
-                }
-
-            } else {
-                el('trackNoBooking').classList.remove('hidden');
-                el('trackClientName').innerText = "غير معروف";
-            }
-            if(window.lucide) lucide.createIcons();
-            
-            // إخفاء الـ Loader للعميل
-            const l = el('appLoader');
-            if(l) { 
-                l.classList.add('hidden-loader'); 
-                setTimeout(() => l.classList.add('hidden'), 300); 
-            }
-        };
-
         window.refreshAllViews = function() {
             const uP = new URLSearchParams(window.location.search), pT = uP.get('phone'), ptS = uP.get('photographer');
             
             const gf = el('globalMonthFilter');
             if(gf) gf.value = state.activeMonth !== 'all' ? state.activeMonth : '';
 
-            if (pT) window.renderClientTracking(pT);
-            else if (ptS) window.renderPhotogTracking(ptS);
+            if (ptS) window.renderPhotogTracking(ptS);
             else if (!el('mainContent').classList.contains('hidden')) { 
                 (state.photographers || []).forEach(p => { if(!p.slug) p.slug = window.getPhotogSlug(p.name, p.id); });
                 
@@ -2471,7 +2408,7 @@
                     currentCalMonth = parseInt(mm) - 1;
                 }
 
-                window.updateFiltersUI(); window.updateDashboard(); window.renderCalendar(); window.renderBookings(); window.renderServices(); window.renderTemplates(); window.renderPhotographers(); window.renderReports(); window.updateEntryLog(); window.renderPayroll(); window.updateGlobalFinancialCards();
+                window.updateFiltersUI(); window.updateDashboard(); window.renderCalendar(); window.renderBookings(); window.renderServices(); window.renderTemplates(); window.renderPhotographers(); window.renderReports(); window.renderAdminUpcoming(); window.updateEntryLog(); window.renderPayroll(); window.updateGlobalFinancialCards();
             }
             if(window.lucide) lucide.createIcons();
         };
@@ -2499,9 +2436,6 @@
                     }
                     window.renderPhotogTracking(ptS);
                 }
-                else if (pT) {
-                    window.renderClientTracking(pT);
-                }
                 else {
                     el('loginOverlay').classList.remove('hidden');
                     const l = el('appLoader'); 
@@ -2528,7 +2462,15 @@
 
         window.checkLogin = function() { if (el('loginPass').value === "271192@") { el('loginOverlay').classList.add('hidden'); el('mainContent').classList.remove('hidden'); window.refreshAllViews(); } else { const e = el('loginError'); if(e) { e.classList.remove('hidden'); setTimeout(() => e.classList.add('hidden'), 3000); } } };
         window.adminLogout = function() { location.href = window.location.origin + window.location.pathname; };
-        window.showTab = function(id) { ['dashboard', 'bookings', 'inventory', 'reports'].forEach(t => { const e = el(`tab-${t}`); if(e) e.classList.add('hidden'); }); const s = el(`tab-${id}`); if(s) s.classList.remove('hidden'); if(window.lucide) lucide.createIcons(); if(id === 'dashboard') window.renderCalendar(); };
+        window.updateAvailabilityButton = function(p) { const b=el('photogAvailabilityBtn'); if(!b) return; const on=p?.isAvailable !== false; b.textContent=on?'متاح للعمل':'غير متاح حالياً'; b.className=`${on?'bg-emerald-500/15 border-emerald-500/30 text-emerald-300':'bg-red-500/15 border-red-500/30 text-red-300'} border text-xs px-4 py-2 rounded-full font-bold`; };
+        window.togglePhotogAvailability = function() { const p=(state.photographers||[]).find(x=>x.name===window.currentTrackingPhotog); if(!p)return; p.isAvailable=p.isAvailable===false; window.saveState(); window.updateAvailabilityButton(p); window.showToast(p.isAvailable?'تم تحديث حالتك: متاح للعمل':'تم تحديث حالتك: غير متاح'); };
+        window.renderAdminUpcoming = function() { const day=el('adminUpcomingDate'); if(day&&!day.value)day.value=new Date().toISOString().slice(0,10); const placeSel=el('adminUpcomingPlace'); if(placeSel){const halls=[...new Set([...(state.templates||[]).map(x=>x.name),...(state.dailyEntries||[]).map(x=>x.hall).filter(Boolean)])];placeSel.innerHTML='<option value="">اختر القاعة</option>'+halls.map(h=>`<option value="${h}">${h}</option>`).join('');} const list=el('adminUpcomingPhotogs'); if(list)list.innerHTML=(state.photographers||[]).map(p=>`<label class="flex items-center gap-2 p-3 rounded-xl border border-white/10 bg-white/5"><input class="admin-upcoming-photog" type="checkbox" value="${p.name}"><span class="text-sm">${p.name}</span><span class="mr-auto text-[10px] ${p.isAvailable===false?'text-red-300':'text-emerald-300'}">${p.isAvailable===false?'غير متاح':'متاح'}</span></label>`).join(''); const out=el('adminUpcomingList'); if(!out)return; const jobs=(state.upcomingJobs||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)); out.innerHTML=jobs.map(j=>`<div class="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row gap-3 sm:items-center justify-between"><div><b class="text-yellow-300">${j.date}</b> <span class="font-bold text-white">${j.place||j.title||'عمل'}</span><span class="mr-2 text-[10px] text-blue-300 bg-blue-500/10 px-2 py-1 rounded-full">${j.shift||'نهاري'}</span><p class="text-xs text-zinc-400 mt-2">المصورون: ${j.photographers.join('، ')}${j.note?' — '+j.note:''}</p></div><button onclick="window.deleteUpcomingJob('${j.id}')" class="text-red-300 text-xs">حذف هذا التكليف</button></div>`).join('')||'<p class="text-zinc-500 text-sm text-center p-6">لا توجد تكليفات قادمة.</p>'; if(window.lucide)lucide.createIcons(); };
+                window.toggleAdminUpcomingPhotogs = function() { const boxes=[...document.querySelectorAll('.admin-upcoming-photog')], yes=boxes.some(x=>!x.checked); boxes.forEach(x=>x.checked=yes); };
+        window.saveUpcomingAssignment = function() { const date=el('adminUpcomingDate').value, photographers=[...document.querySelectorAll('.admin-upcoming-photog:checked')].map(x=>x.value), place=el('adminUpcomingCustomPlace').value.trim()||el('adminUpcomingPlace').value; if(!date||!photographers.length)return window.showToast('حدد التاريخ ومصوراً واحداً على الأقل','error'); if(!place)return window.showToast('اختر القاعة أو اكتب مكان العمل','error'); state.upcomingJobs=state.upcomingJobs||[]; state.upcomingJobs.push({id:'uj_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),date,place,shift:el('adminUpcomingShift').value,note:el('adminUpcomingNote').value.trim(),photographers}); window.saveState(); window.renderAdminUpcoming(); window.refreshAllViews(); window.showToast('تمت إضافة التكليف إلى روابط المصورين'); };
+        window.deleteUpcomingJob = function(id) { state.upcomingJobs=(state.upcomingJobs||[]).filter(x=>x.id!==id); window.saveState(); window.renderAdminUpcoming(); window.refreshAllViews(); };
+        window.persistWorkGroupAssignment = function() { const date=el('workGroupDate')?.value, boxes=[...document.querySelectorAll('.work-group-photog:checked')]; if(!date||!boxes.length)return; const shift=el('workGroupShift')?.value||'نهاري'; state.upcomingJobs=state.upcomingJobs||[]; boxes.forEach(box=>{const name=box.dataset.name, place=document.querySelector(`[data-work-hall="${box.dataset.id}"]`)?.value||el('workGroupHall')?.value||''; state.upcomingJobs.push({id:'uj_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),date,place,shift,note:'تكليف مجموعة العمل',photographers:[name]});}); window.saveState(); window.refreshAllViews(); };
+
+        window.showTab = function(id) { ['dashboard', 'bookings', 'inventory', 'reports', 'upcoming'].forEach(t => { const e = el(`tab-${t}`); if(e) e.classList.add('hidden'); }); const s = el(`tab-${id}`); if(s) s.classList.remove('hidden'); if(window.lucide) lucide.createIcons(); if(id === 'dashboard') window.renderCalendar(); if(id === 'upcoming') window.renderAdminUpcoming(); };
 
         window.editBooking = function(id) {
             const b = (state.bookings || []).find(x => x.id === id); if(!b) return;
