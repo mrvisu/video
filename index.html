@@ -312,6 +312,104 @@
         .assignment-form-card>.work-field-note{grid-column:1/-1;min-width:0}
         @media(min-width:1001px){.assignment-form-card>.assignment-save-row{margin-top:0!important}}
         @media(max-width:1000px){.assignment-form-card>.work-field-note{margin-top:1.25rem}}
+    
+        .upcoming-hall-picker-tools{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+        .upcoming-hall-search{display:flex;align-items:center;gap:.5rem;flex:1 1 220px;min-width:0;padding:.55rem .7rem;border:1px solid rgba(255,255,255,.08);border-radius:.8rem;background:rgba(0,0,0,.18);color:#a1a1aa}
+        .upcoming-hall-search svg{width:1rem;height:1rem;flex:none;color:#60a5fa}
+        .upcoming-hall-search input{width:100%;min-width:0;padding:0;margin:0;border:0!important;background:transparent!important;outline:0!important;color:#e4e4e7;font-size:.68rem}
+        .upcoming-hall-search input::placeholder{color:#71717a}
+        .upcoming-hall-count{font-size:.62rem;color:#a1a1aa;white-space:nowrap}
+        .upcoming-hall-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:.55rem;max-height:300px;overflow:auto;padding:.12rem;overscroll-behavior:contain}
+        .upcoming-hall-card{position:relative;display:flex;align-items:center;gap:.65rem;width:100%;min-width:0;min-height:82px;padding:.65rem .7rem;text-align:right;color:#e4e4e7;border:1px solid rgba(255,255,255,.08);border-right:3px solid var(--upcoming-hall-color,#60a5fa);border-radius:.9rem;background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.018));cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+        .upcoming-hall-card:hover{transform:translateY(-1px);background:rgba(255,255,255,.06);border-color:color-mix(in srgb,var(--upcoming-hall-color,#60a5fa) 48%,transparent)}
+        .upcoming-hall-card.is-selected,.upcoming-hall-card[aria-pressed="true"]{border-color:var(--upcoming-hall-color,#60a5fa);background:color-mix(in srgb,var(--upcoming-hall-color,#60a5fa) 10%,rgba(9,9,11,.7));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--upcoming-hall-color,#60a5fa) 18%,transparent)}
+        .upcoming-hall-card-manual{--upcoming-hall-color:#60a5fa;border-right-style:dashed}
+        .upcoming-hall-card-icon{display:grid;place-items:center;width:2.15rem;height:2.15rem;flex:none;border-radius:.7rem;background:color-mix(in srgb,var(--upcoming-hall-color,#60a5fa) 14%,transparent);color:var(--upcoming-hall-color,#60a5fa)}
+        .upcoming-hall-card-icon svg{width:1.05rem;height:1.05rem}
+        .upcoming-hall-card-copy{display:flex;flex:1;flex-direction:column;gap:.14rem;min-width:0}
+        .upcoming-hall-card-copy b{overflow:hidden;color:#fafafa;font-size:.72rem;text-overflow:ellipsis;white-space:nowrap}
+        .upcoming-hall-card-copy small{overflow:hidden;color:#a1a1aa;font-size:.58rem;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+        .upcoming-hall-card-state{display:inline-flex;align-items:center;gap:.2rem;flex:none;color:#a1a1aa;font-size:.54rem;font-weight:700;white-space:nowrap}
+        .upcoming-hall-card-state svg{width:.85rem;height:.85rem;color:#34d399}
+        .upcoming-hall-empty{grid-column:1/-1;margin:.15rem 0 0;padding:.65rem .75rem;border:1px dashed rgba(255,255,255,.09);border-radius:.75rem;color:#71717a;font-size:.62rem;text-align:center}
+        .upcoming-hall-card[hidden],.upcoming-hall-empty[hidden]{display:none!important}
+        @media(max-width:640px){.upcoming-hall-card-grid{grid-template-columns:1fr;max-height:260px}.upcoming-hall-card{min-height:74px}.upcoming-hall-picker-tools{align-items:stretch}.upcoming-hall-count{align-self:center}}
+    
+        @media(min-width:1001px){.assignment-form-card{display:block}.assignment-form-card>.work-field-note{margin-top:1rem}.assignment-form-card>.assignment-save-row{margin-top:1.25rem!important}}
+        .upcoming-photog-modal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(3,7,18,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+        .upcoming-photog-modal.is-open{display:flex;animation:upcomingModalFade .18s ease-out}
+        @keyframes upcomingModalFade{from{opacity:0}to{opacity:1}}
+        .upcoming-photog-modal-panel{width:min(820px,100%);max-height:min(90vh,900px);overflow:auto;border:1px solid rgba(255,255,255,.12);border-radius:1.45rem;background:radial-gradient(ellipse at 100% 0,rgba(59,130,246,.13),transparent 48%),linear-gradient(160deg,#181923,#09090b 78%);box-shadow:0 28px 90px rgba(0,0,0,.64);padding:1.2rem}
+        .upcoming-photog-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.15rem .1rem 1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+        .upcoming-photog-modal-title-wrap{display:flex;align-items:center;gap:.8rem;min-width:0}
+        .upcoming-photog-modal-icon{display:grid;place-items:center;width:2.8rem;height:2.8rem;flex:none;border-radius:1rem;border:1px solid rgba(96,165,250,.2);background:rgba(59,130,246,.12);color:#93c5fd}
+        .upcoming-photog-modal-icon svg{width:1.25rem;height:1.25rem}
+        .upcoming-photog-modal-eyebrow{color:#93c5fd;font-size:.61rem;font-weight:800;letter-spacing:.02em}
+        .upcoming-photog-modal-header h2{margin:.12rem 0;color:#fafafa;font-size:1.08rem;font-weight:800}
+        .upcoming-photog-modal-header p{margin:0;color:#a1a1aa;font-size:.67rem;line-height:1.5}
+        .upcoming-photog-modal-header-actions{display:flex;align-items:center;gap:.6rem;flex:none}
+        .upcoming-photog-modal-close{display:grid;place-items:center;width:2.2rem;height:2.2rem;border:1px solid rgba(255,255,255,.09);border-radius:.75rem;background:rgba(255,255,255,.04);color:#a1a1aa;transition:.15s}
+        .upcoming-photog-modal-close:hover{background:rgba(239,68,68,.12);border-color:rgba(248,113,113,.25);color:#fca5a5}
+        .upcoming-photog-modal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin:1rem 0 .75rem}
+        .upcoming-photog-modal-toolbar p{margin:0;color:#a1a1aa;font-size:.68rem}
+        .upcoming-photog-modal-grid{max-height:min(48vh,430px);overflow:auto;padding:.15rem;overscroll-behavior:contain}
+        .upcoming-photog-modal-grid.admin-upcoming-photogs-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;gap:.65rem!important}
+        #adminUpcomingPhotogs>label.admin-photog-select-card{min-height:64px;padding:.65rem .75rem!important;background:rgba(255,255,255,.035)!important}
+        #adminUpcomingPhotogs>label.admin-photog-select-card:hover{background:rgba(59,130,246,.08)!important}
+        .upcoming-photog-modal-footer{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:1rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.08)}
+        .upcoming-photog-modal-footer>span{display:flex;align-items:center;gap:.4rem;color:#71717a;font-size:.62rem}
+        .upcoming-photog-modal-footer>span svg{width:.9rem;height:.9rem;flex:none;color:#34d399}
+        .upcoming-photog-modal-done{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.6rem;padding:.65rem 1rem;border:1px solid rgba(96,165,250,.3);border-radius:.85rem;background:linear-gradient(120deg,#2563eb,#4f46e5);color:#fff;font-size:.7rem;font-weight:800;box-shadow:0 8px 22px rgba(37,99,235,.18)}
+        .upcoming-photog-modal-done svg{width:1rem;height:1rem}
+        @media(max-width:640px){.upcoming-photog-modal{padding:.55rem;align-items:flex-end}.upcoming-photog-modal-panel{max-height:92vh;padding:.9rem;border-radius:1.2rem}.upcoming-photog-modal-header{gap:.5rem}.upcoming-photog-modal-title-wrap{gap:.55rem}.upcoming-photog-modal-icon{width:2.4rem;height:2.4rem}.upcoming-photog-modal-header h2{font-size:.96rem}.upcoming-photog-modal-header p{font-size:.6rem}.upcoming-photog-modal-header-actions{gap:.35rem}.upcoming-photog-modal-header-actions .assignment-selected-count{font-size:.56rem;padding:.28rem .45rem}.upcoming-photog-modal-grid.admin-upcoming-photogs-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.45rem!important}.upcoming-photog-modal-toolbar{align-items:flex-start}.upcoming-photog-modal-toolbar p{flex:1 1 100%}.upcoming-photog-modal-footer>span{flex:1 1 100%}.upcoming-photog-modal-done{width:100%}}
+    
+        @media(min-width:1001px){.assignment-form-card .work-fields-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.assignment-form-card .work-field-booking,.assignment-form-card .work-field-note{grid-column:1/-1}.assignment-form-card .work-field-place{grid-column:auto}}
+        @media(min-width:641px) and (max-width:1000px){.assignment-form-card .work-field-place{grid-column:auto}}
+        .upcoming-shift-picker{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1rem 0 .85rem;padding:.85rem .9rem;border:1px solid rgba(255,255,255,.075);border-radius:1rem;background:linear-gradient(120deg,rgba(59,130,246,.055),rgba(255,255,255,.018))}
+        .upcoming-shift-picker-heading{display:flex;flex-direction:column;gap:.25rem;min-width:140px}
+        .upcoming-shift-picker-heading b{display:flex;align-items:center;gap:.45rem;color:#e4e4e7;font-size:.72rem}
+        .upcoming-shift-picker-heading b svg{width:1rem;height:1rem;color:#93c5fd}
+        .upcoming-shift-picker-heading small{color:#71717a;font-size:.58rem;line-height:1.45}
+        .upcoming-shift-options{display:grid;grid-template-columns:repeat(3,minmax(88px,1fr));gap:.45rem;flex:1 1 310px;max-width:390px}
+        .upcoming-shift-option{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.45rem;padding:.48rem .6rem;border:1px solid rgba(255,255,255,.09);border-radius:.75rem;background:rgba(255,255,255,.025);color:#a1a1aa;font-size:.62rem;font-weight:700;transition:transform .15s,border-color .15s,background .15s,color .15s;cursor:pointer}
+        .upcoming-shift-option svg{width:.95rem;height:.95rem;color:#71717a;transition:color .15s}
+        .upcoming-shift-option:hover:not(:disabled){transform:translateY(-1px);border-color:rgba(96,165,250,.35);background:rgba(59,130,246,.07);color:#dbeafe}
+        .upcoming-shift-option.is-selected{border-color:rgba(96,165,250,.42);background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(79,70,229,.1));color:#dbeafe;box-shadow:inset 0 0 0 1px rgba(96,165,250,.1)}
+        .upcoming-shift-option.is-selected svg{color:#93c5fd}
+        .upcoming-shift-option:disabled{opacity:.62;cursor:not-allowed}
+        @media(max-width:640px){.upcoming-shift-picker{align-items:stretch;gap:.65rem;padding:.75rem}.upcoming-shift-picker-heading{min-width:100%;}.upcoming-shift-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;flex-basis:100%;max-width:none}.upcoming-shift-option{min-height:2.3rem;gap:.28rem;padding:.42rem .3rem;font-size:.57rem}.upcoming-shift-option svg{width:.85rem;height:.85rem}}
+    
+        .work-section-heading{flex-wrap:wrap}
+        .assignment-title-copy{min-width:180px}
+        .assignment-header-search{display:flex;align-items:center;gap:.45rem;flex:0 1 310px;min-width:230px;margin-inline-start:auto}
+        .assignment-header-search .upcoming-hall-search{flex:1 1 auto;min-width:0}
+        .assignment-header-search .upcoming-hall-count{padding:.35rem .55rem;border:1px solid rgba(255,255,255,.07);border-radius:999px;background:rgba(255,255,255,.025)}
+        .assignment-data-step{margin-top:1rem!important}
+        @media(max-width:640px){.assignment-header-search{flex:1 1 100%;min-width:100%;margin-inline-start:0}.assignment-title-copy{flex:1;min-width:0}.assignment-title-copy p{font-size:.62rem}.assignment-header-search .upcoming-hall-count{font-size:.56rem}}
+    
+        .photog-time-availability-badge{display:inline-flex;align-items:center;gap:.25rem;margin-top:.12rem;padding:.18rem .38rem;border:1px solid rgba(52,211,153,.16);border-radius:999px;background:rgba(16,185,129,.07);color:#6ee7b7;font-size:.49rem!important;font-weight:700;line-height:1.35}
+        .photog-time-availability-badge.is-current-assignment{border-color:rgba(96,165,250,.18);background:rgba(59,130,246,.08);color:#93c5fd}
+        .photog-time-availability-badge.is-busy{border-color:rgba(248,113,113,.22);background:rgba(239,68,68,.09);color:#fca5a5}
+        #adminUpcomingPhotogs>label.admin-photog-select-card.is-time-unavailable{border-color:rgba(248,113,113,.24)!important;background:rgba(127,29,29,.12)!important;opacity:.68;cursor:not-allowed}
+        #adminUpcomingPhotogs>label.admin-photog-select-card.is-time-unavailable:hover{transform:none}
+        .upcoming-hall-card.has-assignment{box-shadow:inset 0 0 0 1px rgba(52,211,153,.1)}
+        .upcoming-hall-card.has-assignment:not(.is-selected){border-color:rgba(52,211,153,.22)}
+        .upcoming-hall-card-team-badge{display:inline-flex!important;align-items:center;gap:.25rem;width:max-content;margin-top:.12rem;padding:.16rem .38rem;border:1px solid rgba(52,211,153,.2);border-radius:999px;background:rgba(16,185,129,.09);color:#6ee7b7!important;font-weight:700}
+        .upcoming-hall-card-team-badge svg{width:.72rem;height:.72rem;flex:none}
+        .dashboard-assignment-event{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;padding:3px 5px;border-radius:6px;border-right:2px solid var(--assignment-color,#a78bfa);background:rgba(139,92,246,.12);color:#ddd6fe;font-size:9px;line-height:1.3}
+        .dashboard-assignment-more{display:block;margin-top:2px;color:#c4b5fd;font-size:8px}
+        .photog-assignment-day-label{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.22rem;padding:.15rem .25rem;border:1px solid rgba(167,139,250,.18);border-right:2px solid var(--assignment-color,#a78bfa);border-radius:.32rem;background:rgba(139,92,246,.12);color:#ddd6fe;font-size:.5rem;line-height:1.35}
+        .photog-hall-day-cell.has-assignment{border-color:rgba(167,139,250,.4);background:linear-gradient(145deg,rgba(139,92,246,.1),rgba(255,255,255,.025))}
+        .photog-upcoming-assignment{display:flex;width:100%;align-items:center;justify-content:space-between;gap:.8rem;padding:.85rem 1rem;text-align:right;color:#fff;border:1px solid rgba(167,139,250,.2);border-right:3px solid #a78bfa;border-radius:1rem;background:linear-gradient(115deg,rgba(139,92,246,.11),rgba(255,255,255,.025));transition:.18s}
+        .photog-upcoming-assignment:hover{transform:translateY(-1px);border-color:rgba(196,181,253,.45);background:linear-gradient(115deg,rgba(139,92,246,.17),rgba(255,255,255,.04))}
+        .photog-upcoming-assignment.is-today{border-color:rgba(251,191,36,.4);border-right-color:#fbbf24;background:linear-gradient(115deg,rgba(245,158,11,.12),rgba(255,255,255,.025))}
+        .photog-upcoming-date{display:grid;place-items:center;min-width:3.4rem;padding:.45rem .55rem;border:1px solid rgba(196,181,253,.16);border-radius:.75rem;background:rgba(0,0,0,.22);color:#ddd6fe;font-size:.62rem;font-weight:800;line-height:1.35;text-align:center}
+        .photog-upcoming-assignment.is-today .photog-upcoming-date{color:#fde68a;border-color:rgba(251,191,36,.25)}
+        .photog-upcoming-copy{min-width:0;flex:1}
+        .photog-upcoming-copy b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.78rem}
+        .photog-upcoming-copy small{display:block;margin-top:.18rem;color:#a1a1aa;font-size:.61rem;line-height:1.45}
+        .photog-upcoming-period{display:inline-flex;align-items:center;gap:.25rem;flex:none;padding:.28rem .45rem;border:1px solid rgba(196,181,253,.14);border-radius:999px;background:rgba(139,92,246,.1);color:#ddd6fe;font-size:.55rem;font-weight:700}
+        @media(max-width:520px){.photog-upcoming-assignment{padding:.7rem;gap:.5rem}.photog-upcoming-date{min-width:2.9rem;padding:.35rem}.photog-upcoming-period{font-size:.5rem}.photog-assignment-day-label{font-size:.46rem}}
     </style>
 </head>
 <body class="min-h-screen relative">
@@ -550,7 +648,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-cyan-300"></i> جدول القاعات</h3><p class="text-[10px] text-zinc-500 mt-1">للاطلاع على أيام العمل المؤكدة؛ اضغط يومًا ملوّنًا لعرض تفاصيله.</p></div><div class="flex items-center gap-2"><button type="button" onclick="window.changePhotogHallCalendarMonth(-1)" aria-label="الشهر السابق" class="p-2 rounded-lg bg-white/5 hover:bg-white/10">‹</button><span id="photogHallCalendarTitle" class="text-xs font-bold text-cyan-100 min-w-[105px] text-center"></span><button type="button" onclick="window.changePhotogHallCalendarMonth(1)" aria-label="الشهر التالي" class="p-2 rounded-lg bg-white/5 hover:bg-white/10">›</button></div></div>
                         <div class="grid grid-cols-7 gap-1 text-center text-[9px] text-zinc-500 mb-2"><div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div><div>سبت</div></div>
                         <div id="photogHallCalendar" class="photog-hall-calendar-grid" aria-live="polite"></div>
-                        <div class="flex items-center gap-2 mt-3 text-[9px] text-zinc-500"><span class="w-2 h-2 rounded-full bg-cyan-300"></span> الموعد بلون القاعة — التفاصيل للعرض فقط</div>
+                        <div class="flex flex-wrap items-center gap-2 mt-3 text-[9px] text-zinc-500"><span class="w-2 h-2 rounded-full bg-cyan-300"></span> موعد القاعة <span class="w-2 h-2 rounded-full bg-violet-300 mr-2"></span> تكليف مسند إليك — اضغط اليوم للتفاصيل</div>
                     </section>
                     <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="calendar-clock" class="text-yellow-400"></i> أعمال قادمة</h3>
                     <div id="trackPhotogUpcoming" class="space-y-4"></div>
@@ -838,22 +936,18 @@
                 </div>
                 <div class="work-operations-grid">
                 <div class="glass p-5 sm:p-7 border border-blue-400/15 work-assignment-card assignment-form-card">
-                    <div class="work-section-heading"><span class="work-section-icon"><i data-lucide="clipboard-plus" class="w-5 h-5"></i></span><div><h4 class="font-bold text-white">إضافة تكليف جديد</h4><p class="text-xs text-zinc-400 mt-1">نظّم تفاصيل العمل ثم حدّد المصورين المكلفين به.</p></div></div>
-                    <div class="assignment-form-step mt-5">
-                        <div class="assignment-step-heading"><span class="assignment-step-number">١</span><div><b>بيانات العمل</b><small>اربط التكليف بحجز مؤكد أو أدخل تفاصيله يدويًا.</small></div></div>
-                        <div class="work-fields-grid mt-3">
-                            <div class="work-field work-field-booking"><label for="adminUpcomingHallRequest"><i data-lucide="link-2"></i> ربط التكليف بحجز قاعة مؤكد <span>(اختياري)</span></label><select id="adminUpcomingHallRequest" class="w-full p-3" onchange="window.selectUpcomingHallRequest(this.value)"><option value="">تكليف عادي — دون ربط بحجز</option></select><p class="text-[10px] text-zinc-500 mt-2">عند اختيار حجز، تُملأ بياناته تلقائيًا ويُربط التكليف به.</p></div>
-                            <div class="work-field"><label for="adminUpcomingDate"><i data-lucide="calendar-days"></i> تاريخ العمل</label><input type="date" id="adminUpcomingDate" class="w-full p-3"></div>
-                            <div class="work-field"><label for="adminUpcomingShift"><i data-lucide="sun-moon"></i> فترة العمل</label><select id="adminUpcomingShift" class="w-full p-3"><option value="نهاري">نهاري</option><option value="مسائي">مسائي</option><option value="طوال اليوم">طوال اليوم</option></select></div>
+                    <div class="work-section-heading"><span class="work-section-icon"><i data-lucide="clipboard-plus" class="w-5 h-5"></i></span><div class="assignment-title-copy"><h4 class="font-bold text-white">إضافة تكليف جديد</h4><p class="text-xs text-zinc-400 mt-1">نظّم تفاصيل العمل ثم حدّد المصورين المكلفين به.</p></div><div class="assignment-header-search"><label class="upcoming-hall-search"><i data-lucide="search"></i><input id="adminUpcomingHallSearch" type="search" placeholder="ابحث بالقاعة أو التاريخ أو الفترة" aria-label="البحث في حجوزات القاعات" oninput="window.filterUpcomingHallCards(this.value)"></label><span id="adminUpcomingHallCount" class="upcoming-hall-count"></span></div></div>
+                    <div class="assignment-form-step assignment-data-step mt-4">
+                        
+                        <div class="work-fields-grid">
+                            <div class="work-field work-field-booking"><label><i data-lucide="link-2"></i> اختيار حجز قاعة مؤكد <span>(اختياري)</span></label><select id="adminUpcomingHallRequest" class="hidden" tabindex="-1" aria-hidden="true" onchange="window.selectUpcomingHallRequest(this.value)"><option value="">تكليف عادي — دون ربط بحجز</option></select><p class="text-[10px] text-zinc-500 mt-2">اختر بطاقة حجز لملء بيانات العمل وربط التكليف تلقائيًا، أو اختر التكليف اليدوي.</p><div id="adminUpcomingHallCards" class="upcoming-hall-card-grid mt-2" role="group" aria-label="اختيار حجز قاعة"></div></div>
+                            <div class="work-field"><label for="adminUpcomingDate"><i data-lucide="calendar-days"></i> تاريخ العمل</label><input type="date" id="adminUpcomingDate" class="w-full p-3" onchange="window.syncUpcomingPhotogAvailability()"></div>
+                            
                             <div class="work-field work-field-place"><label for="adminUpcomingPlace"><i data-lucide="map-pin"></i> مكان العمل / القاعة</label><div class="work-place-inputs"><select id="adminUpcomingPlace" class="w-full p-3"><option value="">اختر القاعة</option></select><input type="text" id="adminUpcomingCustomPlace" class="w-full p-3" placeholder="أو اكتب مكانًا مخصصًا"></div></div>
                             
                         </div>
                     </div>
-                    <div class="assignment-form-step mt-5">
-                        <div class="assignment-step-heading"><span class="assignment-step-number assignment-step-number-blue">٢</span><div><b>اختيار فريق التصوير</b><small>اضغط على بطاقة المصور لإضافته أو إلغاء اختياره.</small></div><span id="adminUpcomingSelectedCount" class="assignment-selected-count">0 محدد</span></div>
-                        <div class="flex justify-end mt-3 mb-2"><button type="button" onclick="window.toggleAdminUpcomingPhotogs()" class="assignment-select-all-btn"><i data-lucide="users-round" class="w-3.5 h-3.5"></i> تحديد / إلغاء الكل</button></div>
-                        <div id="adminUpcomingPhotogs" class="admin-upcoming-photogs-grid"></div>
-                    </div>
+
                     <div class="work-field work-field-note"><label for="adminUpcomingNote"><i data-lucide="notebook-pen"></i> ملاحظات للفريق <span>(اختياري)</span></label><input type="text" id="adminUpcomingNote" class="w-full p-3" placeholder="مثال: التجمع قبل الموعد بنصف ساعة"></div>
                     <div class="assignment-save-row mt-5"><p><i data-lucide="shield-check" class="w-4 h-4"></i> سيظهر التكليف للمصورين الذين تختارهم فقط.</p><button type="button" onclick="window.saveUpcomingAssignment()" class="assignment-save-button"><i data-lucide="user-round-plus" class="w-4 h-4"></i> حفظ التكليف</button></div>
                 </div>
@@ -2530,15 +2624,19 @@
 
             uB.sort((a,b) => new Date(a.date) - new Date(b.date));
             if (assignedUpcoming.length) {
-                assignedUpcoming.forEach(j => uB.push({id:j.id, date:j.date, name:j.title || j.place || 'تكليف إداري', details:[j.place,j.shift,j.note].filter(Boolean).join(' · '), _assigned:true}));
+                assignedUpcoming.forEach(j => uB.push({id:j.id, date:j.date, name:j.place || j.title || 'تكليف تصوير', place:j.place || j.title || 'تكليف تصوير', shift:j.shift || 'نهاري', note:j.note || '', photographers:j.photographers || [], hallRequestId:j.hallRequestId || '', _assigned:true, _assignment:true}));
             }
             if (uB.length > 0) {
                 const uCnt = el('headerUpcomingCount'), uBadge = el('headerUpcomingBadge');
                 if(uCnt && uBadge) { uCnt.innerText = uB.length; uBadge.classList.remove('hidden'); }
-                
+                const escapeUpcoming = value => window.hallEsc ? window.hallEsc(value) : String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
                 el('trackPhotogUpcoming').innerHTML = uB.map(b => {
                     const isAlert = window.isTomorrow(b.date);
                     const alertHtml = isAlert ? `<div class="bg-red-500/20 text-red-400 text-[10px] px-2 py-1 rounded border border-red-500/30 animate-pulse font-bold flex items-center gap-1 mb-2 w-max"><i data-lucide="bell-ring" class="w-3 h-3"></i> تذكير: هذا العمل غداً!</div>` : '';
+                    if(b._assignment){
+                        const validDate=/^\d{4}-\d{2}-\d{2}$/.test(String(b.date||'')),dateValue=validDate?String(b.date):'',todayValue=new Date().toISOString().slice(0,10),isToday=dateValue===todayValue,dateText=validDate?new Date(dateValue+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'short'}):'تاريخ غير محدد',team=(b.photographers||[]).join('، ');
+                        return `<button type="button" ${validDate?`onclick="window.openPhotogHallDay('${dateValue}')"`:''} class="photog-upcoming-assignment ${isToday?'is-today':''} text-right"><span class="photog-upcoming-date">${isToday?'اليوم':escapeUpcoming(dateText)}</span><span class="photog-upcoming-copy"><b>${escapeUpcoming(b.place||b.name||'تكليف تصوير')}</b><small>${b.hallRequestId?'مرتبط بحجز قاعة':'تكليف يدوي'}${team?` · الفريق: ${escapeUpcoming(team)}`:''}${b.note?`<br>ملاحظة: ${escapeUpcoming(b.note)}`:''}</small></span><span class="photog-upcoming-period"><i data-lucide="sun-moon" class="w-3 h-3"></i>${escapeUpcoming(b.shift||'نهاري')}</span></button>`;
+                    }
                     return `<div onclick="${b._assigned ? '' : `window.showPhotogBookingInfo(${b.id})`}" class="glass p-4 rounded-xl border border-white/10 shadow-lg relative overflow-hidden transition hover:-translate-y-1 ${isAlert ? 'hover:border-red-500/50 bg-red-500/5' : 'hover:border-blue-500/30'} cursor-pointer group"><div class="absolute right-0 top-0 w-1 h-full ${isAlert ? 'bg-red-500' : 'bg-yellow-500'}"></div>${alertHtml}<div class="flex justify-between items-start mb-3"><div class="flex items-center gap-3"><div class="${isAlert ? 'bg-red-500/20' : 'bg-yellow-500/20'} p-2.5 rounded-full group-hover:scale-110 transition"><i data-lucide="camera" class="w-5 h-5 ${isAlert ? 'text-red-400' : 'text-yellow-400'}"></i></div><div><h4 class="font-bold text-white text-base mb-0.5">${b.name}</h4><p class="text-[10px] text-zinc-400 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> ${b._assigned ? (b.details || 'تكليف إداري') : 'اضغط لمعرفة التفاصيل'}</p></div></div><div class="text-left"><span class="bg-black/50 text-yellow-400 border border-yellow-500/20 px-3 py-1 rounded-lg text-xs font-bold block mb-1.5 whitespace-nowrap">${new Date(b.date).toLocaleDateString('ar-EG')}</span></div></div></div>`;
                 }).join('');
             } else {
@@ -3066,12 +3164,14 @@
     const names=[...new Set([...dayRequests.map(r=>window.getHallById?.(r.hallId)?.name||r.hallName),...daily.map(e=>e.hall),...dayJobs.map(j=>j.place||j.title)].map(x=>String(x||'').trim()).filter(Boolean))];
     const cards=names.map(name=>{
       const requests=hallRequestsOn(name,date),logs=entriesOn(name,date),done=logs.some(e=>e.type==='entry');
+      const hallJobs=dayJobs.filter(j=>(j.place||j.title)===name);
       const color=(state.halls||[]).find(h=>h.name===name)?.color||'#10b981';
-      const status=requests.length?requests.map(r=>r.status==='confirmed'?'موعد مؤكد':'طلب قيد المراجعة').join(' · '):'لا يوجد موعد مرتبط';
+      const status=requests.length?requests.map(r=>r.status==='confirmed'?'موعد مؤكد':'طلب قيد المراجعة').join(' · '):hallJobs.length?'تكليف إداري — دون حجز قاعة':'لا يوجد موعد مرتبط';
       const logText=done?`تم تسجيل اليومية${logs.length>1?` (${logs.length} سجلات)`:''}`:'اليومية غير مسجلة';
+      const assignmentDetails=hallJobs.map(job=>{const team=(job.photographers||[]).join('، ');return `<div class="mt-2 rounded-lg border border-violet-300/10 bg-violet-400/[0.045] px-2.5 py-2"><div class="flex flex-wrap items-center gap-2"><span class="text-[9px] font-bold text-violet-200">${job.hallRequestId?'تكليف مرتبط':'تكليف يدوي'}</span><span class="text-[9px] text-zinc-300">${esc(job.shift||'نهاري')}</span></div>${team?`<p class="text-[10px] text-emerald-200 mt-1"><i data-lucide="users-round" class="w-3 h-3 inline ml-1"></i>الفريق: ${esc(team)}</p>`:''}${job.note?`<p class="text-[9px] text-zinc-400 mt-1">${esc(job.note)}</p>`:''}</div>`;}).join('');
       const calendarRequests=requests;
       const calendarLinks=calendarRequests.map(r=>`<a target="_blank" rel="noopener noreferrer" href="${esc(window.getHallGoogleCalendarLink(r))}" aria-label="إضافة موعد ${esc(name)} ${esc(r.period||'')} إلى تقويم جوجل" title="إضافة الموعد إلى تقويم جوجل" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[10px] font-bold border border-blue-400/25 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 transition">${calendarRequests.length>1?`تقويم جوجل · ${esc(r.period||'موعد')}`:'تقويم جوجل'} <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i></a>`).join('');
-      return `<div class="calendar-hall-action flex-wrap ${done?'is-done':''}"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="hall-color-dot" style="background:${esc(color)};color:${esc(color)}"></span><b class="text-sm text-white truncate">${esc(name)}</b><span class="text-[9px] px-2 py-1 rounded-full ${done?'bg-emerald-500/10 text-emerald-300':'bg-amber-500/10 text-amber-200'}">${logText}</span></div><p class="text-[10px] text-zinc-500 mt-1 mr-5">${esc(status)}</p></div><div class="flex flex-wrap items-center gap-2 shrink-0"><button type="button" onclick="window.openHallDailyEntry('${esc(name).replace(/'/g,"\\'")}','${date}')" class="shrink-0 px-3 py-2 rounded-lg text-[10px] font-bold border ${done?'bg-white/5 border-white/10 text-zinc-200 hover:bg-white/10':'bg-emerald-500/15 border-emerald-400/25 text-emerald-200 hover:bg-emerald-500/25'}">${done?'تعديل اليومية':'تسجيل اليومية'} <i data-lucide="${done?'file-pen-line':'notebook-pen'}" class="w-3.5 h-3.5 inline mr-1"></i></button>${calendarLinks}</div></div>`;
+      return `<div class="calendar-hall-action flex-wrap ${done?'is-done':''}"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="hall-color-dot" style="background:${esc(color)};color:${esc(color)}"></span><b class="text-sm text-white truncate">${esc(name)}</b><span class="text-[9px] px-2 py-1 rounded-full ${done?'bg-emerald-500/10 text-emerald-300':'bg-amber-500/10 text-amber-200'}">${logText}</span></div><p class="text-[10px] text-zinc-500 mt-1 mr-5">${esc(status)}</p>${assignmentDetails}</div><div class="flex flex-wrap items-center gap-2 shrink-0"><button type="button" onclick="window.openHallDailyEntry('${esc(name).replace(/'/g,"\\'")}','${date}')" class="shrink-0 px-3 py-2 rounded-lg text-[10px] font-bold border ${done?'bg-white/5 border-white/10 text-zinc-200 hover:bg-white/10':'bg-emerald-500/15 border-emerald-400/25 text-emerald-200 hover:bg-emerald-500/25'}">${done?'تعديل اليومية':'تسجيل اليومية'} <i data-lucide="${done?'file-pen-line':'notebook-pen'}" class="w-3.5 h-3.5 inline mr-1"></i></button>${calendarLinks}</div></div>`;
     }).join('');
     const bookingsHtml=bookings.length?`<div class="rounded-xl border border-rose-400/15 bg-rose-400/[0.035] p-3"><h4 class="text-[11px] font-bold text-rose-200 mb-2 flex items-center gap-2"><i data-lucide="calendar-check" class="w-4 h-4"></i> حجوزات العملاء (${bookings.length})</h4><div class="space-y-2">${bookings.map(b=>`<div class="flex justify-between gap-3 text-xs"><span class="text-white font-bold">${esc(b.name||'حجز')}</span><span class="text-zinc-400">${esc(b.status==='completed'?'مكتمل':'قيد المتابعة')}</span></div>`).join('')}</div></div>`:'';
     const unmatched=daily.filter(e=>!e.hall||!names.includes(e.hall));
@@ -3092,9 +3192,11 @@
       const req=(state.hallRequests||[]).filter(r=>r.date===d&&r.status!=='rejected');
       const bookings=(state.bookings||[]).filter(b=>b.date===d);
       const logs=(state.dailyEntries||[]).filter(e=>(e.date||'')===d&&e.type==='entry');
-      const hallEvents=req.slice(0,2).map(r=>{const h=window.getHallById?.(r.hallId),c=h?.color||'#22d3ee';return `<span class="dashboard-hall-event" style="background:${c}20;color:${c};border-right:2px solid ${c}" title="${esc(h?.name||r.hallName)} · ${esc(r.period||'') }">${esc(h?.name||r.hallName)}${r.period?' · '+esc(r.period):''}</span>`}).join('');
+      const dayJobs=(state.upcomingJobs||[]).filter(j=>j.date===d);
+      const hallEvents=req.slice(0,1).map(r=>{const h=window.getHallById?.(r.hallId),rawColor=String(h?.color||'#22d3ee'),c=/^#[0-9a-f]{3,8}$/i.test(rawColor)?rawColor:'#22d3ee';return `<span class="dashboard-hall-event" style="background:${c}20;color:${c};border-right:2px solid ${c}" title="${esc(h?.name||r.hallName)} · ${esc(r.period||'') }">${esc(h?.name||r.hallName)}${r.period?' · '+esc(r.period):''}</span>`}).join('')+(req.length>1?`<span class="dashboard-hall-event bg-cyan-500/10 text-cyan-200">+${req.length-1} مواعيد قاعات</span>`:'');
+      const assignmentEvents=dayJobs.slice(0,1).map(job=>{const place=job.place||job.title||'تكليف تصوير',hall=(state.halls||[]).find(h=>h.name===place),rawColor=String(hall?.color||'#a78bfa'),color=/^#[0-9a-f]{3,8}$/i.test(rawColor)?rawColor:'#a78bfa',team=(job.photographers||[]).join('، ');return `<span class="dashboard-assignment-event" style="--assignment-color:${esc(color)}" title="${esc(place)} · ${esc(job.shift||'نهاري')}${team?' · '+esc(team):''}">تكليف · ${esc(place)}${job.shift?` · ${esc(job.shift)}`:''}</span>`;}).join('')+(dayJobs.length>1?`<span class="dashboard-assignment-more">+${dayJobs.length-1} تكليفات أخرى</span>`:'');
       const meta=[];if(bookings.length)meta.push(`<span class="dashboard-hall-event bg-rose-500/10 text-rose-200">${bookings.length} حجز</span>`);if(logs.length)meta.push(`<span class="dashboard-hall-event bg-emerald-500/10 text-emerald-200">${logs.length} يومية</span>`);
-      out+=`<button type="button" onclick="window.openBookingForDate('${d}')" class="dashboard-hall-day text-right ${d===today()?'ring-1 ring-white/45':''}"><span class="text-xs font-bold text-white">${n}</span>${hallEvents}${meta.join('')}</button>`;
+      out+=`<button type="button" onclick="window.openBookingForDate('${d}')" class="dashboard-hall-day text-right ${d===today()?'ring-1 ring-white/45':''}" aria-label="${d} · ${dayJobs.length?`${dayJobs.length} تكليفات تصوير`:''}"><span class="text-xs font-bold text-white">${n}</span>${hallEvents}${assignmentEvents}${meta.join('')}</button>`;
     }
     cal.innerHTML=out;if(window.lucide)window.lucide.createIcons();
   };
@@ -3287,16 +3389,20 @@
     }
     const year=window.photogHallCalendarYear,month=window.photogHallCalendarMonth;
     const title=byId('photogHallCalendarTitle');if(title)title.textContent=new Date(year,month,1).toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+    const photographerName=String(window.currentTrackingPhotog||'');
     const first=new Date(year,month,1).getDay(),total=new Date(year,month+1,0).getDate();let html='';
     for(let i=0;i<first;i++)html+='<div aria-hidden="true"></div>';
     for(let day=1;day<=total;day++){
       const date=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
       const requests=((list().hallRequests)||[]).filter(r=>r.status==='confirmed'&&r.date===date);
-      if(!requests.length){html+=`<div class="photog-hall-day-cell" aria-label="${date}"><span class="photog-hall-day-number">${day}</span></div>`;continue;}
-      const grouped=[];requests.forEach(r=>{const h=hallFor(r),key=String(h.id||h.name);let g=grouped.find(x=>x.key===key);if(!g){g={key,name:h.name||r.hallName||'قاعة',color:h.color||'#06b6d4',count:0};grouped.push(g);}g.count++;});
-      const primary=grouped[0],labels=grouped.slice(0,2).map(g=>`<span class="photog-hall-day-label" style="background:${escapeHtml(g.color)}22;color:${escapeHtml(g.color)};border-right:2px solid ${escapeHtml(g.color)}" title="${escapeHtml(g.name)}">${escapeHtml(g.name)}${g.count>1?` · ${g.count} مواعيد`:''}</span>`).join('');
-      const more=grouped.length>2?`<span class="text-[8px] text-zinc-300 mt-1">+${grouped.length-2} قاعات</span>`:'';
-      html+=`<button type="button" onclick="window.openPhotogHallDay('${date}')" class="photog-hall-day-cell is-booked" style="--hall-cal-color:${escapeHtml(primary.color)}" aria-label="عرض حجوزات القاعات يوم ${date}"><span class="photog-hall-day-number">${day}</span>${labels}${more}</button>`;
+      const assignedJobs=((list().upcomingJobs)||[]).filter(job=>job.date===date&&photographerName&&(job.photographers||[]).includes(photographerName));
+      if(!requests.length&&!assignedJobs.length){html+=`<div class="photog-hall-day-cell" aria-label="${date}"><span class="photog-hall-day-number">${day}</span></div>`;continue;}
+      const grouped=[];requests.forEach(r=>{const h=hallFor(r),key=String(h.id||h.name);let g=grouped.find(x=>x.key===key);if(!g){g={key,name:h.name||r.hallName||'قاعة',color:h.color||'#06b6d4',count:0,assigned:false};grouped.push(g);}g.count++;g.assigned=g.assigned||assignedJobs.some(job=>String(job.hallRequestId||'')===String(r.id));});
+      const primary=grouped[0],labels=grouped.slice(0,2).map(g=>`<span class="photog-hall-day-label" style="background:${escapeHtml(g.color)}22;color:${escapeHtml(g.color)};border-right:2px solid ${escapeHtml(g.color)}" title="${escapeHtml(g.name)}">${escapeHtml(g.name)}${g.assigned?' · فريقك':''}${g.count>1?` · ${g.count} مواعيد`:''}</span>`).join('');
+      const assignmentLabels=assignedJobs.slice(0,2).map(job=>{const place=job.place||job.title||'تكليف تصوير',hall=hallFor({hallName:place}),rawColor=String(hall.color||'#a78bfa'),color=/^#[0-9a-f]{3,8}$/i.test(rawColor)?rawColor:'#a78bfa',teamSize=(job.photographers||[]).length;return `<span class="photog-assignment-day-label" style="--assignment-color:${escapeHtml(color)}" title="تكليف ${escapeHtml(place)} · ${escapeHtml(job.shift||'نهاري')}">تكليف · ${escapeHtml(place)}${job.shift?` · ${escapeHtml(job.shift)}`:''}${teamSize>1?` · فريق ${teamSize}`:''}</span>`;}).join('');
+      const itemCount=grouped.length+assignedJobs.length,visibleCount=Math.min(grouped.length,2)+Math.min(assignedJobs.length,2),more=itemCount>visibleCount?`<span class="text-[8px] text-zinc-300 mt-1">+${itemCount-visibleCount} مواعيد/تكليفات</span>`:'';
+      const rawPrimary=String(primary?.color||'#a78bfa'),primaryColor=/^#[0-9a-f]{3,8}$/i.test(rawPrimary)?rawPrimary:'#a78bfa';
+      html+=`<button type="button" onclick="window.openPhotogHallDay('${date}')" class="photog-hall-day-cell is-booked${assignedJobs.length?' has-assignment':''}" style="--hall-cal-color:${escapeHtml(primaryColor)}" aria-label="عرض مواعيد القاعات والتكليفات يوم ${date}"><span class="photog-hall-day-number">${day}</span>${labels}${assignmentLabels}${more}</button>`;
     }
     cal.innerHTML=html;
     if(window.lucide)window.lucide.createIcons();
@@ -3308,20 +3414,22 @@
   window.openPhotogHallDay=function(date){
     const photographer=(list().photographers||[]).find(p=>p.name===window.currentTrackingPhotog);if(!photographer)return;
     const requests=((list().hallRequests)||[]).filter(r=>r.status==='confirmed'&&r.date===date).sort((a,b)=>String(a.period||'').localeCompare(String(b.period||''),'ar'));
-    if(!requests.length)return;
+    const ownJobs=((list().upcomingJobs)||[]).filter(job=>job.date===date&&(job.photographers||[]).includes(photographer.name));
+    if(!requests.length&&!ownJobs.length)return;
     const dateText=new Date(date+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    const periodKey=value=>{const text=String(value||'نهاري').trim().toLocaleLowerCase('ar');if(text.includes('طوال')||text.includes('اليوم')||text.includes('كامل'))return '*';if(text.includes('نهار')||text.includes('صباح'))return 'day';if(text.includes('ليل')||text.includes('مساء')||text.includes('مسائ')||text.includes('عصر'))return 'evening';return text;};
+    const matchesRequest=(job,r)=>{if(job.hallRequestId)return String(job.hallRequestId)===String(r.id);const hallName=hallFor(r).name||r.hallName||'',jobShift=periodKey(job.shift),requestShift=periodKey(r.period||'طوال اليوم');return job.date===r.date&&(job.place===hallName||job.title===hallName)&&(jobShift==='*'||requestShift==='*'||jobShift===requestShift);};
     const cards=requests.map(r=>{
       const h=hallFor(r),name=h.name||r.hallName||'قاعة',color=h.color||'#06b6d4';
-      const isAssigned=((list().upcomingJobs)||[]).some(job=>{
-        if(!(job.photographers||[]).includes(photographer.name))return false;
-        if(job.hallRequestId&&String(job.hallRequestId)===String(r.id))return true;
-        return !job.hallRequestId&&job.date===r.date&&(job.place===name||job.title===name)&&(job.shift||'')===(r.period||'');
-      });
+      const assignment=ownJobs.find(job=>matchesRequest(job,r)),isAssigned=!!assignment;
       const services=Array.isArray(r.services)?r.services.map(x=>typeof x==='string'?x:x?.name).filter(Boolean).join('، '):String(r.services||'').trim();
-      return `<article class="rounded-xl border border-white/10 bg-white/[0.035] p-4" style="border-right:3px solid ${escapeHtml(color)}"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:${escapeHtml(color)}"></span><h4 class="font-bold text-white">${escapeHtml(name)}</h4></div><span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold ${isAssigned?'bg-emerald-500/10 text-emerald-300 border border-emerald-400/20':'bg-zinc-500/10 text-zinc-300 border border-white/10'}"><i data-lucide="${isAssigned?'badge-check':'info'}" class="w-3.5 h-3.5"></i>${isAssigned?'أنت مكلف بهذا الموعد':'غير مكلف بهذا الموعد'}</span></div><div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[11px] text-zinc-300"><span>الفترة: ${escapeHtml(r.period||'طوال اليوم')}</span>${services?`<span>الخدمات: ${escapeHtml(services)}</span>`:''}</div>${r.note?`<p class="text-[11px] text-zinc-400 mt-2">ملاحظات: ${escapeHtml(r.note)}</p>`:''}</article>`;
+      const team=assignment?(assignment.photographers||[]).join('، '):'';
+      return `<article class="rounded-xl border border-white/10 bg-white/[0.035] p-4" style="border-right:3px solid ${escapeHtml(color)}"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:${escapeHtml(color)}"></span><h4 class="font-bold text-white">${escapeHtml(name)}</h4></div><span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold ${isAssigned?'bg-emerald-500/10 text-emerald-300 border border-emerald-400/20':'bg-zinc-500/10 text-zinc-300 border border-white/10'}"><i data-lucide="${isAssigned?'badge-check':'info'}" class="w-3.5 h-3.5"></i>${isAssigned?'أنت مكلف بهذا الموعد':'غير مكلف بهذا الموعد'}</span></div><div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[11px] text-zinc-300"><span>الفترة: ${escapeHtml(r.period||'طوال اليوم')}</span>${services?`<span>الخدمات: ${escapeHtml(services)}</span>`:''}</div>${team?`<p class="text-[11px] text-emerald-200 mt-2"><i data-lucide="users-round" class="w-3.5 h-3.5 inline ml-1"></i>فريق التكليف: ${escapeHtml(team)}</p>`:''}${assignment?.note?`<p class="text-[11px] text-zinc-400 mt-2">ملاحظات التكليف: ${escapeHtml(assignment.note)}</p>`:''}${r.note?`<p class="text-[11px] text-zinc-400 mt-2">ملاحظات القاعة: ${escapeHtml(r.note)}</p>`:''}</article>`;
     }).join('');
-    const body=`<div class="space-y-3"><p class="text-xs text-zinc-400">مواعيد القاعات المؤكدة في ${escapeHtml(dateText)}. هذه التفاصيل للعرض فقط.</p>${cards}</div>`;
-    if(window.showStatsModal)window.showStatsModal(`جدول القاعات — ${dateText}`,body);
+    const looseJobs=ownJobs.filter(job=>!requests.some(r=>matchesRequest(job,r)));
+    const jobCards=looseJobs.map(job=>{const place=job.place||job.title||'تكليف تصوير',hall=hallFor({hallName:place}),rawColor=String(hall.color||'#a78bfa'),color=/^#[0-9a-f]{3,8}$/i.test(rawColor)?rawColor:'#a78bfa',team=(job.photographers||[]).join('، ');return `<article class="rounded-xl border border-violet-300/15 bg-violet-400/[0.045] p-4" style="border-right:3px solid ${escapeHtml(color)}"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="grid place-items-center w-8 h-8 rounded-lg bg-violet-400/10 text-violet-200"><i data-lucide="camera" class="w-4 h-4"></i></span><div><h4 class="font-bold text-white">${escapeHtml(place)}</h4><span class="text-[9px] text-violet-200">${job.hallRequestId?'تكليف فريق':'تكليف يدوي'}</span></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-bold bg-emerald-500/10 text-emerald-200 border border-emerald-400/20">أنت ضمن الفريق</span></div><div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[11px] text-zinc-300"><span>الفترة: ${escapeHtml(job.shift||'نهاري')}</span>${team?`<span>الفريق: ${escapeHtml(team)}</span>`:''}</div>${job.note?`<p class="text-[11px] text-zinc-400 mt-2">ملاحظات: ${escapeHtml(job.note)}</p>`:''}</article>`;}).join('');
+    const body=`<div class="space-y-3"><p class="text-xs text-zinc-400">مواعيد القاعات والتكليفات المسندة إليك في ${escapeHtml(dateText)}.</p>${cards}${jobCards}</div>`;
+    if(window.showStatsModal)window.showStatsModal(`جدول القاعات والتكليفات — ${dateText}`,body);
   };
 
   // Link one assignment to a specific confirmed hall request. Reuse an existing assignment on save.
@@ -3330,29 +3438,176 @@
     if(!select||!value)return;
     if(!Array.from(select.options).some(o=>o.value===String(value))){const option=document.createElement('option');option.value=String(value);option.textContent=label||String(value);select.appendChild(option);}
   };
+  const renderUpcomingHallRequestCards=()=>{
+    const container=byId('adminUpcomingHallCards');if(!container)return;
+    const selected=String(byId('adminUpcomingHallRequest')?.value||window._upcomingHallLinkState?.id||'');
+    const requests=activeHallRequests();
+    const jobs=list().upcomingJobs||[];
+    const manualSelected=!selected;
+    const manual=`<button type="button" class="upcoming-hall-card upcoming-hall-card-manual" data-upcoming-request-id="" data-search="تكليف يدوي بدون حجز" aria-pressed="${manualSelected}" aria-label="اختيار تكليف يدوي دون ربط بحجز" onclick="window.selectUpcomingHallCard(this)"><span class="upcoming-hall-card-icon"><i data-lucide="clipboard-edit"></i></span><span class="upcoming-hall-card-copy"><b>تكليف يدوي</b><small>دون ربط بحجز — أدخل البيانات يدويًا</small></span><span class="upcoming-hall-card-state">${manualSelected?'<i data-lucide="circle-check"></i> محدد':'بدون حجز'}</span></button>`;
+    const cards=requests.map(r=>{
+      const h=hallFor(r),name=h?.name||r.hallName||'قاعة';
+      const rawColor=String(h?.color||'#06b6d4'),color=/^#[0-9a-f]{3,8}$/i.test(rawColor)?rawColor:'#06b6d4';
+      const period=r.period||'طوال اليوم';
+      const dateText=r.date?new Date(r.date+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'short'}):'تاريخ غير محدد';
+      const isSelected=String(r.id)===selected;
+      const assignedJob=jobs.find(j=>String(j.hallRequestId||'')===String(r.id));
+      const assignedPhotographers=Array.from(new Set((assignedJob?.photographers||[]).filter(Boolean)));
+      const assignedCount=assignedPhotographers.length;
+      const searchText=`${r.date||''} ${dateText} ${name} ${period}`.toLocaleLowerCase('ar');
+      return `<button type="button" class="upcoming-hall-card${isSelected?' is-selected':''}${assignedCount?' has-assignment':''}" style="--upcoming-hall-color:${color}" data-has-team="${assignedCount>0}" data-upcoming-request-id="${escapeHtml(r.id)}" data-search="${escapeHtml(searchText)}" aria-pressed="${isSelected}" aria-label="اختيار حجز ${escapeHtml(name)} بتاريخ ${escapeHtml(r.date||'')}، الفترة ${escapeHtml(period)}${assignedCount?`، مخصص له ${assignedCount} مصورين`:''}" onclick="window.selectUpcomingHallCard(this)"><span class="upcoming-hall-card-icon"><i data-lucide="calendar-days"></i></span><span class="upcoming-hall-card-copy"><b>${escapeHtml(name)}</b><small>${escapeHtml(dateText)} · ${escapeHtml(r.date||'')}</small><small>الفترة: ${escapeHtml(period)}</small>${assignedCount?`<small class="upcoming-hall-card-team-badge"><i data-lucide="users-round"></i>${assignedCount} مصورين معيّنون</small>`:''}</span><span class="upcoming-hall-card-state">${isSelected?'<i data-lucide="circle-check"></i> محدد':assignedCount?'<i data-lucide="users-round"></i> فريق محدد':assignedJob?'تكليف موجود':'اختيار'}</span></button>`;
+    }).join('');
+    container.innerHTML=manual+cards+(requests.length?'':'<p class="upcoming-hall-empty">لا توجد حجوزات مؤكدة قادمة.</p>');
+    const count=byId('adminUpcomingHallCount');if(count)count.textContent=`${requests.length} حجز مؤكد`;
+    window.filterUpcomingHallCards?.(byId('adminUpcomingHallSearch')?.value||'');
+    if(window.lucide)window.lucide.createIcons();
+  };
+  window.filterUpcomingHallCards=function(value){
+    const container=byId('adminUpcomingHallCards');if(!container)return;
+    const query=String(value||'').trim().toLocaleLowerCase('ar');
+    container.querySelectorAll('.upcoming-hall-card').forEach(card=>{card.hidden=!!query&&!String(card.dataset.search||'').toLocaleLowerCase('ar').includes(query);});
+    const empty=container.querySelector('.upcoming-hall-empty');if(empty)empty.hidden=!!query;
+  };
+  let upcomingPhotogModalPreviousFocus=null;
+  const normalizeUpcomingShift=value=>{
+    const text=String(value||'').trim().toLocaleLowerCase('ar');
+    if(text.includes('نهار')||text.includes('صباح'))return 'نهاري';
+    if(text.includes('ليل')||text.includes('مساء')||text.includes('عصر'))return 'مسائي';
+    if(text.includes('طوال')||text.includes('كامل')||text.includes('اليوم'))return 'طوال اليوم';
+    return text;
+  };
+  window.syncUpcomingShiftOptions=function(){
+    const select=byId('adminUpcomingShift');if(!select)return;
+    const current=normalizeUpcomingShift(select.value),locked=!!select.disabled;
+    document.querySelectorAll('.upcoming-shift-option').forEach(button=>{
+      const selected=normalizeUpcomingShift(button.dataset.upcomingShift)===current;
+      button.classList.toggle('is-selected',selected);button.setAttribute('aria-pressed',String(selected));button.disabled=locked;
+    });
+    const hint=byId('upcomingShiftPickerHint');if(hint)hint.textContent=locked?'الفترة مطابقة للحجز المرتبط ولا يمكن تغييرها.':'اختر فترة العمل لهذا التكليف.';
+  };
+  window.selectUpcomingShiftOption=function(button){
+    const select=byId('adminUpcomingShift'),value=String(button?.dataset?.upcomingShift||'');
+    if(!select||select.disabled||!value)return;
+    ensureOption(select,value,value);select.value=value;window.syncUpcomingShiftOptions();window.syncUpcomingPhotogAvailability?.();
+  };
+  window.openUpcomingPhotogModal=function(){
+    const modal=byId('upcomingPhotogModal');if(!modal)return;
+    const id=String(byId('adminUpcomingHallRequest')?.value||''),request=id?((list().hallRequests)||[]).find(r=>String(r.id)===id):null;
+    const context=byId('upcomingPhotogModalContext');
+    if(context){
+      if(request){const h=hallFor(request),name=h?.name||request.hallName||'القاعة';const dateText=request.date?new Date(request.date+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'';context.textContent=`${name} · ${dateText} · ${request.period||'طوال اليوم'}`;}
+      else context.textContent='تكليف يدوي — أدخل بيانات العمل ثم اختر فريق التصوير.';
+    }
+    window.syncUpcomingShiftOptions?.();
+    window.syncUpcomingPhotogAvailability?.();
+    upcomingPhotogModalPreviousFocus=document.activeElement;
+    modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('overflow-hidden');
+    if(window.lucide)window.lucide.createIcons();
+    setTimeout(()=>byId('upcomingPhotogModalClose')?.focus(),30);
+  };
+  window.closeUpcomingPhotogModal=function(){
+    const modal=byId('upcomingPhotogModal');if(!modal)return;
+    modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('overflow-hidden');
+    if(upcomingPhotogModalPreviousFocus?.isConnected)upcomingPhotogModalPreviousFocus.focus();
+  };
+  window._upcomingPhotogSelections=window._upcomingPhotogSelections||Object.create(null);
+  const setUpcomingPhotogChecks=values=>{
+    const selected=new Set((values||[]).map(String));
+    document.querySelectorAll('.admin-upcoming-photog').forEach(cb=>cb.checked=selected.has(String(cb.value)));
+    window.updateUpcomingPhotogSelectionCount?.();
+  };
+  window.selectUpcomingHallCard=function(card){
+    const select=byId('adminUpcomingHallRequest');
+    const id=String(card?.dataset?.upcomingRequestId||'');
+    const previousId=String(select?.value||window._upcomingHallLinkState?.id||'');
+    const previousKey=window._upcomingActivePhotogSelectionKey||previousId||'__manual__';
+    window._upcomingPhotogSelections[previousKey]=Array.from(document.querySelectorAll('.admin-upcoming-photog:checked')).map(cb=>String(cb.value));
+    window.selectUpcomingHallRequest(id);
+    if(id&&String(select?.value||'')!==id)return false;
+    const targetKey=id||'__manual__';
+    const existing=id?((list().upcomingJobs)||[]).find(job=>String(job.hallRequestId||'')===id):null;
+    const nextSelection=Object.prototype.hasOwnProperty.call(window._upcomingPhotogSelections,targetKey)
+      ? window._upcomingPhotogSelections[targetKey]
+      : (existing?.photographers||[]);
+    window._upcomingPhotogSelections[targetKey]=nextSelection.slice();
+    window._upcomingActivePhotogSelectionKey=targetKey;
+    setUpcomingPhotogChecks(nextSelection);
+    window.openUpcomingPhotogModal();
+    return false;
+  };
+  document.addEventListener('keydown',event=>{
+    const modal=byId('upcomingPhotogModal');if(!modal?.classList.contains('is-open'))return;
+    if(event.key==='Escape'){event.preventDefault();window.closeUpcomingPhotogModal();return;}
+    if(event.key==='Tab'){
+      const focusables=Array.from(modal.querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hidden);
+      if(!focusables.length)return;
+      const first=focusables[0],last=focusables[focusables.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+    }
+  });
   const populateHallRequestOptions=()=>{
     const select=byId('adminUpcomingHallRequest');if(!select)return;
     const current=String(select.value||window._upcomingHallLinkState.id||'');
     const requests=activeHallRequests();
     select.innerHTML='<option value="">تكليف عادي — دون ربط بحجز</option>'+requests.map(r=>{
-      const h=hallFor(r),name=h.name||r.hallName||'قاعة';
+      const h=hallFor(r),name=h?.name||r.hallName||'قاعة';
       const assigned=((list().upcomingJobs)||[]).some(j=>String(j.hallRequestId||'')===String(r.id));
       return `<option value="${escapeHtml(r.id)}">${escapeHtml(r.date)} — ${escapeHtml(name)} — ${escapeHtml(r.period||'طوال اليوم')}${assigned?' · تعديل تكليف موجود':''}</option>`;
     }).join('');
     if(current&&requests.some(r=>String(r.id)===current))select.value=current;
+    else select.value='';
+    renderUpcomingHallRequestCards();
   };
   window.updateUpcomingPhotogSelectionCount=function(){const total=document.querySelectorAll('.admin-upcoming-photog').length,selected=document.querySelectorAll('.admin-upcoming-photog:checked').length,badge=byId('adminUpcomingSelectedCount');if(badge)badge.textContent=`${selected} من ${total} محدد`;};
+  const overlapShiftKey=value=>{
+    const text=String(value||'نهاري').trim().toLocaleLowerCase('ar');
+    if(text.includes('طوال')||text.includes('اليوم')||text.includes('كامل'))return '*';
+    if(text.includes('نهار')||text.includes('صباح'))return 'day';
+    if(text.includes('ليل')||text.includes('مساء')||text.includes('مسائ')||text.includes('عصر'))return 'evening';
+    return text||'*';
+  };
+  window.syncUpcomingPhotogAvailability=function(){
+    const date=String(byId('adminUpcomingDate')?.value||'');
+    const shift=String(byId('adminUpcomingShift')?.value||'نهاري');
+    const requestId=String(byId('adminUpcomingHallRequest')?.value||window._upcomingHallLinkState?.id||'');
+    const jobs=(list().upcomingJobs)||[];
+    const currentJob=requestId?jobs.find(job=>String(job.hallRequestId||'')===requestId):null;
+    const currentNames=new Set(currentJob?.photographers||[]);
+    document.querySelectorAll('.admin-upcoming-photog').forEach(box=>{
+      const label=box.closest('label'),info=label?.querySelector('.admin-photog-select-info');if(!label||!info)return;
+      let badge=info.querySelector('.photog-time-availability-badge');
+      if(!badge){badge=document.createElement('small');badge.className='photog-time-availability-badge';info.appendChild(badge);}
+      const conflictingJob=date?jobs.find(job=>{
+        if(requestId&&String(job.hallRequestId||'')===requestId)return false;
+        if(String(job.date||'')!==date||!(job.photographers||[]).includes(box.value))return false;
+        const other=overlapShiftKey(job.shift||'نهاري'),target=overlapShiftKey(shift);
+        return other==='*'||target==='*'||other===target;
+      }):null;
+      box.disabled=!!conflictingJob;
+      label.classList.toggle('is-time-unavailable',!!conflictingJob);
+      badge.classList.toggle('is-busy',!!conflictingJob);badge.classList.toggle('is-current-assignment',!conflictingJob&&currentNames.has(box.value));
+      if(conflictingJob){
+        if(box.checked)box.checked=false;
+        badge.textContent=`تعارض: ${conflictingJob.place||conflictingJob.title||'تكليف آخر'} · ${conflictingJob.shift||'نهاري'}`;
+        badge.title=`المصور مكلف بالفعل بتاريخ ${date} في الفترة ${conflictingJob.shift||'نهاري'}`;
+      }else if(!date){badge.textContent='اختر التاريخ لعرض التوفر';badge.title='اختر تاريخ العمل أولاً لاحتساب التوفر';}
+      else if(currentNames.has(box.value)){badge.textContent='مكلّف بهذا الحجز';badge.title='هذا المصور ضمن التكليف المحدد حالياً';}
+      else{badge.textContent='متاح في هذه الفترة';badge.title=`متاح بتاريخ ${date} في الفترة ${shift}`;}
+    });
+    window.updateUpcomingPhotogSelectionCount?.();
+  };
   const originalToggleUpcomingPhotogs=window.toggleAdminUpcomingPhotogs;
   if(originalToggleUpcomingPhotogs)window.toggleAdminUpcomingPhotogs=function(){const result=originalToggleUpcomingPhotogs.apply(this,arguments);window.updateUpcomingPhotogSelectionCount();return result;};
   const originalUpcomingRender=window.renderAdminUpcoming;
-  if(originalUpcomingRender)window.renderAdminUpcoming=function(){const result=originalUpcomingRender.apply(this,arguments);populateHallRequestOptions();const linkedId=window._upcomingHallLinkState?.id;if(linkedId){const existing=((list().upcomingJobs)||[]).find(j=>String(j.hallRequestId||'')===String(linkedId));if(existing)document.querySelectorAll('.admin-upcoming-photog').forEach(cb=>cb.checked=(existing.photographers||[]).includes(cb.value));}window.updateUpcomingPhotogSelectionCount();return result;};
+  if(originalUpcomingRender)window.renderAdminUpcoming=function(){const result=originalUpcomingRender.apply(this,arguments);populateHallRequestOptions();const linkedId=window._upcomingHallLinkState?.id;if(linkedId){const existing=((list().upcomingJobs)||[]).find(j=>String(j.hallRequestId||'')===String(linkedId));if(existing)document.querySelectorAll('.admin-upcoming-photog').forEach(cb=>cb.checked=(existing.photographers||[]).includes(cb.value));}window.syncUpcomingPhotogAvailability?.();window.updateUpcomingPhotogSelectionCount();return result;};
   window.selectUpcomingHallRequest=function(id){
     const state=window._upcomingHallLinkState||{id:'',draft:null};window._upcomingHallLinkState=state;
     const select=byId('adminUpcomingHallRequest'),date=byId('adminUpcomingDate'),place=byId('adminUpcomingPlace'),custom=byId('adminUpcomingCustomPlace'),shift=byId('adminUpcomingShift');
     id=String(id||'');
     if(!id){
       if(state.id&&state.draft){const d=state.draft;[date,place,custom,shift].forEach(x=>{if(x)x.disabled=false;});if(date)date.value=d.date;if(place){ensureOption(place,d.place,d.place);place.value=d.place;}if(custom)custom.value=d.customPlace;if(shift){ensureOption(shift,d.shift,d.shift);shift.value=d.shift;}}
-      state.id='';state.draft=null;if(select)select.value='';return;
+      state.id='';state.draft=null;if(select)select.value='';renderUpcomingHallRequestCards();return;
     }
     const request=((list().hallRequests)||[]).find(r=>String(r.id)===id&&r.status==='confirmed');
     if(!request){window.showToast?.('هذا الحجز لم يعد مؤكدًا؛ حدّث القائمة واختر حجزًا مؤكدًا','error');if(select)select.value='';return;}
@@ -3365,6 +3620,7 @@
     if(custom){custom.value='';custom.disabled=true;}
     if(shift){const period=request.period||'طوال اليوم';ensureOption(shift,period,period);shift.value=period;shift.disabled=true;}
     if(select)select.value=id;
+    renderUpcomingHallRequestCards();
     const existing=((list().upcomingJobs)||[]).find(j=>String(j.hallRequestId||'')===id);if(existing)document.querySelectorAll('.admin-upcoming-photog').forEach(cb=>cb.checked=(existing.photographers||[]).includes(cb.value));window.updateUpcomingPhotogSelectionCount();
   };
   const originalSaveAssignment=window.saveUpcomingAssignment;
@@ -3381,6 +3637,10 @@
     if(!place)return window.showToast?.('اختر القاعة أو اكتب مكان العمل','error');
     list().upcomingJobs=list().upcomingJobs||[];
     const payload={date,place,shift,note,photographers};
+    const selectionKey=requestId||'__manual__';
+    window._upcomingPhotogSelections=window._upcomingPhotogSelections||Object.create(null);
+    window._upcomingPhotogSelections[selectionKey]=photographers.slice();
+    window._upcomingActivePhotogSelectionKey=selectionKey;
     if(request){payload.hallRequestId=String(request.id);payload.hallId=request.hallId;}
     const existing=request?(list().upcomingJobs||[]).find(j=>String(j.hallRequestId||'')===String(request.id)):null;
     let message;
@@ -3398,5 +3658,182 @@
   document.addEventListener('DOMContentLoaded',()=>{populateHallRequestOptions();window.updateUpcomingPhotogSelectionCount();window.renderPhotogHallCalendar();if(window.lucide)window.lucide.createIcons();});
 })();
 </script>
+
+<div id="upcomingPhotogModal" class="upcoming-photog-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="upcomingPhotogModalTitle" tabindex="-1" onclick="if(event.target===this)window.closeUpcomingPhotogModal()">
+  <div class="upcoming-photog-modal-panel">
+    <div class="upcoming-photog-modal-header">
+      <div class="upcoming-photog-modal-title-wrap"><span class="upcoming-photog-modal-icon"><i data-lucide="users-round"></i></span><div><span class="upcoming-photog-modal-eyebrow">توزيع فريق العمل</span><h2 id="upcomingPhotogModalTitle">اختيار فريق التصوير</h2><p id="upcomingPhotogModalContext">اختر المصورين الذين سينفذون هذا التكليف.</p></div></div>
+      <div class="upcoming-photog-modal-header-actions"><span id="adminUpcomingSelectedCount" class="assignment-selected-count">0 محدد</span><button id="upcomingPhotogModalClose" type="button" class="upcoming-photog-modal-close" aria-label="إغلاق النافذة" onclick="window.closeUpcomingPhotogModal()"><i data-lucide="x"></i></button></div>
+    </div>
+    <div class="upcoming-shift-picker">
+      <div class="upcoming-shift-picker-heading"><b><i data-lucide="sun-moon"></i> فترة العمل</b><small id="upcomingShiftPickerHint">اختر فترة العمل لهذا التكليف.</small></div>
+      <select id="adminUpcomingShift" class="hidden" tabindex="-1" aria-hidden="true"><option value="نهاري">نهاري</option><option value="مسائي">مسائي</option><option value="طوال اليوم">طوال اليوم</option></select>
+      <div class="upcoming-shift-options" role="group" aria-label="اختيار فترة العمل">
+        <button type="button" class="upcoming-shift-option" data-upcoming-shift="نهاري" aria-pressed="false" onclick="window.selectUpcomingShiftOption(this)"><i data-lucide="sun"></i><span>نهاري</span></button>
+        <button type="button" class="upcoming-shift-option" data-upcoming-shift="مسائي" aria-pressed="false" onclick="window.selectUpcomingShiftOption(this)"><i data-lucide="moon"></i><span>مسائي</span></button>
+        <button type="button" class="upcoming-shift-option" data-upcoming-shift="طوال اليوم" aria-pressed="false" onclick="window.selectUpcomingShiftOption(this)"><i data-lucide="clock-3"></i><span>طوال اليوم</span></button>
+      </div>
+    </div>
+    <div class="upcoming-photog-modal-toolbar"><p>اضغط على بطاقة المصور لإضافته أو إلغاء اختياره. يمكنك اختيار أكثر من مصور.</p><button type="button" onclick="window.toggleAdminUpcomingPhotogs()" class="assignment-select-all-btn"><i data-lucide="users-round" class="w-3.5 h-3.5"></i> تحديد / إلغاء الكل</button></div>
+    <div id="adminUpcomingPhotogs" class="admin-upcoming-photogs-grid upcoming-photog-modal-grid"></div>
+    <div class="upcoming-photog-modal-footer"><span><i data-lucide="shield-check"></i> يتم تذكّر فريق كل حجز بشكل مستقل ولا ينتقل إلى حجز آخر؛ أكمل النموذج ثم اضغط «حفظ التكليف».</span><button type="button" class="upcoming-photog-modal-done" onclick="window.closeUpcomingPhotogModal()">تم، متابعة التكليف <i data-lucide="arrow-left"></i></button></div>
+  </div>
+</div>
+
+<style>
+/* تكليفات التقويم: عرض واضح ومختصر ومتجاوب للمصور والإدارة */
+.photog-assignment-day-label{border-right-width:3px!important;font-weight:700;letter-spacing:.01em}
+.photog-upcoming-assignment{min-height:70px}
+.photog-upcoming-copy small{font-size:.58rem!important;color:#a1a1aa!important}
+.dashboard-assignment-event{font-weight:700}
+@media(max-width:520px){.photog-upcoming-assignment{gap:.45rem;padding:.65rem}.photog-upcoming-date{min-width:3rem;font-size:.58rem}.photog-upcoming-copy b{font-size:.7rem}}
+</style>
+<script>
+(function(){
+  const byId=id=>document.getElementById(id);
+  const data=()=>window.state||{};
+  const esc=value=>window.hallEsc?window.hallEsc(value):String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const safeColor=value=>/^#[0-9a-f]{3,8}$/i.test(String(value||''))?String(value):'#8b5cf6';
+  const hallForJob=job=>{
+    const halls=data().halls||[];
+    return halls.find(h=>String(h.id)===String(job.hallId||''))||halls.find(h=>String(h.name||'').trim()===String(job.place||job.title||'').trim())||null;
+  };
+  const ownJobsOn=date=>((data().upcomingJobs)||[]).filter(job=>String(job.date||'')===date&&(job.photographers||[]).some(name=>String(name)===String(window.currentTrackingPhotog||'')));
+  const jobPlace=job=>String(job.place||job.title||hallForJob(job)?.name||'تكليف تصوير');
+  const jobColor=job=>safeColor(hallForJob(job)?.color||job.color||'#8b5cf6');
+
+  // يقتصر تقويم الرابط الخاص على تكليفات المصور الحالي، ولا يكشف حجوزات لم يُكلّف بها.
+  window.renderPhotogHallCalendar=function(){
+    const calendar=byId('photogHallCalendar');if(!calendar)return;
+    if(!Number.isInteger(window.photogHallCalendarYear)||!Number.isInteger(window.photogHallCalendarMonth)){
+      const now=new Date();window.photogHallCalendarYear=now.getFullYear();window.photogHallCalendarMonth=now.getMonth();
+    }
+    const year=window.photogHallCalendarYear,month=window.photogHallCalendarMonth;
+    const title=byId('photogHallCalendarTitle');
+    if(title)title.textContent=new Date(year,month,1).toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+    const first=new Date(year,month,1).getDay(),total=new Date(year,month+1,0).getDate();
+    let html='';for(let i=0;i<first;i++)html+='<div aria-hidden="true"></div>';
+    for(let day=1;day<=total;day++){
+      const date=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const jobs=ownJobsOn(date);
+      if(!jobs.length){html+=`<div class="photog-hall-day-cell" aria-label="${date}"><span class="photog-hall-day-number">${day}</span></div>`;continue;}
+      const labels=jobs.slice(0,2).map(job=>{
+        const place=jobPlace(job),color=jobColor(job),shift=String(job.shift||'نهاري');
+        return `<span class="photog-assignment-day-label" style="--assignment-color:${esc(color)};border-right-color:${esc(color)};color:${esc(color)}" title="${esc(place)} · ${esc(shift)}">${esc(place)} · ${esc(shift)}</span>`;
+      }).join('');
+      const more=jobs.length>2?`<span class="text-[8px] text-zinc-300 mt-1">+${jobs.length-2} تكليفات</span>`:'';
+      const color=jobColor(jobs[0]);
+      html+=`<button type="button" onclick="window.openPhotogHallDay('${date}')" class="photog-hall-day-cell is-booked has-assignment" style="--hall-cal-color:${esc(color)}" aria-label="عرض ${jobs.length} تكليفات مسندة يوم ${date}"><span class="photog-hall-day-number">${day}</span>${labels}${more}</button>`;
+    }
+    calendar.innerHTML=html;if(window.lucide)window.lucide.createIcons();
+  };
+
+  window.openPhotogHallDay=function(date){
+    const jobs=ownJobsOn(String(date||''));if(!jobs.length)return;
+    const dateText=new Date(`${date}T12:00:00`).toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    const cards=jobs.map(job=>{
+      const place=jobPlace(job),color=jobColor(job),team=(job.photographers||[]).join('، ');
+      const type=job.hallRequestId?'تكليف مرتبط بحجز':'تكليف يدوي';
+      return `<article class="rounded-xl border border-violet-300/15 bg-violet-400/[0.045] p-4" style="border-right:3px solid ${esc(color)}"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><span class="grid place-items-center w-8 h-8 rounded-lg bg-violet-400/10 text-violet-200"><i data-lucide="camera" class="w-4 h-4"></i></span><div class="min-w-0"><h4 class="font-bold text-white truncate">${esc(place)}</h4><span class="text-[9px] text-violet-200">${type}</span></div></div><span class="rounded-full px-2.5 py-1 text-[10px] font-bold bg-emerald-500/10 text-emerald-200 border border-emerald-400/20">مكلف</span></div><div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[11px] text-zinc-300"><span>الفترة: ${esc(job.shift||'نهاري')}</span></div>${team?`<p class="text-[10px] text-zinc-400 mt-2"><i data-lucide="users-round" class="w-3.5 h-3.5 inline ml-1"></i>فريق العمل: ${esc(team)}</p>`:''}${job.note?`<p class="text-[10px] text-zinc-400 mt-2">ملاحظة: ${esc(job.note)}</p>`:''}</article>`;
+    }).join('');
+    if(window.showStatsModal)window.showStatsModal(`تكليفات يوم ${dateText}`,`<div class="space-y-3"><p class="text-xs text-zinc-400">التكليفات المسندة إليك في هذا اليوم.</p>${cards}</div>`);
+  };
+
+  // بطاقات الأعمال القادمة تبقى قابلة للنقر لفتح تفاصيل اليوم، لكن دون ازدحام بأسماء الفريق والملاحظات.
+  function simplifyPhotographerUpcoming(){
+    const root=byId('trackPhotogUpcoming');if(!root)return;
+    root.querySelectorAll('.photog-upcoming-assignment').forEach(card=>{
+      const small=card.querySelector('.photog-upcoming-copy small');if(!small)return;
+      const isManual=small.textContent.includes('تكليف يدوي');
+      small.textContent=isManual?'تكليف يدوي':'تكليف مرتبط بموعد القاعة';
+      card.setAttribute('aria-label',`${card.querySelector('.photog-upcoming-date')?.textContent||'موعد'} · ${card.querySelector('.photog-upcoming-copy b')?.textContent||'تكليف تصوير'} · ${small.textContent}`);
+    });
+  }
+  const previousPhotogRender=window.renderPhotogTracking;
+  if(previousPhotogRender)window.renderPhotogTracking=function(){const result=previousPhotogRender.apply(this,arguments);window.renderPhotogHallCalendar();simplifyPhotographerUpcoming();return result;};
+
+  // تقويم الإدارة يعرض اسم المكان والفريق على اليوم مباشرة؛ بقية التفاصيل تظهر عند فتح اليوم.
+  const previousAdminCalendar=window.renderCalendar;
+  if(previousAdminCalendar)window.renderCalendar=function(){
+    const result=previousAdminCalendar.apply(this,arguments);
+    const calendar=byId('dashboardCalendar');if(!calendar)return result;
+    calendar.querySelectorAll('.dashboard-assignment-event').forEach(event=>{
+      const button=event.closest('button'),match=String(button?.getAttribute('onclick')||'').match(/openBookingForDate\('([^']+)'\)/);
+      if(!match)return;
+      const job=((data().upcomingJobs)||[]).find(item=>String(item.date||'')===match[1]);if(!job)return;
+      const place=jobPlace(job),team=(job.photographers||[]).slice(0,2).join('، '),extra=(job.photographers||[]).length>2?` +${job.photographers.length-2}`:'';
+      event.textContent=`تكليف · ${place}${job.shift?` · ${job.shift}`:''}${team?` · ${team}${extra}`:''}`;
+      event.title=`${place} · ${job.shift||'نهاري'}${team?` · المصورون: ${job.photographers.join('، ')}`:''}`;
+    });
+    return result;
+  };
+
+  document.addEventListener('DOMContentLoaded',()=>{window.renderPhotogHallCalendar?.();simplifyPhotographerUpcoming();});
+})();
+</script>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id),state=()=>window.state||{};
+  const esc=v=>window.hallEsc?window.hallEsc(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const color=v=>/^#[0-9a-f]{3,8}$/i.test(String(v||''))?String(v):'#8b5cf6';
+  const hallFor=job=>{const halls=state().halls||[];return halls.find(h=>String(h.id)===String(job.hallId||''))||halls.find(h=>String(h.name||'').trim()===String(job.place||job.title||'').trim())||null;};
+  const placeFor=job=>String(job.place||job.title||hallFor(job)?.name||'قاعة');
+  const assignedJobs=date=>((state().upcomingJobs)||[]).filter(j=>String(j.date||'')===String(date||''));
+
+  // خلايا تقويم الإدارة: القاعة ودرجتها اللونية فقط؛ تفاصيل التكليف تبقى في نافذة اليوم.
+  const oldAdminCalendar=window.renderCalendar;
+  if(oldAdminCalendar)window.renderCalendar=function(){
+    const result=oldAdminCalendar.apply(this,arguments),cal=$('dashboardCalendar');if(!cal)return result;
+    cal.querySelectorAll('.dashboard-hall-day').forEach(cell=>{
+      const match=String(cell.getAttribute('onclick')||'').match(/openBookingForDate\('([^']+)'\)/);if(!match)return;
+      cell.querySelectorAll('.dashboard-assignment-event,.dashboard-assignment-more').forEach(node=>node.remove());
+      const jobs=assignedJobs(match[1]),existing=new Set(Array.from(cell.querySelectorAll('.dashboard-hall-event')).map(node=>String(node.textContent||'').trim()));
+      const seen=new Set();
+      jobs.forEach(job=>{
+        const name=placeFor(job);if(!name||seen.has(name)||existing.has(name))return;seen.add(name);
+        const hall=hallFor(job),c=color(hall?.color||job.color||'#8b5cf6'),label=document.createElement('span');
+        label.className='dashboard-hall-event';label.style.background=`${c}22`;label.style.color=c;label.style.borderRight=`3px solid ${c}`;label.title=name;label.textContent=name;cell.insertBefore(label,cell.lastElementChild||null);
+      });
+    });
+    return result;
+  };
+
+  // تقويم المصور: أسماء القاعات بألوانها، دون عبارة/بيانات التكليف داخل خلية اليوم.
+  window.renderPhotogHallCalendar=function(){
+    const cal=$('photogHallCalendar');if(!cal)return;
+    if(!Number.isInteger(window.photogHallCalendarYear)||!Number.isInteger(window.photogHallCalendarMonth)){const now=new Date();window.photogHallCalendarYear=now.getFullYear();window.photogHallCalendarMonth=now.getMonth();}
+    const year=window.photogHallCalendarYear,month=window.photogHallCalendarMonth,title=$('photogHallCalendarTitle');
+    if(title)title.textContent=new Date(year,month,1).toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+    const first=new Date(year,month,1).getDay(),total=new Date(year,month+1,0).getDate();let html='';
+    for(let i=0;i<first;i++)html+='<div aria-hidden="true"></div>';
+    for(let day=1;day<=total;day++){
+      const date=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const jobs=assignedJobs(date).filter(j=>(j.photographers||[]).some(n=>String(n)===String(window.currentTrackingPhotog||'')));
+      if(!jobs.length){html+=`<div class="photog-hall-day-cell" aria-label="${date}"><span class="photog-hall-day-number">${day}</span></div>`;continue;}
+      const halls=[];jobs.forEach(job=>{const name=placeFor(job);if(!halls.some(h=>h.name===name))halls.push({name,color:color(hallFor(job)?.color||job.color||'#8b5cf6')});});
+      const labels=halls.slice(0,2).map(h=>`<span class="photog-hall-day-label" style="background:${esc(h.color)}22;color:${esc(h.color)};border-right:3px solid ${esc(h.color)}" title="${esc(h.name)}">${esc(h.name)}</span>`).join('');
+      const more=halls.length>2?`<span class="text-[8px] text-zinc-300 mt-1">+${halls.length-2} قاعات</span>`:'';
+      html+=`<button type="button" onclick="window.openPhotogHallDay('${date}')" class="photog-hall-day-cell is-booked has-assignment" style="--hall-cal-color:${esc(halls[0].color)}" aria-label="عرض قاعات يوم ${date}"><span class="photog-hall-day-number">${day}</span>${labels}${more}</button>`;
+    }
+    cal.innerHTML=html;if(window.lucide)window.lucide.createIcons();
+  };
+
+  // تفاصيل يوم المصور مجمعة حسب القاعة، والتكليفات لا تظهر إلا بعد فتح اليوم.
+  window.openPhotogHallDay=function(date){
+    const jobs=assignedJobs(date).filter(j=>(j.photographers||[]).some(n=>String(n)===String(window.currentTrackingPhotog||'')));if(!jobs.length)return;
+    const dateText=new Date(`${date}T12:00:00`).toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}),groups=new Map();
+    jobs.forEach(job=>{const name=placeFor(job);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(job);});
+    const cards=[...groups.entries()].map(([name,items])=>{
+      const c=color(hallFor(items[0])?.color||items[0].color||'#8b5cf6');
+      const details=items.map(job=>`<div class="mt-2 rounded-lg border border-white/10 bg-black/20 px-3 py-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[10px] font-bold text-white">${job.hallRequestId?'تكليف مرتبط بموعد القاعة':'تكليف يدوي'}</span><span class="rounded-full bg-white/5 px-2 py-1 text-[9px] text-zinc-300">${esc(job.shift||'نهاري')}</span></div>${job.note?`<p class="mt-1.5 text-[10px] text-zinc-400">${esc(job.note)}</p>`:''}</div>`).join('');
+      return `<article class="rounded-xl border border-white/10 bg-white/[0.035] p-4" style="border-right:3px solid ${esc(c)}"><div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full" style="background:${esc(c)}"></span><h4 class="font-bold text-white">${esc(name)}</h4></div>${details}</article>`;
+    }).join('');
+    if(window.showStatsModal)window.showStatsModal(`تفاصيل القاعات — ${dateText}`,`<div class="space-y-3"><p class="text-xs text-zinc-400">القاعات والتكليفات المسندة إليك في هذا اليوم.</p>${cards}</div>`);
+  };
+  document.addEventListener('DOMContentLoaded',()=>{window.renderPhotogHallCalendar?.();});
+})();
+</script>
+
 </body>
 </html>
