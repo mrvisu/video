@@ -13,6 +13,35 @@
     <meta name="mobile-web-app-capable" content="yes">
     <!-- Streamlining chunks for progress markers -->
     <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiQ2luZW1hIFN0dWRpbyBQcm8iLCJzaG9ydF9uYW1lIjoiQ2luZW1hIFBybyIsInN0YXJ0X3VybCI6Ii4vIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA1MDUwNSIsInRoZW1lX2NvbG9yIjoiI2UxMWQ0OCIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWwsPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nJTIzZTExZDQ4Jz48cGF0aCBkPSdNMTUgOFY3YTIgMiAwIDAgMC0yLTJIM2EyIDIgMCAwIDAtMiAydjEwYTIgMiAwIDAgMCAyIDJoMTBhMiAyIDAgMCAwIDItMnYtMWw3IDRWNGwtNyA0eicvPjwvc3ZnPiIsInNpemVzIjoiMjQweDI0MCIsInR5cGUiOiJpbWFnZS9zdmcreG1sIn1dfQ==">
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const hallManager = params.get('hallManager');
+        const managerToken = params.get('token');
+        const manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!hallManager || !managerToken || !manifestLink) return;
+
+        try {
+          const currentHref = manifestLink.getAttribute('href');
+          const encoded = currentHref.slice(currentHref.indexOf(',') + 1);
+          const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+          const manifest = JSON.parse(new TextDecoder().decode(bytes));
+
+          // Give every hall manager a stable app identity, and preserve the full
+          // manager URL (including its token) as the installed shortcut target.
+          manifest.id = `${window.location.origin}${window.location.pathname}?hallManager=${encodeURIComponent(hallManager)}`;
+          manifest.start_url = window.location.href;
+          manifest.name = 'Cinema Studio Pro - مدير القاعة';
+          manifest.short_name = 'مدير القاعة';
+          manifestLink.setAttribute(
+            'href',
+            'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest))
+          );
+        } catch (error) {
+          console.warn('تعذر تجهيز اختصار مدير القاعة؛ سيظل رابط الصفحة المباشر متاحًا.', error);
+        }
+      })();
+    </script>
     
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e11d48'><path d='M15 8V7a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1l7 4V4l-7 4z'/></svg>">
     
@@ -2830,7 +2859,7 @@
     state.hallRequests.push({id:'hr_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),hallId:h.id,hallName:h.name,date,period,services,note,status:'requested',createdAt:new Date().toISOString()});
     window.saveState();window.closeHallRequestModal();window.renderManagerCalendar();window.renderManagerRequests();window.showToast('تم إرسال طلب الموعد إلى الإدارة');
   };
-  window.renderManagerRequests=function(){const id=new URLSearchParams(location.search).get('hallManager'),h=window.getHallById?.(id),box=E('managerRequests');if(!h||!box)return;const rs=(state.hallRequests||[]).filter(r=>String(r.hallId)===String(h.id)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));box.innerHTML=`<div class="flex justify-between items-center mb-3"><span class="text-xs text-zinc-400">${rs.length} مواعيد مسجلة</span><button onclick="window.sendAllHallRequestsWhatsApp()" class="bg-green-600/20 text-green-300 border border-green-500/30 px-3 py-2 rounded-lg text-xs font-bold"><i data-lucide="message-circle" class="w-3 h-3 inline"></i> إرسال كل المواعيد واتساب</button></div>`+(rs.map(r=>`<div class="p-3 rounded-xl bg-white/5 border border-white/10 flex flex-wrap justify-between gap-3"><div><b class="text-sm text-white">${r.date}</b><span class="text-xs text-zinc-400 mr-2">${esc(r.period||'طوال اليوم')}</span><p class="text-[10px] text-zinc-500 mt-1">${esc([r.services,r.note].filter(Boolean).join(' · ')||'بدون ملاحظات')}</p></div><div class="flex items-center gap-1"><span class="text-[10px] ${r.status==='confirmed'?'text-blue-300':r.status==='requested'?'text-yellow-300':'text-red-300'} ml-1">${r.status==='confirmed'?'مؤكد':r.status==='requested'?'قيد المراجعة':'مرفوض'}</span><button onclick="window.sendHallRequestWhatsApp('${r.id}')" class="p-2 text-green-300 bg-green-500/10 rounded-lg" title="واتساب"><i data-lucide="message-circle" class="w-4 h-4"></i></button><a target="_blank" href="${window.getHallGoogleCalendarLink(r)}" class="p-2 text-blue-300 bg-blue-500/10 rounded-lg" title="Google Calendar"><i data-lucide="calendar-plus" class="w-4 h-4"></i></a>${r.status==='requested'?`<button onclick="window.cancelManagerRequest('${r.id}')" class="p-2 text-red-300 bg-red-500/10 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>`:''}</div></div>`).join('')||'<p class="text-zinc-500 text-sm text-center p-4">لا توجد أيام مسجلة حتى الآن.</p>');if(window.lucide)lucide.createIcons();};
+  window.renderManagerRequests=function(){const id=new URLSearchParams(location.search).get('hallManager'),h=window.getHallById?.(id),box=E('managerRequests');if(!h||!box)return;const rs=(state.hallRequests||[]).filter(r=>String(r.hallId)===String(h.id)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));box.innerHTML=`<div class="flex justify-between items-center mb-3"><span class="text-xs text-zinc-400">${rs.length} مواعيد مسجلة</span><button onclick="window.sendAllHallRequestsWhatsApp()" class="bg-green-600/20 text-green-300 border border-green-500/30 px-3 py-2 rounded-lg text-xs font-bold"><i data-lucide="message-circle" class="w-3 h-3 inline"></i> إرسال كل المواعيد واتساب</button></div>`+(rs.map(r=>`<div class="p-3 rounded-xl bg-white/5 border border-white/10 flex flex-wrap justify-between gap-3"><div><b class="text-sm text-white">${r.date}</b><span class="text-xs text-zinc-400 mr-2">${esc(r.period||'طوال اليوم')}</span><p class="text-[10px] text-zinc-500 mt-1">${esc([r.services,r.note].filter(Boolean).join(' · ')||'بدون ملاحظات')}</p></div><div class="flex items-center gap-1"><span class="text-[10px] ${r.status==='confirmed'?'text-blue-300':r.status==='requested'?'text-yellow-300':'text-red-300'} ml-1">${r.status==='confirmed'?'مؤكد':r.status==='requested'?'قيد المراجعة':'مرفوض'}</span><button onclick="window.sendHallRequestWhatsApp('${r.id}')" class="p-2 text-green-300 bg-green-500/10 rounded-lg" title="واتساب"><i data-lucide="message-circle" class="w-4 h-4"></i></button><a target="_blank" rel="noopener noreferrer" href="${window.getHallGoogleCalendarLink(r)}" class="p-2 text-blue-300 bg-blue-500/10 rounded-lg" title="إضافة باسم الاستوديو إلى تقويم Google المفتوح على جهازك" aria-label="حفظ موعد القاعة باسم الاستوديو في تقويم Google"><i data-lucide="calendar-plus" class="w-4 h-4"></i></a>${r.status==='requested'?`<button onclick="window.cancelManagerRequest('${r.id}')" class="p-2 text-red-300 bg-red-500/10 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>`:''}</div></div>`).join('')||'<p class="text-zinc-500 text-sm text-center p-4">لا توجد أيام مسجلة حتى الآن.</p>');if(window.lucide)lucide.createIcons();};
   window.renderManagerCalendar=function(){const id=new URLSearchParams(location.search).get('hallManager'),h=window.getHallById?.(id),box=E('managerCalendar');if(!h||!box)return;const y=managerCalYear,m=managerCalMonth,first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),start=first.getDay();if(E('managerMonthTitle'))E('managerMonthTitle').textContent=first.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});let out='';for(let i=0;i<start;i++)out+='<div></div>';for(let d=1;d<=days;d++){const date=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,items=(state.hallRequests||[]).filter(r=>String(r.hallId)===String(h.id)&&r.date===date&&r.status!=='rejected'),past=date<today();out+=`<div class="hall-calendar-day ${past?'opacity-50':''}" ${past?'':'onclick="window.showHallRequestModal(\''+date+'\')"'}><div class="text-xs font-bold text-white">${d}</div>${items.map(r=>`<div class="hall-event ${r.status==='confirmed'?'bg-blue-500/30 text-blue-200':'bg-yellow-500/20 text-yellow-200'}">${r.status==='confirmed'?'مؤكد':'قيد المراجعة'}${r.period?' · '+esc(r.period):''}${r.services?' · '+esc(r.services):''}</div>`).join('')}</div>`}box.innerHTML=out;};
   document.addEventListener('DOMContentLoaded',()=>{if(window.lucide)lucide.createIcons();});
 })();
@@ -2875,9 +2904,14 @@
   // Elegant Google Calendar copy: optional fields are only included when populated.
   window.getHallGoogleCalendarLink=function(r){
     const h=window.getHallById?.(r?.hallId);if(!r||!h)return '#';
-    const title=`🎬 ${h.name}${r.period?` · ${r.period}`:''}`;
-    const lines=[`✨ ${state.studioName||'Mrakby Visuals'} | جدول القاعات`,`📅 التاريخ: ${r.date||''}`,`🏛️ القاعة: ${h.name}`,r.period?`🕒 الفترة: ${r.period}`:'',h.managerName?`👤 مدير القاعة: ${h.managerName}`:'',r.services?`🎥 الخدمات: ${r.services}`:'',r.note?`📝 ملاحظات: ${r.note}`:'','',`نتمنى لكم يومًا مميزًا مليئًا بالإبداع واللقطات الجميلة.`].filter(Boolean);
-    const d=String(r.date||'').replace(/-/g,'');return `https://calendar.google.com/calendar/r/eventedit?text=${encodeURIComponent(title)}&dates=${d}T090000Z/${d}T180000Z&details=${encodeURIComponent(lines.join('\n'))}`;
+    const match=String(r.date||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!match)return '#';
+    const start=new Date(Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3])));
+    if(start.getUTCFullYear()!==Number(match[1])||start.getUTCMonth()!==Number(match[2])-1||start.getUTCDate()!==Number(match[3]))return '#';
+    const end=new Date(start.getTime()+86400000),formatDate=d=>d.toISOString().slice(0,10).replace(/-/g,'');
+    const studioName=String(state.studioName||'Mrakby Visuals').trim();
+    const title=`🎬 ${studioName} — ${h.name}${r.period?` · ${r.period}`:' · موعد قاعة'}`;
+    const lines=[`✨ ${studioName} | جدول القاعات`,`📅 التاريخ: ${r.date}`,`🏛️ القاعة: ${h.name}`,r.period?`🕒 الفترة: ${r.period}`:'',h.managerName?`👤 مدير القاعة: ${h.managerName}`:'',r.services?`🎥 الخدمات: ${r.services}`:'',r.note?`📝 ملاحظات: ${r.note}`:'','',`نتمنى لكم يومًا مميزًا مليئًا بالإبداع واللقطات الجميلة.`].filter(Boolean);
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${formatDate(start)}/${formatDate(end)}&details=${encodeURIComponent(lines.join('\n'))}`;
   };
   window.getGoogleCalendarLink=function(b){
     if(!b||!b.date)return '#';const title=`🎥 ${b.name?`حجز تصوير · ${b.name}`:'حجز تصوير جديد'}`;
@@ -2940,7 +2974,9 @@
       const color=(state.halls||[]).find(h=>h.name===name)?.color||'#10b981';
       const status=requests.length?requests.map(r=>r.status==='confirmed'?'موعد مؤكد':'طلب قيد المراجعة').join(' · '):'لا يوجد موعد مرتبط';
       const logText=done?`تم تسجيل اليومية${logs.length>1?` (${logs.length} سجلات)`:''}`:'اليومية غير مسجلة';
-      return `<div class="calendar-hall-action ${done?'is-done':''}"><div class="min-w-0"><div class="flex items-center gap-2"><span class="hall-color-dot" style="background:${esc(color)};color:${esc(color)}"></span><b class="text-sm text-white truncate">${esc(name)}</b><span class="text-[9px] px-2 py-1 rounded-full ${done?'bg-emerald-500/10 text-emerald-300':'bg-amber-500/10 text-amber-200'}">${logText}</span></div><p class="text-[10px] text-zinc-500 mt-1 mr-5">${esc(status)}</p></div><button type="button" onclick="window.openHallDailyEntry('${esc(name).replace(/'/g,"\\'")}','${date}')" class="shrink-0 px-3 py-2 rounded-lg text-[10px] font-bold border ${done?'bg-white/5 border-white/10 text-zinc-200 hover:bg-white/10':'bg-emerald-500/15 border-emerald-400/25 text-emerald-200 hover:bg-emerald-500/25'}">${done?'تعديل اليومية':'تسجيل اليومية'} <i data-lucide="${done?'file-pen-line':'notebook-pen'}" class="w-3.5 h-3.5 inline mr-1"></i></button></div>`;
+      const calendarRequests=requests;
+      const calendarLinks=calendarRequests.map(r=>`<a target="_blank" rel="noopener noreferrer" href="${esc(window.getHallGoogleCalendarLink(r))}" aria-label="إضافة موعد ${esc(name)} ${esc(r.period||'')} إلى تقويم جوجل" title="إضافة الموعد إلى تقويم جوجل" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[10px] font-bold border border-blue-400/25 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 transition">${calendarRequests.length>1?`تقويم جوجل · ${esc(r.period||'موعد')}`:'تقويم جوجل'} <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i></a>`).join('');
+      return `<div class="calendar-hall-action flex-wrap ${done?'is-done':''}"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="hall-color-dot" style="background:${esc(color)};color:${esc(color)}"></span><b class="text-sm text-white truncate">${esc(name)}</b><span class="text-[9px] px-2 py-1 rounded-full ${done?'bg-emerald-500/10 text-emerald-300':'bg-amber-500/10 text-amber-200'}">${logText}</span></div><p class="text-[10px] text-zinc-500 mt-1 mr-5">${esc(status)}</p></div><div class="flex flex-wrap items-center gap-2 shrink-0"><button type="button" onclick="window.openHallDailyEntry('${esc(name).replace(/'/g,"\\'")}','${date}')" class="shrink-0 px-3 py-2 rounded-lg text-[10px] font-bold border ${done?'bg-white/5 border-white/10 text-zinc-200 hover:bg-white/10':'bg-emerald-500/15 border-emerald-400/25 text-emerald-200 hover:bg-emerald-500/25'}">${done?'تعديل اليومية':'تسجيل اليومية'} <i data-lucide="${done?'file-pen-line':'notebook-pen'}" class="w-3.5 h-3.5 inline mr-1"></i></button>${calendarLinks}</div></div>`;
     }).join('');
     const bookingsHtml=bookings.length?`<div class="rounded-xl border border-rose-400/15 bg-rose-400/[0.035] p-3"><h4 class="text-[11px] font-bold text-rose-200 mb-2 flex items-center gap-2"><i data-lucide="calendar-check" class="w-4 h-4"></i> حجوزات العملاء (${bookings.length})</h4><div class="space-y-2">${bookings.map(b=>`<div class="flex justify-between gap-3 text-xs"><span class="text-white font-bold">${esc(b.name||'حجز')}</span><span class="text-zinc-400">${esc(b.status==='completed'?'مكتمل':'قيد المتابعة')}</span></div>`).join('')}</div></div>`:'';
     const unmatched=daily.filter(e=>!e.hall||!names.includes(e.hall));
