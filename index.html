@@ -1269,7 +1269,7 @@
                         }
                     }
                 }
-                if (d.type === 'entry' && d.gear && d.gear.assignedTo === pName) {
+                if (d.type === 'entry' && d.gear && d.gear.assignedTo === pName && Number(d.gear.amount) > 0) {
                     if (type === 'all' || type === 'net' || type === 'equipment' || (type === 'unsettled' && !d.gear.isSettled)) addGear(dDate, `إيجار معدات: ${d.gear.note}`, d.gear.amount, d.id);
                 }
             });
@@ -2612,7 +2612,7 @@
                     }
                 }
                 
-                if (d.type === 'entry' && d.gear && d.gear.assignedTo === p.name) {
+                if (d.type === 'entry' && d.gear && d.gear.assignedTo === p.name && Number(d.gear.amount) > 0) {
                     tGear += (d.gear.amount || 0);
                     if (!d.gear.isSettled) items.push({ date: d.date || d.id, text: `إيجار معدات: ${d.gear.note}`, val: (d.gear.amount || 0), type: 'gear-rental', id: d.id });
                 }
@@ -3832,6 +3832,84 @@
     if(window.showStatsModal)window.showStatsModal(`تفاصيل القاعات — ${dateText}`,`<div class="space-y-3"><p class="text-xs text-zinc-400">القاعات والتكليفات المسندة إليك في هذا اليوم.</p>${cards}</div>`);
   };
   document.addEventListener('DOMContentLoaded',()=>{window.renderPhotogHallCalendar?.();});
+})();
+</script>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id),state=()=>window.state||{};
+  const esc=v=>window.hallEsc?window.hallEsc(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeColor=v=>/^#[0-9a-f]{3,8}$/i.test(String(v||''))?String(v):'#06b6d4';
+  const halls=()=>state().halls||[];
+  const hallForRequest=r=>window.getHallById?.(r.hallId)||halls().find(h=>String(h.id)===String(r.hallId)||h.name===r.hallName)||{name:r.hallName||'قاعة',color:'#06b6d4'};
+  const hallForJob=j=>window.getHallById?.(j.hallId)||halls().find(h=>String(h.id)===String(j.hallId||'')||h.name===String(j.place||j.title||''))||{name:j.place||j.title||'قاعة',color:'#a78bfa'};
+  const requestsOn=date=>(state().hallRequests||[]).filter(r=>String(r.date||'')===date&&r.status!=='rejected');
+  const myJobsOn=date=>(state().upcomingJobs||[]).filter(j=>String(j.date||'')===date&&(j.photographers||[]).some(n=>String(n)===String(window.currentTrackingPhotog||'')));
+  const hallName=r=>String(hallForRequest(r).name||r.hallName||'قاعة');
+
+  // المصورون يرون كل موعد قاعة غير مرفوض (مؤكد أو قيد المراجعة) بألوان القاعات.
+  window.renderPhotogHallCalendar=function(){
+    const cal=$('photogHallCalendar');if(!cal)return;
+    if(!Number.isInteger(window.photogHallCalendarYear)||!Number.isInteger(window.photogHallCalendarMonth)){const now=new Date();window.photogHallCalendarYear=now.getFullYear();window.photogHallCalendarMonth=now.getMonth();}
+    const year=window.photogHallCalendarYear,month=window.photogHallCalendarMonth,title=$('photogHallCalendarTitle');
+    if(title)title.textContent=new Date(year,month,1).toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+    const first=new Date(year,month,1).getDay(),total=new Date(year,month+1,0).getDate();let html='';
+    for(let i=0;i<first;i++)html+='<div aria-hidden="true"></div>';
+    for(let n=1;n<=total;n++){
+      const date=`${year}-${String(month+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`;
+      const dayRequests=requestsOn(date),jobs=myJobsOn(date),entries=[];
+      dayRequests.forEach(r=>{const h=hallForRequest(r),name=hallName(r);if(!entries.some(x=>x.name===name))entries.push({name,color:safeColor(h.color),request:true});});
+      jobs.forEach(j=>{const h=hallForJob(j),name=String(j.place||j.title||h.name||'قاعة');if(!entries.some(x=>x.name===name))entries.push({name,color:safeColor(h.color),request:false});});
+      if(!entries.length){html+=`<div class="photog-hall-day-cell" aria-label="${date}"><span class="photog-hall-day-number">${n}</span></div>`;continue;}
+      const labels=entries.slice(0,2).map(x=>`<span class="photog-hall-day-label" style="background:${esc(x.color)}22;color:${esc(x.color)};border-right:3px solid ${esc(x.color)}" title="${esc(x.name)}">${esc(x.name)}</span>`).join('');
+      const more=entries.length>2?`<span class="text-[8px] text-zinc-300 mt-1">+${entries.length-2} قاعات</span>`:'';
+      html+=`<button type="button" onclick="window.openPhotogHallDay('${date}')" class="photog-hall-day-cell is-booked${jobs.length?' has-assignment':''}" style="--hall-cal-color:${esc(entries[0].color)}" aria-label="عرض مواعيد القاعات يوم ${date}"><span class="photog-hall-day-number">${n}</span>${labels}${more}</button>`;
+    }
+    cal.innerHTML=html;if(window.lucide)window.lucide.createIcons();
+  };
+
+  // عند فتح اليوم: المواعيد حسب القاعة، وتفاصيل التكليف اليدوي للمصور المكلف فقط.
+  window.openPhotogHallDay=function(date){
+    const reqs=requestsOn(String(date||'')),jobs=myJobsOn(String(date||''));if(!reqs.length&&!jobs.length)return;
+    const dateText=new Date(`${date}T12:00:00`).toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}),groups=new Map();
+    const getGroup=name=>{if(!groups.has(name))groups.set(name,{color:'#06b6d4',requests:[],jobs:[]});return groups.get(name);};
+    reqs.forEach(r=>{const h=hallForRequest(r),g=getGroup(hallName(r));g.color=safeColor(h.color);g.requests.push(r);});
+    jobs.forEach(j=>{const h=hallForJob(j),name=String(j.place||j.title||h.name||'قاعة'),g=getGroup(name);g.color=safeColor(h.color);g.jobs.push(j);});
+    const cards=[...groups.entries()].map(([name,g])=>{
+      const appointmentHtml=g.requests.map(r=>`<div class="mt-2 rounded-lg border border-white/10 bg-black/20 px-3 py-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[10px] font-bold text-zinc-200">${r.status==='confirmed'?'موعد مؤكد':'موعد قيد المراجعة'}</span><span class="rounded-full bg-white/5 px-2 py-1 text-[9px] text-zinc-300">${esc(r.period||'طوال اليوم')}</span></div>${r.services?`<p class="mt-1.5 text-[10px] text-zinc-400">الخدمات: ${esc(Array.isArray(r.services)?r.services.join('، '):r.services)}</p>`:''}</div>`).join('');
+      const assignmentHtml=g.jobs.map(j=>`<div class="mt-2 rounded-lg border border-violet-300/15 bg-violet-400/[0.045] px-3 py-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[10px] font-bold text-violet-200">${j.hallRequestId?'تكليف مرتبط بموعد القاعة':'تكليف يدوي مسند إليك'}</span><span class="rounded-full bg-white/5 px-2 py-1 text-[9px] text-zinc-300">${esc(j.shift||'نهاري')}</span></div>${j.note?`<p class="mt-1.5 text-[10px] text-zinc-400">${esc(j.note)}</p>`:''}</div>`).join('');
+      return `<article class="rounded-xl border border-white/10 bg-white/[0.035] p-4" style="border-right:3px solid ${esc(g.color)}"><div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full" style="background:${esc(g.color)}"></span><h4 class="font-bold text-white">${esc(name)}</h4></div>${appointmentHtml}${assignmentHtml}</article>`;
+    }).join('');
+    if(window.showStatsModal)window.showStatsModal(`مواعيد القاعات — ${dateText}`,`<div class="space-y-3"><p class="text-xs text-zinc-400">مواعيد القاعات المسجلة، والتكليفات المسندة إليك في هذا اليوم.</p>${cards}</div>`);
+  };
+  document.addEventListener('DOMContentLoaded',()=>window.renderPhotogHallCalendar?.());
+})();
+</script>
+
+<style>
+.photog-equipment-rental-summary.is-hidden{display:none!important}
+</style>
+<script>
+(function(){
+  const id=x=>document.getElementById(x),state=()=>window.state||{};
+  function syncPhotogEquipmentRental(){
+    const total=id('trackPhotogEquipmentRental');if(!total)return;
+    const card=total.closest('[onclick*="showPhotogStatLog"]')||total.parentElement;
+    if(!card)return;
+    const visibleAmount=(state().dailyEntries||[]).reduce((sum,entry)=>{
+      const date=entry.date||entry.id;
+      if(entry.type!=='entry'||!entry.gear||entry.gear.assignedTo!==window.currentTrackingPhotog||!(Number(entry.gear.amount)>0))return sum;
+      if(window.isCurrentMonth&&!window.isCurrentMonth(date))return sum;
+      return sum+Number(entry.gear.amount||0);
+    },0);
+    card.classList.toggle('photog-equipment-rental-summary',true);
+    card.classList.toggle('is-hidden',visibleAmount<=0);
+    const items=window.currentPhotogItems;
+    if(Array.isArray(items))window.currentPhotogItems=items.filter(item=>item.type!=='gear-rental'||Number(item.val)>0);
+  }
+  const previous=window.renderPhotogTracking;
+  if(previous)window.renderPhotogTracking=function(){const result=previous.apply(this,arguments);syncPhotogEquipmentRental();return result;};
+  document.addEventListener('DOMContentLoaded',syncPhotogEquipmentRental);
 })();
 </script>
 
