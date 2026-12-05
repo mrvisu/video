@@ -3135,8 +3135,8 @@
     if(start.getUTCFullYear()!==Number(match[1])||start.getUTCMonth()!==Number(match[2])-1||start.getUTCDate()!==Number(match[3]))return '#';
     const end=new Date(start.getTime()+86400000),formatDate=d=>d.toISOString().slice(0,10).replace(/-/g,'');
     const studioName=String(state.studioName||'Mrakby Visuals').trim();
-    const title=`🎬 ${studioName} — ${h.name}${r.period?` · ${r.period}`:' · موعد قاعة'}`;
-    const lines=[`✨ ${studioName} | جدول القاعات`,`📅 التاريخ: ${r.date}`,`🏛️ القاعة: ${h.name}`,r.period?`🕒 الفترة: ${r.period}`:'',h.managerName?`👤 مدير القاعة: ${h.managerName}`:'',r.services?`🎥 الخدمات: ${r.services}`:'',r.note?`📝 ملاحظات: ${r.note}`:'','',`نتمنى لكم يومًا مميزًا مليئًا بالإبداع واللقطات الجميلة.`].filter(Boolean);
+    const title=String(h.name||'').trim();
+    const lines=[`✨ ${studioName} | تفاصيل موعد القاعة`,`📅 التاريخ: ${r.date}`,`🏛️ القاعة: ${h.name}`,r.period?`🕒 الفترة: ${r.period}`:'',h.managerName?`👤 مدير القاعة: ${h.managerName}`:'',r.services?`🎥 الخدمات: ${r.services}`:'',r.note?`📝 ملاحظات: ${r.note}`:'','',`نتمنى لكم يومًا مميزًا مليئًا بالإبداع واللقطات الجميلة.`].filter(Boolean);
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${formatDate(start)}/${formatDate(end)}&details=${encodeURIComponent(lines.join('\n'))}`;
   };
   window.getGoogleCalendarLink=function(b){
