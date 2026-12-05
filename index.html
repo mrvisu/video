@@ -42,7 +42,39 @@
         }
       })();
     </script>
-    
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const photographer = params.get('photographer');
+        const token = params.get('token');
+        const manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!photographer || !manifestLink) return;
+        try {
+          const currentHref = manifestLink.getAttribute('href');
+          const raw = currentHref.includes(',') ? currentHref.slice(currentHref.indexOf(',') + 1) : '';
+          const json = currentHref.startsWith('data:application/manifest+json;base64,')
+            ? new TextDecoder().decode(Uint8Array.from(atob(raw), c => c.charCodeAt(0)))
+            : decodeURIComponent(raw);
+          const manifest = JSON.parse(json);
+          const stableId = `${window.location.origin}${window.location.pathname}?photographer=${encodeURIComponent(photographer)}`;
+          manifest.id = stableId;
+          manifest.start_url = window.location.href;
+          manifest.scope = `${window.location.origin}${window.location.pathname}`;
+          manifest.name = 'Cinema Studio Pro - رابط المصور';
+          manifest.short_name = 'رابط المصور';
+          manifest.display = 'standalone';
+          manifestLink.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
+          const title = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+          if (title) title.setAttribute('content', 'رابط المصور');
+          // iOS Home Screen web apps launch the page from which they were added.
+          // Keep the current photographer URL intact, including token and phone parameters.
+          if (token) window.history.replaceState(window.history.state, '', window.location.href);
+        } catch (error) {
+          console.warn('تعذر تجهيز اختصار رابط المصور؛ استخدم رابط المصور الحالي عند الإضافة للشاشة الرئيسية.', error);
+        }
+      })();
+    </script>
+
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e11d48'><path d='M15 8V7a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1l7 4V4l-7 4z'/></svg>">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,7 +442,20 @@
         .photog-upcoming-copy small{display:block;margin-top:.18rem;color:#a1a1aa;font-size:.61rem;line-height:1.45}
         .photog-upcoming-period{display:inline-flex;align-items:center;gap:.25rem;flex:none;padding:.28rem .45rem;border:1px solid rgba(196,181,253,.14);border-radius:999px;background:rgba(139,92,246,.1);color:#ddd6fe;font-size:.55rem;font-weight:700}
         @media(max-width:520px){.photog-upcoming-assignment{padding:.7rem;gap:.5rem}.photog-upcoming-date{min-width:2.9rem;padding:.35rem}.photog-upcoming-period{font-size:.5rem}.photog-assignment-day-label{font-size:.46rem}}
-    </style>
+    
+        /* Compact, polished hall/day tools and assignment roster in the admin calendar modal */
+        .calendar-day-tools{display:flex;align-items:center;gap:.4rem;flex:none}
+        .calendar-day-tool{display:inline-grid;place-items:center;width:2.05rem;height:2.05rem;padding:0!important;border-radius:.7rem!important}
+        .calendar-day-tool svg{width:1rem!important;height:1rem!important}
+        .calendar-assignment-panel{margin-top:.55rem;padding:.55rem .65rem;border:1px solid rgba(167,139,250,.16);border-radius:.8rem;background:linear-gradient(120deg,rgba(139,92,246,.075),rgba(255,255,255,.015))}
+        .calendar-assignment-heading{display:flex;align-items:center;gap:.35rem;margin-bottom:.4rem;color:#c4b5fd;font-size:.59rem;font-weight:800}
+        .calendar-assignee-list{display:flex;flex-wrap:wrap;gap:.35rem}
+        .calendar-assignee-chip{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .48rem;border:1px solid rgba(96,165,250,.16);border-radius:999px;background:rgba(59,130,246,.075);color:#dbeafe;font-size:.59rem;font-weight:700}
+        .calendar-assignee-dot{width:.34rem;height:.34rem;border-radius:50%;background:#60a5fa;box-shadow:0 0 8px rgba(96,165,250,.55)}
+        @media(max-width:640px){.calendar-day-tools{gap:.3rem}.calendar-day-tool{width:1.85rem;height:1.85rem}.calendar-hall-action{align-items:flex-start}.calendar-assignee-chip{font-size:.55rem}}
+        @media(max-width:520px){#calendarDayAppointments .calendar-hall-action{gap:.55rem;padding:.7rem .65rem;border-radius:.9rem}#calendarDayAppointments .calendar-hall-action>div:first-child{min-width:0;flex:1 1 auto}#calendarDayAppointments .calendar-hall-action>div:first-child>div:first-child{flex-wrap:wrap;row-gap:.25rem}#calendarDayAppointments .calendar-hall-action>div:first-child>b{font-size:.78rem}#calendarDayAppointments .calendar-hall-action>div:last-child{flex:0 0 2.75rem;gap:.3rem!important}#calendarDayAppointments .calendar-hall-action>div:last-child>button,#calendarDayAppointments .calendar-hall-action>div:last-child>a{width:2.75rem;height:2.75rem;min-width:2.75rem;min-height:2.75rem;border-radius:.8rem}#calendarDayAppointments .calendar-hall-action>div:last-child svg{width:1.1rem;height:1.1rem}#calendarDayAppointments .calendar-hall-action p{white-space:normal;line-height:1.5}}
+        @media(max-width:360px){#calendarDayAppointments .calendar-hall-action{gap:.4rem;padding:.6rem .5rem}#calendarDayAppointments .calendar-hall-action>div:last-child{flex-basis:2.5rem}#calendarDayAppointments .calendar-hall-action>div:last-child>button,#calendarDayAppointments .calendar-hall-action>div:last-child>a{width:2.5rem;height:2.5rem;min-width:2.5rem;min-height:2.5rem}}
+</style>
 </head>
 <body class="min-h-screen relative">
 
@@ -755,19 +800,7 @@
             <div class="glass p-3 mb-4 text-center text-emerald-400 font-bold text-sm flex items-center justify-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> <span class="dhikr-text transition-opacity duration-500">ألا بذكر الله تطمئن القلوب</span> <i data-lucide="sparkles" class="w-4 h-4"></i></div>
 
             <div id="tab-dashboard" class="space-y-6 animate-in fade-in duration-500">
-                <!-- تذكير الرواتب الذكي -->
-                <div id="payrollReminderWidget" class="hidden flex-col sm:flex-row justify-between items-center gap-4 bg-indigo-500/10 border border-indigo-500/30 p-4 sm:p-5 rounded-2xl mb-2 shadow-[0_0_15px_rgba(99,102,241,0.15)] transition-all">
-                    <div class="flex items-center gap-3 w-full sm:w-auto">
-                        <div class="bg-indigo-500/20 p-2.5 rounded-full"><i data-lucide="bell-ring" class="w-5 h-5 text-indigo-400 animate-pulse"></i></div>
-                        <div>
-                            <h4 class="font-bold text-sm text-indigo-300 mb-0.5">موعد تصفية حسابات المصورين!</h4>
-                            <p class="text-[11px] text-indigo-200/80">إجمالي المستحقات المعلقة للجميع: <span id="totalPendingPayrollDisplay" class="font-bold text-white text-xs">0</span> ج.م</p>
-                        </div>
-                    </div>
-                    <button onclick="window.showTab('inventory')" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap shadow-lg">الذهاب للتصفية</button>
-                </div>
-
-                <section id="hallDailyReminder" class="hidden glass p-4 sm:p-5 border border-amber-400/20 bg-gradient-to-l from-amber-500/[0.08] to-transparent" aria-live="polite"></section>
+                <section id="hallDailyReminder" class="hidden glass p-4 sm:p-5 border border-amber-400/20 bg-gradient-to-l from-amber-500/[0.08] to-transparent mb-3" aria-live="polite"></section>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-2">
                     <div class="glass p-4 sm:p-5 lg:col-span-2">
                         <div class="flex justify-between items-center mb-3"><h3 class="font-bold flex items-center gap-2 text-sm"><i data-lucide="calendar" class="cinema-red w-4 h-4"></i> التقويم</h3>
@@ -781,6 +814,17 @@
                         <button onclick="window.showTab('bookings'); window.toggleBookingForm(true);" class="glass p-3 sm:p-4 hover:bg-white/10 transition group flex items-center justify-start gap-3 sm:gap-4"><div class="bg-red-500/20 p-2 sm:p-3 rounded-xl"><i data-lucide="plus-circle" class="w-5 h-5 sm:w-6 sm:h-6 cinema-red transition"></i></div><div class="text-right"><p class="text-xs sm:text-sm font-bold text-white">حجز جديد</p><p class="text-[9px] sm:text-[10px] text-zinc-400 mt-0.5">إضافة حجز عميل</p></div></button>
                         <button onclick="window.showTab('reports')" class="glass p-3 sm:p-4 hover:bg-white/10 transition group flex items-center justify-start gap-3 sm:gap-4"><div class="bg-purple-500/20 p-2 sm:p-3 rounded-xl"><i data-lucide="pie-chart" class="w-5 h-5 sm:w-6 sm:h-6 text-purple-400 transition"></i></div><div class="text-right"><p class="text-xs sm:text-sm font-bold text-white">التقارير المالية</p><p class="text-[9px] sm:text-[10px] text-zinc-400 mt-0.5">عرض إحصائيات الأرباح والمصورين</p></div></button>
                         <button onclick="window.openExpenseModal()" class="glass p-3 sm:p-4 hover:bg-white/10 transition group flex items-center justify-start gap-3 sm:gap-4 border border-orange-500/20"><div class="bg-orange-500/20 p-2 sm:p-3 rounded-xl"><i data-lucide="shopping-cart" class="w-5 h-5 sm:w-6 sm:h-6 text-orange-400 transition"></i></div><div class="text-right"><p class="text-xs sm:text-sm font-bold text-white">مصروفات عامة</p><p class="text-[9px] sm:text-[10px] text-zinc-400 mt-0.5">مشتريات، صيانة، وغيرها</p></div></button>
+                        <!-- تذكير تصفية حسابات المصورين أسفل المصروفات العامة -->
+                        <div id="payrollReminderWidget" class="hidden flex-col items-stretch gap-3 bg-indigo-500/10 border border-indigo-500/30 p-3 sm:p-4 rounded-2xl shadow-[0_0_15px_rgba(99,102,241,0.15)] transition-all">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="bg-indigo-500/20 p-2.5 rounded-full shrink-0"><i data-lucide="bell-ring" class="w-5 h-5 text-indigo-400 animate-pulse"></i></div>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-sm text-indigo-300 mb-0.5">موعد تصفية حسابات المصورين!</h4>
+                                    <p class="text-[11px] text-indigo-200/80">إجمالي المستحقات المعلقة للجميع: <span id="totalPendingPayrollDisplay" class="font-bold text-white text-xs">0</span> ج.م</p>
+                                </div>
+                            </div>
+                            <button onclick="window.showTab('inventory')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap shadow-lg">الذهاب للتصفية</button>
+                        </div>
                     </div>
                 </div>
 
@@ -2511,20 +2555,9 @@
                 return;
             }
 
-            if (!p.deviceLockToken) {
-                let dId = localStorage.getItem('csp_device_id');
-                if (!dId) { dId = 'dev_' + Math.random().toString(36).substr(2, 9); localStorage.setItem('csp_device_id', dId); }
-                p.deviceLockToken = dId;
-                window.saveState();
-            } else {
-                let dId = localStorage.getItem('csp_device_id');
-                if (dId !== p.deviceLockToken) {
-                    el('appLoader').classList.add('hidden');
-                    el('deviceLockedView').classList.remove('hidden');
-                    if (window.lucide) lucide.createIcons();
-                    return;
-                }
-            }
+            // الرابط الموثق بالمصور/الرمز هو وسيلة التحقق. لا نربطه بمعرّف localStorage
+            // لأن Safari ونسخة الشاشة الرئيسية على iOS قد يستخدمان مخزنين مختلفين.
+            // تجاهل deviceLockToken القديم حتى لا يتطلب الرابط إعادة تفعيل متكررة.
 
             window.currentTrackingPhotog = p.name;
             p.isOnline = true;
@@ -2748,7 +2781,7 @@
         window.renderHalls = function(){const grid=el('hallsGrid');if(!grid)return;state.halls=state.halls||[]; const pending=(state.hallRequests||[]).filter(r=>r.status==='requested').length; const badge=el('hallRequestsBadge');if(badge){badge.textContent=pending;badge.classList.toggle('hidden',!pending);} const panel=el('hallRequestsPanel'), list=el('hallRequestsList');if(panel&&list){panel.classList.toggle('hidden',!pending);list.innerHTML=(state.hallRequests||[]).filter(r=>r.status==='requested').map(r=>`<div class="p-3 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex flex-wrap items-center justify-between gap-2"><div><b class="text-white">${hallEsc(r.hallName)}</b><span class="text-xs text-zinc-400 mr-2">${r.date} — ${hallEsc(r.period||'طوال اليوم')}</span><p class="text-[10px] text-zinc-500">${hallEsc(r.note||'بدون ملاحظات')}</p></div><div class="flex gap-2"><button onclick="window.updateHallRequest('${r.id}','confirmed')" class="bg-emerald-600 px-3 py-1.5 rounded-lg text-xs">تأكيد</button><button onclick="window.updateHallRequest('${r.id}','rejected')" class="bg-red-600 px-3 py-1.5 rounded-lg text-xs">رفض</button><a target="_blank" href="${window.getHallGoogleCalendarLink(r)}" class="bg-blue-600 px-3 py-1.5 rounded-lg text-xs">Google Calendar</a></div></div>`).join('');} grid.innerHTML=state.halls.map(h=>{const req=(state.hallRequests||[]).filter(r=>String(r.hallId)===String(h.id)&&r.status==='confirmed').length;return `<div class="glass p-5 border-r-4" style="border-right-color:${h.color||'#06b6d4'}"><div class="flex items-start justify-between gap-2"><div><h4 class="font-bold text-white flex items-center gap-2"><span class="hall-color-dot" style="background:${h.color};color:${h.color}"></span>${hallEsc(h.name)}</h4><p class="text-xs text-zinc-400 mt-1">المدير: ${hallEsc(h.managerName)}</p></div><span class="text-[10px] ${h.active===false?'text-red-300 bg-red-500/10':'text-emerald-300 bg-emerald-500/10'} px-2 py-1 rounded-full">${h.active===false?'الرابط موقوف':'الرابط فعال'}</span></div><div class="grid grid-cols-2 gap-2 my-4 text-center"><button onclick="window.openHallConfirmedSchedule('${h.id}')" class="bg-white/5 rounded-lg p-2 hover:bg-blue-500/15 transition text-center"><p class="text-[10px] text-zinc-500">مواعيد مؤكدة</p><b class="text-blue-300">${req}</b><span class="block text-[9px] text-cyan-300 mt-1">عرض التفاصيل</span></button><div class="bg-white/5 rounded-lg p-2"><p class="text-[10px] text-zinc-500">لون القاعة</p><b style="color:${h.color}">●</b></div></div><div class="grid grid-cols-2 gap-2"><button onclick="window.copyToClipboard(window.getHallManagerLink(window.getHallById('${h.id}')),'تم نسخ رابط المدير')" class="bg-cyan-500/15 text-cyan-300 border border-cyan-500/20 p-2 rounded-lg text-[11px]">نسخ رابط المدير</button><button onclick="window.sendHallMessage('${h.id}','link')" class="bg-green-500/15 text-green-300 border border-green-500/20 p-2 rounded-lg text-[11px]">واتساب الرابط</button><button onclick="window.sendHallMessage('${h.id}','confirm')" class="bg-emerald-500/15 text-emerald-300 border border-emerald-500/20 p-2 rounded-lg text-[11px]">واتساب التأكيد</button><button onclick="window.editHall('${h.id}')" class="bg-white/5 p-2 rounded-lg text-[11px]">تعديل</button><button onclick="window.toggleHallActive('${h.id}')" class="bg-white/5 p-2 rounded-lg text-[11px]">${h.active===false?'تفعيل الرابط':'إيقاف الرابط'}</button><div class="col-span-2 grid grid-cols-2 gap-2"><button onclick="window.openHallAppointmentsManager('${h.id}')" class="bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/15 text-cyan-200 p-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5"><i data-lucide="calendar-cog" class="w-3.5 h-3.5"></i> إدارة المواعيد</button><button onclick="window.deleteHall('${h.id}')" class="bg-red-500/10 hover:bg-red-500/20 border border-red-400/15 text-red-300 p-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> حذف القاعة</button></div></div></div>`}).join('')||'<div class="col-span-full text-center text-zinc-500 p-8">لا توجد قاعات. أضف أول قاعة للبدء.</div>';if(window.lucide)lucide.createIcons();};
         window.openHallCalendarEvents = function(date){ const items=(state.hallRequests||[]).filter(r=>r.date===date&&r.status==='confirmed'); if(!items.length)return; const html=items.map(r=>{const h=getHallById(r.hallId);return `<div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-3"><div><b class="text-white">${hallEsc(h?.name||r.hallName)}</b><p class="text-xs text-zinc-400 mt-1">${hallEsc(r.period||'طوال اليوم')}</p></div><a target="_blank" href="${window.getHallGoogleCalendarLink(r)}" class="bg-blue-600 text-white px-3 py-2 rounded-lg text-xs font-bold">إضافة إلى Google</a></div>`}).join(''); window.showStatsModal(`مواعيد القاعات — ${date}`,html); };
         window.getHallGoogleCalendarLink = function(r){ const h=getHallById(r?.hallId); if(!r||!h)return '#'; const title=encodeURIComponent(`قاعة: ${h.name}`), details=encodeURIComponent(`مدير القاعة: ${h.managerName}\nالفترة: ${r.period||'طوال اليوم'}\n${r.note||''}`), dates=(r.date||'').replace(/-/g,'')+'T090000Z/'+(r.date||'').replace(/-/g,'')+'T180000Z'; return `https://calendar.google.com/calendar/r/eventedit?text=${title}&dates=${dates}&details=${details}`; };
-        window.updateHallRequest = function(id,status){const r=(state.hallRequests||[]).find(x=>String(x.id)===String(id));if(!r)return;r.status=status;r.updatedAt=new Date().toISOString();saveState();renderHalls();if(managerHallId)renderManagerRequests();showToast(status==='confirmed'?'تم تأكيد الموعد':'تم رفض الطلب');};
+        window.updateHallRequest = function(id,status){const requests=state.hallRequests||[];const r=requests.find(x=>String(x.id)===String(id));if(!r)return;if(!['confirmed','rejected'].includes(status))return;if(r.status!=='requested')return showToast('تم تحديث هذا الطلب مسبقًا؛ حدّث القائمة للمراجعة','error');r.status=status;r.updatedAt=new Date().toISOString();saveState();renderHalls();if(managerHallId){renderManagerRequests();window.renderManagerCalendar?.();}showToast(status==='confirmed'?'تم تأكيد هذا الموعد فقط':'تم رفض هذا الطلب');};
         window.showHallRequestModal = function(date){const h=getHallById(managerHallId);if(!h||h.active===false)return showToast('هذا الرابط موقوف من الإدارة','error'); const period=prompt('اكتب الفترة: نهاري أو مسائي أو طوال اليوم','طوال اليوم');if(period===null)return;const note=prompt('ملاحظة اختيارية','');state.hallRequests=state.hallRequests||[];if(state.hallRequests.some(r=>String(r.hallId)===String(h.id)&&r.date===date&&['requested','confirmed'].includes(r.status)))return showToast('يوجد طلب أو موعد مؤكد في هذا اليوم','error');state.hallRequests.push({id:'hr_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),hallId:h.id,hallName:h.name,date,period:period||'طوال اليوم',note:note||'',status:'requested',createdAt:new Date().toISOString()});saveState();renderManagerCalendar();renderManagerRequests();showToast('تم إرسال طلب الموعد إلى الإدارة');};
         window.renderManagerCalendar = function(){const h=getHallById(managerHallId), box=el('managerCalendar');if(!h||!box)return;const first=new Date(managerCalYear,managerCalMonth,1),days=new Date(managerCalYear,managerCalMonth+1,0).getDate(),start=first.getDay(),today=new Date().toISOString().slice(0,10);el('managerMonthTitle').textContent=first.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});let out='';for(let i=0;i<start;i++)out+='<div></div>';for(let d=1;d<=days;d++){const date=`${managerCalYear}-${String(managerCalMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,items=(state.hallRequests||[]).filter(r=>String(r.hallId)===String(h.id)&&r.date===date&&r.status!=='rejected'),past=date<today;out+=`<div class="hall-calendar-day ${past?'is-past':''}" ${past?'':'onclick="window.showHallRequestModal(\''+date+'\')"'}><div class="text-xs font-bold text-white">${d}</div>${items.map(r=>`<div class="hall-event ${r.status==='confirmed'?'bg-blue-500/30 text-blue-200':'bg-yellow-500/20 text-yellow-200'}">${r.status==='confirmed'?'مؤكد':'قيد المراجعة'}</div>`).join('')}</div>`}box.innerHTML=out;};
         window.renderManagerRequests = function(){const h=getHallById(managerHallId),box=el('managerRequests');if(!h||!box)return;const rs=(state.hallRequests||[]).filter(r=>String(r.hallId)===String(h.id)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));box.innerHTML=rs.map(r=>`<div class="p-3 rounded-xl bg-white/5 border border-white/10 flex justify-between gap-2"><div><b class="text-sm text-white">${r.date}</b><span class="text-xs text-zinc-400 mr-2">${hallEsc(r.period)}</span><p class="text-[10px] text-zinc-500 mt-1">${hallEsc(r.note||'بدون ملاحظات')}</p></div><div class="text-left"><span class="text-[10px] ${r.status==='confirmed'?'text-blue-300':r.status==='requested'?'text-yellow-300':'text-red-300'}">${r.status==='confirmed'?'مؤكد من الإدارة':r.status==='requested'?'قيد المراجعة':'مرفوض'}</span>${r.status==='requested'?`<button onclick="window.cancelManagerRequest('${r.id}')" class="block text-[10px] text-red-300 mt-2">إلغاء الطلب</button>`:''}</div></div>`).join('')||'<p class="text-zinc-500 text-sm text-center p-4">لا توجد طلبات حتى الآن.</p>';};
@@ -3072,7 +3105,7 @@
   window.showHallRequestModal=function(date){oldShow(date);if(E('hallRequestPeriod'))E('hallRequestPeriod').value='ليلي';if(E('hallRequestServices'))E('hallRequestServices').value='';window.renderHallServiceChoices();};
   window.sendHallMessage=function(id,type){
     if(type!=='confirm')return originalSendHallMessage?.(id,type);
-    const h=window.getHallById?.(id);if(!h)return;const rs=(state.hallRequests||[]).filter(r=>String(r.hallId)===String(id)&&r.status==='confirmed'&&String(r.date)>=today()).sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(!rs.length)return window.showToast('لا توجد مواعيد مؤكدة قادمة لهذه القاعة','error');const brand=state.studioName||'Mrakby Visuals',lines=rs.map((r,i)=>`${i+1}. 📅 *${r.date}* — ${r.period||'طوال اليوم'}${r.services?'\n   🎬 الخدمات: '+r.services:''}${r.note?'\n   📝 '+r.note:''}`).join('\n\n');const msg=`✅ *تأكيد مواعيد قاعة ${h.name}*\n\nالسلام عليكم أستاذ/ة *${h.managerName}*،\nنحيطكم علمًا باعتماد أيام العمل القادمة التالية:\n\n${lines}\n\nيرجى مراجعة المواعيد والتواصل مع الإدارة عند الحاجة.\n\nمع خالص التحية،\n*${brand}* ✨`;const phone=window.normalizePhotogPhone(h.managerPhone);window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank');};
+    const h=window.getHallById?.(id);if(!h)return;const rs=(state.hallRequests||[]).filter(r=>String(r.hallId)===String(id)&&r.status==='confirmed'&&String(r.date)>=today()).sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.period||'طوال اليوم').localeCompare(String(b.period||'طوال اليوم'),'ar'));if(!rs.length)return window.showToast('لا توجد مواعيد مؤكدة قادمة لهذه القاعة','error');const brand=state.studioName||'Mrakby Visuals',byDate=new Map();rs.forEach(r=>{if(!byDate.has(r.date))byDate.set(r.date,[]);byDate.get(r.date).push(r);});const lines=[...byDate.entries()].map(([date,items])=>`📅 *${date}*${items.length>1?' — '+items.length+' فترتين':''}\n${items.map(r=>`• *${r.period||'طوال اليوم'}*${r.services?' — الخدمات: '+r.services:''}${r.note?'\n   📝 '+r.note:''}`).join('\n')}`).join('\n\n');const msg=`✅ *تأكيد مواعيد قاعة ${h.name}*\n\nالسلام عليكم أستاذ/ة *${h.managerName}*،\nنحيطكم علمًا باعتماد المواعيد القادمة التالية، وكل فترة مدرجة كموعد مستقل:\n\n${lines}\n\nيرجى مراجعة المواعيد والتواصل مع الإدارة عند الحاجة.\n\nمع خالص التحية،\n*${brand}* ✨`;const phone=window.normalizePhotogPhone(h.managerPhone);window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank');};
   window.openHallConfirmedSchedule=function(id){const h=window.getHallById?.(id),box=E('hallConfirmedScheduleContent');if(!h||!box)return;const rs=(state.hallRequests||[]).filter(r=>String(r.hallId)===String(id)&&r.status==='confirmed'&&String(r.date)>=today()).sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(E('hallConfirmedScheduleTitle'))E('hallConfirmedScheduleTitle').textContent=`مواعيد ${h.name} المؤكدة`;box.innerHTML=rs.length?rs.map(r=>`<div class="p-4 rounded-xl border" style="border-color:${h.color||'#06b6d4'}66;background:${h.color||'#06b6d4'}12"><div class="flex justify-between gap-3"><div><p class="text-[10px] font-bold mb-1" style="color:${h.color||'#67e8f9'}">القاعة: ${esc(h.name)}</p><b class="text-white">${r.date}</b><span class="mr-2 text-xs" style="color:${h.color||'#67e8f9'}">${esc(r.period||'طوال اليوم')}</span><p class="text-[11px] text-zinc-300 mt-2">${esc(r.services?'الخدمات: '+r.services:'بدون خدمات إضافية')}</p><p class="text-[11px] text-zinc-400 mt-1">${esc(r.note||'لا توجد ملاحظات')}</p></div><a target="_blank" href="${window.getHallGoogleCalendarLink(r)}" class="h-max text-blue-300 bg-blue-500/10 p-2 rounded-lg text-[10px]">Google Calendar</a></div></div>`).join(''):'<p class="text-center text-zinc-500 p-6">لا توجد مواعيد مؤكدة قادمة.</p>';E('hallConfirmedScheduleModal').classList.remove('hidden');if(window.lucide)lucide.createIcons();};
 })();
 </script>
@@ -3170,8 +3203,8 @@
       const logText=done?`تم تسجيل اليومية${logs.length>1?` (${logs.length} سجلات)`:''}`:'اليومية غير مسجلة';
       const assignmentDetails=hallJobs.map(job=>{const team=(job.photographers||[]).join('، ');return `<div class="mt-2 rounded-lg border border-violet-300/10 bg-violet-400/[0.045] px-2.5 py-2"><div class="flex flex-wrap items-center gap-2"><span class="text-[9px] font-bold text-violet-200">${job.hallRequestId?'تكليف مرتبط':'تكليف يدوي'}</span><span class="text-[9px] text-zinc-300">${esc(job.shift||'نهاري')}</span></div>${team?`<p class="text-[10px] text-emerald-200 mt-1"><i data-lucide="users-round" class="w-3 h-3 inline ml-1"></i>الفريق: ${esc(team)}</p>`:''}${job.note?`<p class="text-[9px] text-zinc-400 mt-1">${esc(job.note)}</p>`:''}</div>`;}).join('');
       const calendarRequests=requests;
-      const calendarLinks=calendarRequests.map(r=>`<a target="_blank" rel="noopener noreferrer" href="${esc(window.getHallGoogleCalendarLink(r))}" aria-label="إضافة موعد ${esc(name)} ${esc(r.period||'')} إلى تقويم جوجل" title="إضافة الموعد إلى تقويم جوجل" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[10px] font-bold border border-blue-400/25 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 transition">${calendarRequests.length>1?`تقويم جوجل · ${esc(r.period||'موعد')}`:'تقويم جوجل'} <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i></a>`).join('');
-      return `<div class="calendar-hall-action flex-wrap ${done?'is-done':''}"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="hall-color-dot" style="background:${esc(color)};color:${esc(color)}"></span><b class="text-sm text-white truncate">${esc(name)}</b><span class="text-[9px] px-2 py-1 rounded-full ${done?'bg-emerald-500/10 text-emerald-300':'bg-amber-500/10 text-amber-200'}">${logText}</span></div><p class="text-[10px] text-zinc-500 mt-1 mr-5">${esc(status)}</p>${assignmentDetails}</div><div class="flex flex-wrap items-center gap-2 shrink-0"><button type="button" onclick="window.openHallDailyEntry('${esc(name).replace(/'/g,"\\'")}','${date}')" class="shrink-0 px-3 py-2 rounded-lg text-[10px] font-bold border ${done?'bg-white/5 border-white/10 text-zinc-200 hover:bg-white/10':'bg-emerald-500/15 border-emerald-400/25 text-emerald-200 hover:bg-emerald-500/25'}">${done?'تعديل اليومية':'تسجيل اليومية'} <i data-lucide="${done?'file-pen-line':'notebook-pen'}" class="w-3.5 h-3.5 inline mr-1"></i></button>${calendarLinks}</div></div>`;
+      const calendarLinks=calendarRequests.map(r=>`<a target="_blank" rel="noopener noreferrer" href="${esc(window.getHallGoogleCalendarLink(r))}" aria-label="إضافة موعد ${esc(name)} ${esc(r.period||'')} إلى تقويم جوجل" title="تقويم جوجل — ${esc(r.period||'موعد')}" class="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg border border-blue-400/25 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 transition"><i data-lucide="calendar-plus" class="w-4 h-4"></i></a>`).join('');
+      return `<div class="calendar-hall-action flex-wrap ${done?'is-done':''}"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="hall-color-dot" style="background:${esc(color)};color:${esc(color)}"></span><b class="text-sm text-white truncate">${esc(name)}</b><span class="text-[9px] px-2 py-1 rounded-full ${done?'bg-emerald-500/10 text-emerald-300':'bg-amber-500/10 text-amber-200'}">${logText}</span></div><p class="text-[10px] text-zinc-500 mt-1 mr-5">${esc(status)}</p>${assignmentDetails}</div><div class="flex flex-col items-center gap-1 shrink-0"><button type="button" aria-label="${done?'تعديل اليومية':'تسجيل اليومية'} لـ ${esc(name)}" title="${done?'تعديل اليومية':'تسجيل اليومية'}" onclick="window.openHallDailyEntry('${esc(name).replace(/'/g,"\\'")}','${date}')" class="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg text-[10px] font-bold border ${done?'bg-white/5 border-white/10 text-zinc-200 hover:bg-white/10':'bg-emerald-500/15 border-emerald-400/25 text-emerald-200 hover:bg-emerald-500/25'}"><i data-lucide="${done?'file-pen-line':'notebook-pen'}" class="w-4 h-4"></i></button>${calendarLinks}</div></div>`;
     }).join('');
     const bookingsHtml=bookings.length?`<div class="rounded-xl border border-rose-400/15 bg-rose-400/[0.035] p-3"><h4 class="text-[11px] font-bold text-rose-200 mb-2 flex items-center gap-2"><i data-lucide="calendar-check" class="w-4 h-4"></i> حجوزات العملاء (${bookings.length})</h4><div class="space-y-2">${bookings.map(b=>`<div class="flex justify-between gap-3 text-xs"><span class="text-white font-bold">${esc(b.name||'حجز')}</span><span class="text-zinc-400">${esc(b.status==='completed'?'مكتمل':'قيد المتابعة')}</span></div>`).join('')}</div></div>`:'';
     const unmatched=daily.filter(e=>!e.hall||!names.includes(e.hall));
@@ -3910,6 +3943,88 @@
   const previous=window.renderPhotogTracking;
   if(previous)window.renderPhotogTracking=function(){const result=previous.apply(this,arguments);syncPhotogEquipmentRental();return result;};
   document.addEventListener('DOMContentLoaded',syncPhotogEquipmentRental);
+})();
+</script>
+
+<script>
+(function(){
+  const esc=v=>window.hallEsc?window.hallEsc(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const state=()=>window.state||{};
+  function polishAdminDay(){
+    const box=document.getElementById('calendarDayAppointments');if(!box)return;
+    box.querySelectorAll('.calendar-hall-action').forEach(card=>{
+      const controls=card.querySelectorAll('button,a');
+      controls.forEach(control=>{
+        const isGoogle=control.tagName==='A';
+        const completed=control.textContent.includes('تعديل اليومية');
+        control.classList.add('calendar-day-tool');
+        control.setAttribute('aria-label',isGoogle?'إضافة الموعد إلى تقويم Google':completed?'تعديل يومية القاعة':'تسجيل يومية القاعة');
+        control.title=isGoogle?'تقويم Google':completed?'تعديل اليومية':'تسجيل اليومية';
+        if(isGoogle){control.setAttribute('target','_blank');control.setAttribute('rel','noopener noreferrer');control.innerHTML='<i data-lucide="calendar-plus" aria-hidden="true"></i>';}
+        else control.innerHTML=`<i data-lucide="${completed?'file-pen-line':'notebook-pen'}" aria-hidden="true"></i>`;
+      });
+      card.querySelectorAll('.calendar-assignment-panel').forEach(node=>node.remove());
+      const hallName=String(card.querySelector('b')?.textContent||'').trim();if(!hallName)return;
+      const date=String(window.selectedCalendarDate||'');
+      const jobs=(state().upcomingJobs||[]).filter(job=>String(job.date||'')===date&&String(job.place||job.title||'').trim()===hallName);
+      const names=[...new Set(jobs.flatMap(job=>job.photographers||[]).map(String).filter(Boolean))];if(!names.length)return;
+      const panel=document.createElement('div');panel.className='calendar-assignment-panel';
+      panel.innerHTML=`<div class="calendar-assignment-heading"><i data-lucide="users-round" class="w-3.5 h-3.5"></i><span>المصورون المكلّفون</span></div><div class="calendar-assignee-list">${names.map(name=>`<span class="calendar-assignee-chip"><span class="calendar-assignee-dot"></span>${esc(name)}</span>`).join('')}</div>`;
+      const details=card.querySelector('.min-w-0.flex-1')||card.firstElementChild;
+      if(details)Array.from(details.querySelectorAll('div')).filter(node=>node.classList.contains('bg-violet-400/[0.045]')).forEach(node=>node.remove());
+      details?.appendChild(panel);
+    });
+    if(window.lucide)window.lucide.createIcons();
+  }
+  const oldOpen=window.openBookingForDate;
+  if(oldOpen)window.openBookingForDate=function(){const result=oldOpen.apply(this,arguments);polishAdminDay();return result;};
+  document.addEventListener('DOMContentLoaded',polishAdminDay);
+})();
+</script>
+
+<script>
+(function(){
+  const getState=()=>window.state||{};
+  const activeStatuses=['requested','confirmed'];
+  window.openHallRequestForShift=function(date,period){
+    if(!window.showHallRequestModal)return;
+    window.showHallRequestModal(date);
+    window.selectHallRequestShift?.(period);
+  };
+  const oldRenderManagerRequests=window.renderManagerRequests;
+  if(oldRenderManagerRequests)window.renderManagerRequests=function(){
+    const result=oldRenderManagerRequests.apply(this,arguments),box=document.getElementById('managerRequests');
+    if(!box)return result;
+    const id=new URLSearchParams(location.search).get('hallManager'),hall=window.getHallById?.(id);
+    if(!hall)return result;
+    const requests=(getState().hallRequests||[]).filter(r=>String(r.hallId)===String(hall.id)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    const cards=Array.from(box.children).slice(1);
+    requests.forEach((r,index)=>{
+      if(r.period!=='ليلي'||!activeStatuses.includes(r.status))return;
+      const alreadyHasDay=requests.some(x=>String(x.date)===String(r.date)&&String(x.hallId)===String(r.hallId)&&String(x.period)==='نهاري'&&activeStatuses.includes(x.status));
+      if(alreadyHasDay)return;
+      const actions=cards[index]?.querySelector('.flex.items-center.gap-1');if(!actions)return;
+      const button=document.createElement('button');button.type='button';button.className='inline-flex items-center gap-1 rounded-lg border border-amber-400/20 bg-amber-400/10 px-2 py-1.5 text-[10px] font-bold text-amber-200 hover:bg-amber-400/20';button.title='إضافة حجز نهاري في اليوم نفسه';button.setAttribute('aria-label',`إضافة حجز نهاري بتاريخ ${r.date}`);button.innerHTML='<i data-lucide="sun" class="w-3.5 h-3.5"></i><span>إضافة نهاري</span>';button.addEventListener('click',()=>window.openHallRequestForShift(r.date,'نهاري'));actions.insertBefore(button,actions.firstChild);
+    });
+    if(window.lucide)window.lucide.createIcons();return result;
+  };
+  const oldSubmit=window.submitHallRequestModal;
+  if(oldSubmit)window.submitHallRequestModal=function(){
+    const before=new Set((getState().hallRequests||[]).map(r=>String(r.id)));
+    let popup=null;try{popup=window.open('about:blank','_blank');}catch(_e){}
+    const result=oldSubmit.apply(this,arguments);
+    const created=(getState().hallRequests||[]).find(r=>!before.has(String(r.id)));
+    if(!created){try{popup?.close();}catch(_e){}return result;}
+    const hall=window.getHallById?.(created.hallId),brand=getState().studioName||'Mrakby Visuals';
+    const upcoming=(getState().hallRequests||[]).filter(r=>String(r.hallId)===String(created.hallId)&&String(r.date)>=new Date().toISOString().slice(0,10)&&!['rejected','cancelled'].includes(r.status)).sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.period||'').localeCompare(String(b.period||''),'ar'));
+    const groups=new Map();upcoming.forEach(r=>{if(!groups.has(r.date))groups.set(r.date,[]);groups.get(r.date).push(r);});
+    const lines=[...groups.entries()].map(([date,items])=>`📅 *${date}*${items.length>1?' — أكثر من فترة':''}\n${items.map(r=>`• *${r.period||'طوال اليوم'}* — ${r.status==='confirmed'?'مؤكد':r.status==='requested'?'بانتظار اعتماد الإدارة':'مسجل'}${r.services?'\n   الخدمات: '+r.services:''}${r.note?'\n   ملاحظات: '+r.note:''}`).join('\n')}`).join('\n\n');
+    const text=`🎬 *${brand} — تحديث مواعيد ${hall?.name||created.hallName||'القاعة'}*\n\nالسلام عليكم،\nتم تسجيل موعد جديد، وهذه تفاصيل جميع المواعيد القادمة المسجلة للقاعة:\n\n${lines}\n\nيرجى مراجعة المواعيد والتكرم بتأكيد استلام هذا التحديث.\n\nمع الشكر والتقدير،\n*${hall?.managerName||'مدير القاعة'}*`;
+    const url=`https://wa.me/?text=${encodeURIComponent(text)}`;
+    if(popup){try{popup.location.replace(url);}catch(_e){popup.location.href=url;}}
+    else window.location.href=url;
+    return result;
+  };
 })();
 </script>
 
