@@ -450,9 +450,10 @@
         .calendar-assignment-panel{margin-top:.55rem;padding:.55rem .65rem;border:1px solid rgba(167,139,250,.16);border-radius:.8rem;background:linear-gradient(120deg,rgba(139,92,246,.075),rgba(255,255,255,.015))}
         .calendar-assignment-heading{display:flex;align-items:center;gap:.35rem;margin-bottom:.4rem;color:#c4b5fd;font-size:.59rem;font-weight:800}
         .calendar-assignee-list{display:flex;flex-wrap:wrap;gap:.35rem}
+        .calendar-assignee-inline{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.45rem 1.25rem 0 0}
         .calendar-assignee-chip{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .48rem;border:1px solid rgba(96,165,250,.16);border-radius:999px;background:rgba(59,130,246,.075);color:#dbeafe;font-size:.59rem;font-weight:700}
         .calendar-assignee-dot{width:.34rem;height:.34rem;border-radius:50%;background:#60a5fa;box-shadow:0 0 8px rgba(96,165,250,.55)}
-        @media(max-width:640px){.calendar-day-tools{gap:.3rem}.calendar-day-tool{width:1.85rem;height:1.85rem}.calendar-hall-action{align-items:flex-start}.calendar-assignee-chip{font-size:.55rem}}
+        @media(max-width:640px){.calendar-day-tools{gap:.3rem}.calendar-day-tool{width:1.85rem;height:1.85rem}.calendar-hall-action{align-items:flex-start}.calendar-assignee-chip{font-size:.55rem}.calendar-assignee-inline{gap:.25rem;margin-right:1.1rem}}
         @media(max-width:520px){#calendarDayAppointments .calendar-hall-action{gap:.55rem;padding:.7rem .65rem;border-radius:.9rem}#calendarDayAppointments .calendar-hall-action>div:first-child{min-width:0;flex:1 1 auto}#calendarDayAppointments .calendar-hall-action>div:first-child>div:first-child{flex-wrap:wrap;row-gap:.25rem}#calendarDayAppointments .calendar-hall-action>div:first-child>b{font-size:.78rem}#calendarDayAppointments .calendar-hall-action>div:last-child{flex:0 0 2.75rem;gap:.3rem!important}#calendarDayAppointments .calendar-hall-action>div:last-child>button,#calendarDayAppointments .calendar-hall-action>div:last-child>a{width:2.75rem;height:2.75rem;min-width:2.75rem;min-height:2.75rem;border-radius:.8rem}#calendarDayAppointments .calendar-hall-action>div:last-child svg{width:1.1rem;height:1.1rem}#calendarDayAppointments .calendar-hall-action p{white-space:normal;line-height:1.5}}
         @media(max-width:360px){#calendarDayAppointments .calendar-hall-action{gap:.4rem;padding:.6rem .5rem}#calendarDayAppointments .calendar-hall-action>div:last-child{flex-basis:2.5rem}#calendarDayAppointments .calendar-hall-action>div:last-child>button,#calendarDayAppointments .calendar-hall-action>div:last-child>a{width:2.5rem;height:2.5rem;min-width:2.5rem;min-height:2.5rem}}
         #calendarActionModal{overscroll-behavior:contain}
@@ -811,11 +812,18 @@
                 <section id="hallDailyReminder" class="hidden glass p-4 sm:p-5 border border-amber-400/20 bg-gradient-to-l from-amber-500/[0.08] to-transparent mb-3" aria-live="polite"></section>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-2">
                     <div class="glass p-4 sm:p-5 lg:col-span-2">
-                        <div class="flex justify-between items-center mb-3"><h3 class="font-bold flex items-center gap-2 text-sm"><i data-lucide="calendar" class="cinema-red w-4 h-4"></i> التقويم</h3>
-                            <div class="flex gap-2 bg-white/5 rounded-lg px-2 py-1"><button onclick="window.changeMonth(-1)" class="transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button><span id="currentMonthYear" class="text-[11px] font-bold min-w-[60px] text-center"></span><button onclick="window.changeMonth(1)" class="transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button></div>
+                        <div class="dashboard-calendar-toolbar"><h3 class="font-bold flex items-center gap-2 text-sm"><i data-lucide="calendar" class="cinema-red w-4 h-4"></i> التقويم الشهري</h3>
+                            <div class="dashboard-month-controls"><button type="button" onclick="window.changeMonth(-1)" class="dashboard-month-nav" aria-label="الشهر السابق" title="الشهر السابق"><i data-lucide="chevron-right" class="w-4 h-4"></i></button><span id="currentMonthYear" class="dashboard-month-title" aria-live="polite"></span><button type="button" onclick="window.changeMonth(1)" class="dashboard-month-nav" aria-label="الشهر التالي" title="الشهر التالي"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button type="button" onclick="window.goToCurrentMonth?.()" class="dashboard-month-today" title="الانتقال إلى الشهر الحالي">اليوم</button></div>
                         </div>
-                        <div class="grid grid-cols-7 gap-1 text-center text-[9px] text-zinc-500 mb-1"><div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div><div>سبت</div></div>
-                        <div id="dashboardCalendar" class="grid grid-cols-7 gap-1 text-xs font-bold"></div>
+                        <div class="dashboard-weekdays grid grid-cols-7 gap-1 text-center text-[9px] text-zinc-500 mb-1"><div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div><div>سبت</div></div>
+                        <div id="dashboardCalendar" class="grid grid-cols-7 gap-1 text-xs font-bold" aria-label="أيام الشهر"></div>
+                        <section id="monthlyReport" class="monthly-report-card" aria-labelledby="monthlyReportTitle">
+                          <div class="monthly-report-head"><div><h4 id="monthlyReportTitle"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i> تقرير حجوزات القاعات والمصورين</h4><p>مواعيد تمت أو متبقية، وأيام المصورين المسجلة من اليوميات</p></div><div class="monthly-nav"><button type="button" onclick="window.changeMonthlyReportMonth(-1)" aria-label="الشهر السابق للتقرير" title="الشهر السابق"><i data-lucide="chevron-right"></i></button><button type="button" onclick="window.goToCurrentMonthlyReport()" class="monthly-current-btn">هذا الشهر</button><button type="button" onclick="window.changeMonthlyReportMonth(1)" aria-label="الشهر التالي للتقرير" title="الشهر التالي"><i data-lucide="chevron-left"></i></button></div></div>
+                          <div id="monthlyReportLabel" class="monthly-report-label" aria-live="polite"></div>
+                          <div id="monthlyReportSummary" class="monthly-report-summary"></div>
+                          <h5 class="monthly-table-heading">حجوزات كل قاعة</h5><div id="monthlyHallTiles" class="monthly-hall-tiles"></div>
+                          <div class="monthly-photographer-heading"><h5 class="monthly-table-heading">أيام عمل المصورين</h5><span>الأقل أيامًا مسجلة يظهر أولًا</span></div><div id="monthlyPhotographersTable"></div>
+                        </section>
                     </div>
                     <div class="flex flex-col gap-3 lg:col-span-1 justify-center">
                         <button onclick="window.showTab('inventory'); window.toggleDailyEntryForm(true);" class="glass p-3 sm:p-4 hover:bg-white/10 transition group flex items-center justify-start gap-3 sm:gap-4"><div class="bg-emerald-500/20 p-2 sm:p-3 rounded-xl"><i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6 text-emerald-500 transition"></i></div><div class="text-right"><p class="text-xs sm:text-sm font-bold text-white">تسجيل الدخل</p><p class="text-[9px] sm:text-[10px] text-zinc-400 mt-0.5">إضافة يومية أو منصرف</p></div></button>
@@ -3211,7 +3219,9 @@
       const logText=done?`تم تسجيل اليومية${logs.length>1?` (${logs.length} سجلات)`:''}`:'اليومية غير مسجلة';
       const assignmentDetails=hallJobs.map(job=>{const team=(job.photographers||[]).join('، ');return `<div class="mt-2 rounded-lg border border-violet-300/10 bg-violet-400/[0.045] px-2.5 py-2"><div class="flex flex-wrap items-center gap-2"><span class="text-[9px] font-bold text-violet-200">${job.hallRequestId?'تكليف مرتبط':'تكليف يدوي'}</span><span class="text-[9px] text-zinc-300">${esc(job.shift||'نهاري')}</span></div>${team?`<p class="text-[10px] text-emerald-200 mt-1"><i data-lucide="users-round" class="w-3 h-3 inline ml-1"></i>الفريق: ${esc(team)}</p>`:''}${job.note?`<p class="text-[9px] text-zinc-400 mt-1">${esc(job.note)}</p>`:''}</div>`;}).join('');
       const calendarRequests=requests;
-      const calendarLinks=calendarRequests.map(r=>`<a target="_blank" rel="noopener noreferrer" href="${esc(window.getHallGoogleCalendarLink(r))}" aria-label="إضافة موعد ${esc(name)} ${esc(r.period||'')} إلى تقويم جوجل" title="تقويم جوجل — ${esc(r.period||'موعد')}" class="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg border border-blue-400/25 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 transition"><i data-lucide="calendar-plus" class="w-4 h-4"></i></a>`).join('');
+      const requestCalendarLinks=calendarRequests.map(r=>`<a target="_blank" rel="noopener noreferrer" href="${esc(window.getHallGoogleCalendarLink(r))}" aria-label="إضافة موعد ${esc(name)} ${esc(r.period||'')} إلى تقويم جوجل" title="تقويم جوجل — ${esc(r.period||'موعد')}" class="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg border border-blue-400/25 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 transition"><i data-lucide="calendar-plus" class="w-4 h-4"></i></a>`);
+      const manualCalendarLinks=hallJobs.filter(job=>!job.hallRequestId).map(job=>{const shift=String(job.shift||'نهاري'),photographers=(job.photographers||[]).map(p=>typeof p==='string'?{name:p}:p),details=[`نوع الموعد: تكليف يدوي`,`القاعة: ${name}`,`الفترة: ${shift}`,job.note?`ملاحظات: ${job.note}`:''].filter(Boolean).join('\n');const href=window.getGoogleCalendarLink?.({date,name:`تكليف تصوير — ${name} — ${shift}`,services:[],photographers,details})||'#';return `<a target="_blank" rel="noopener noreferrer" href="${esc(href)}" aria-label="إضافة التكليف اليدوي لقاعة ${esc(name)} ${esc(shift)} إلى تقويم Google" title="إضافة التكليف اليدوي إلى Google Calendar" class="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg border border-blue-400/25 bg-blue-500/10 text-blue-200 hover:bg-blue-500/20 transition"><i data-lucide="calendar-plus" class="w-4 h-4"></i></a>`;});
+      const calendarLinks=[...requestCalendarLinks,...manualCalendarLinks].join('');
       return `<div class="calendar-hall-action flex-wrap ${done?'is-done':''}"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="hall-color-dot" style="background:${esc(color)};color:${esc(color)}"></span><b class="text-sm text-white truncate">${esc(name)}</b><span class="text-[9px] px-2 py-1 rounded-full ${done?'bg-emerald-500/10 text-emerald-300':'bg-amber-500/10 text-amber-200'}">${logText}</span></div><p class="text-[10px] text-zinc-500 mt-1 mr-5">${esc(status)}</p>${assignmentDetails}</div><div class="flex flex-col items-center gap-1 shrink-0"><button type="button" aria-label="${done?'تعديل اليومية':'تسجيل اليومية'} لـ ${esc(name)}" title="${done?'تعديل اليومية':'تسجيل اليومية'}" onclick="window.openHallDailyEntry('${esc(name).replace(/'/g,"\\'")}','${date}')" class="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg text-[10px] font-bold border ${done?'bg-white/5 border-white/10 text-zinc-200 hover:bg-white/10':'bg-emerald-500/15 border-emerald-400/25 text-emerald-200 hover:bg-emerald-500/25'}"><i data-lucide="${done?'file-pen-line':'notebook-pen'}" class="w-4 h-4"></i></button>${calendarLinks}</div></div>`;
     }).join('');
     const bookingsHtml=bookings.length?`<div class="rounded-xl border border-rose-400/15 bg-rose-400/[0.035] p-3"><h4 class="text-[11px] font-bold text-rose-200 mb-2 flex items-center gap-2"><i data-lucide="calendar-check" class="w-4 h-4"></i> حجوزات العملاء (${bookings.length})</h4><div class="space-y-2">${bookings.map(b=>`<div class="flex justify-between gap-3 text-xs"><span class="text-white font-bold">${esc(b.name||'حجز')}</span><span class="text-zinc-400">${esc(b.status==='completed'?'مكتمل':'قيد المتابعة')}</span></div>`).join('')}</div></div>`:'';
@@ -3977,8 +3987,9 @@
       const date=String(window.selectedCalendarDate||'');
       const jobs=(state().upcomingJobs||[]).filter(job=>String(job.date||'')===date&&String(job.place||job.title||'').trim()===hallName);
       const names=[...new Set(jobs.flatMap(job=>job.photographers||[]).map(String).filter(Boolean))];if(!names.length)return;
-      const panel=document.createElement('div');panel.className='calendar-assignment-panel';
-      panel.innerHTML=`<div class="calendar-assignment-heading"><i data-lucide="users-round" class="w-3.5 h-3.5"></i><span>المصورون المكلّفون</span></div><div class="calendar-assignee-list">${names.map(name=>`<span class="calendar-assignee-chip"><span class="calendar-assignee-dot"></span>${esc(name)}</span>`).join('')}</div>`;
+      const panel=document.createElement('div');panel.className='calendar-assignee-inline';
+      panel.setAttribute('aria-label','المصورون المكلّفون');
+      panel.innerHTML=names.map(name=>`<span class="calendar-assignee-chip"><span class="calendar-assignee-dot"></span>${esc(name)}</span>`).join('');
       const details=card.querySelector('.min-w-0.flex-1')||card.firstElementChild;
       if(details)Array.from(details.querySelectorAll('div')).filter(node=>node.classList.contains('bg-violet-400/[0.045]')).forEach(node=>node.remove());
       details?.appendChild(panel);
@@ -4042,5 +4053,318 @@
 })();
 </script>
 
+
+<style>
+/* مؤشرات الحالة اليومية داخل خلايا التقويم */
+.calendar-day-markers{position:absolute;z-index:5;top:3px;left:3px;display:flex;align-items:center;gap:3px;pointer-events:auto}
+.calendar-day-mark{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:999px;background:rgba(9,15,25,.88);border:1px solid rgba(255,255,255,.12);box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.calendar-day-mark svg{width:12px;height:12px;stroke-width:2.6}
+.calendar-day-mark.is-complete{background:#064e3b;border-color:rgba(52,211,153,.42);color:#4ade80}
+.calendar-day-mark.is-daily{background:#172554;border-color:rgba(96,165,250,.35);color:#93c5fd}
+.calendar-day-mark.is-booking{background:#3f1d2b;border-color:rgba(251,113,133,.38);color:#fda4af}
+.calendar-hall-history-button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;padding:0;border:1px solid rgba(96,165,250,.22);border-radius:9px;background:rgba(59,130,246,.09);color:#bfdbfe;transition:background .18s,border-color .18s,transform .18s}
+.calendar-hall-history-button:hover{background:rgba(59,130,246,.18);border-color:rgba(96,165,250,.45);transform:translateY(-1px)}
+.calendar-hall-history-button svg{width:16px;height:16px;stroke-width:1.9}
+.dashboard-hall-day,.hall-calendar-day,.photog-hall-day-cell{position:relative}
+.dashboard-hall-inline{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:4px;min-width:0}
+.dashboard-hall-name-chip{display:inline-flex;align-items:center;max-width:100%;min-width:0;padding:2px 5px;border-radius:5px;font-size:8px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dashboard-hall-done-dot{display:inline-block;width:8px;height:8px;flex:0 0 8px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.08),0 0 7px currentColor}
+.dashboard-hall-inline-more{font-size:8px;color:#d4d4d8;line-height:1}
+@media(max-width:520px){.calendar-day-markers{top:2px;left:2px;gap:2px}.calendar-day-mark{width:16px;height:16px}.calendar-day-mark svg{width:10px;height:10px}}
+</style>
+<script>
+(function(){
+  const getState=()=>window.state||{};
+  const isoDate=v=>{if(v==null||v==='')return '';const s=String(v);if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const d=new Date(v);return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10);};
+  const entriesOn=date=>(getState().dailyEntries||[]).filter(e=>e.type==='entry'&&isoDate(e.date||e.id)===date);
+  const cellDate=cell=>{if(cell.dataset.calendarDate)return cell.dataset.calendarDate;const raw=cell.getAttribute('onclick')||'';const m=raw.match(/(?:openBookingForDate|showHallRequestModal|openPhotogHallDay)\(['"](\d{4}-\d{2}-\d{2})['"]\)/);if(m)return m[1];const a=cell.getAttribute('aria-label')||'';const am=a.match(/\d{4}-\d{2}-\d{2}/);return am?am[0]:'';};
+  const hallMatches=(e,names)=>{if(!e.hall)return true;return names.has(String(e.hall).trim());};
+  function putMarks(cell,date,kind,hallNames){
+    if(!date)return;const entries=entriesOn(date).filter(e=>hallMatches(e,hallNames));const hasDaily=entries.length>0||(kind==='admin'&&Array.from(cell.querySelectorAll('.dashboard-hall-event')).some(n=>/يومية/.test(n.textContent||'')));
+    const doneBooking=(getState().bookings||[]).some(b=>isoDate(b.date)===date&&b.status==='completed');
+    const doneJob=(getState().upcomingJobs||[]).some(j=>isoDate(j.date)===date&&(j.status==='completed'||j.status==='complete'||j.completed===true||j.isCompleted===true));
+    const hasBooking=kind==='manager'?(getState().hallRequests||[]).some(r=>String(r.hallId)===String(new URLSearchParams(location.search).get('hallManager'))&&isoDate(r.date)===date&&r.status!=='rejected'):(getState().hallRequests||[]).some(r=>isoDate(r.date)===date&&r.status!=='rejected')||(getState().bookings||[]).some(b=>isoDate(b.date)===date);
+    const isDone=kind==='admin'?(doneBooking||doneJob||hasDaily):kind==='manager'?(hasDaily||(getState().hallRequests||[]).some(r=>isoDate(r.date)===date&&r.status==='completed')):(doneBooking||doneJob||hasDaily);
+    if(!isDone&&!hasDaily&&!hasBooking)return;
+    cell.querySelector('.calendar-day-markers')?.remove();
+    const wrap=document.createElement('span');wrap.className='calendar-day-markers';wrap.setAttribute('aria-label','حالة اليوم');
+    if(isDone&&kind!=='admin'){const mark=document.createElement('span');mark.className='calendar-day-mark is-complete';mark.title='يوم عمل مكتمل';mark.setAttribute('aria-label','يوم عمل مكتمل');mark.innerHTML='<i data-lucide="check" aria-hidden="true"></i>';wrap.appendChild(mark);}
+    if(hasDaily){const mark=document.createElement('span');mark.className='calendar-day-mark is-daily';mark.title='يوجد تسجيل يومية';mark.setAttribute('aria-label','يوجد تسجيل يومية');mark.innerHTML='<i data-lucide="notebook-pen" aria-hidden="true"></i>';wrap.appendChild(mark);}
+    if(hasBooking&&kind!=='admin'){const mark=document.createElement('span');mark.className='calendar-day-mark is-booking';mark.title='يوجد حجز قاعة أو موعد مسجل';mark.setAttribute('aria-label','يوجد حجز قاعة أو موعد مسجل');mark.innerHTML='<i data-lucide="calendar-check-2" aria-hidden="true"></i>';wrap.appendChild(mark);}
+    cell.appendChild(wrap);
+  }
+  function adminHallItems(date){const s=getState(),map=new Map(),add=(name,color)=>{name=String(name||'').trim();if(!name)return;const c=/^#[0-9a-f]{3,8}$/i.test(String(color||''))?String(color):'#06b6d4';if(!map.has(name))map.set(name,{name,color:c});};
+    (s.hallRequests||[]).filter(r=>isoDate(r.date)===date&&r.status!=='rejected').forEach(r=>{const hall=(s.halls||[]).find(h=>String(h.id)===String(r.hallId))||window.getHallById?.(r.hallId);add(hall?.name||r.hallName,hall?.color);});
+    (s.upcomingJobs||[]).filter(j=>isoDate(j.date)===date).forEach(j=>{const hall=(s.halls||[]).find(h=>String(h.id)===String(j.hallId)||String(h.name)===String(j.place||j.title))||window.getHallById?.(j.hallId);add(j.place||j.title||hall?.name,hall?.color||j.color);});
+    (s.dailyEntries||[]).filter(e=>isoDate(e.date||e.id)===date&&e.type==='entry'&&e.hall).forEach(e=>{const hall=(s.halls||[]).find(h=>String(h.name).trim()===String(e.hall).trim());add(e.hall,hall?.color);});
+    return [...map.values()].map(h=>{const entries=(s.dailyEntries||[]).some(e=>e.type==='entry'&&isoDate(e.date||e.id)===date&&String(e.hall||'').trim()===h.name);const requests=(s.hallRequests||[]).some(r=>isoDate(r.date)===date&&r.status==='completed'&&String((s.halls||[]).find(x=>String(x.id)===String(r.hallId))?.name||r.hallName||'').trim()===h.name);const jobs=(s.upcomingJobs||[]).some(j=>isoDate(j.date)===date&&String(j.place||j.title||'').trim()===h.name&&(['completed','complete'].includes(j.status)||j.completed===true||j.isCompleted===true));const bookings=(s.bookings||[]).some(b=>isoDate(b.date)===date&&b.status==='completed'&&String(b.hallName||b.hall||b.place||'').trim()===h.name);return {...h,done:entries||requests||jobs||bookings};});
+  }
+  function decorateAdmin(){const cal=document.getElementById('dashboardCalendar');if(!cal)return;(cal.querySelectorAll('.dashboard-hall-day')).forEach(c=>{const date=cellDate(c);putMarks(c,date,'admin',new Set());c.querySelectorAll('.dashboard-hall-event,.dashboard-assignment-event,.dashboard-assignment-more,.dashboard-hall-inline').forEach(n=>n.remove());const halls=adminHallItems(date);if(!halls.length)return;const inline=document.createElement('span');inline.className='dashboard-hall-inline';inline.setAttribute('aria-label',`قاعات يوم ${date}`);const visible=halls.slice(0,3);visible.forEach(h=>{if(h.done){const dot=document.createElement('span');dot.className='dashboard-hall-done-dot';dot.style.backgroundColor=h.color;dot.style.color=h.color;dot.title=`${h.name} — يوم عمل مكتمل`;dot.setAttribute('aria-label',`${h.name} — يوم عمل مكتمل`);inline.appendChild(dot);}else{const chip=document.createElement('span');chip.className='dashboard-hall-name-chip';chip.style.backgroundColor=`${h.color}22`;chip.style.color=h.color;chip.style.borderRight=`2px solid ${h.color}`;chip.title=h.name;chip.textContent=h.name;inline.appendChild(chip);}});if(halls.length>3){const more=document.createElement('span');more.className='dashboard-hall-inline-more';more.textContent=`+${halls.length-3}`;more.title=halls.slice(3).map(h=>h.name).join('، ');inline.appendChild(more);}const dayNum=c.querySelector(':scope > span');if(dayNum)dayNum.insertAdjacentElement('afterend',inline);else c.appendChild(inline);});if(window.lucide)window.lucide.createIcons();}
+  const oldAdmin=window.renderCalendar;if(oldAdmin)window.renderCalendar=function(){const r=oldAdmin.apply(this,arguments);decorateAdmin();return r;};
+  function decorateManager(){const cal=document.getElementById('managerCalendar');if(!cal)return;const id=new URLSearchParams(location.search).get('hallManager'),hall=(getState().halls||[]).find(h=>String(h.id)===String(id))||window.getHallById?.(id),names=new Set([String(hall?.name||'').trim()].filter(Boolean));const cells=Array.from(cal.querySelectorAll('.hall-calendar-day'));const y=window.managerCalYear,m=window.managerCalMonth,offset=new Date(y,m,1).getDay();cells.forEach((c,i)=>{const d=new Date(y,m,1-offset+i),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;c.dataset.calendarDate=date;putMarks(c,date,'manager',names);});if(window.lucide)window.lucide.createIcons();}
+  const oldManager=window.renderManagerCalendar;if(oldManager)window.renderManagerCalendar=function(){const r=oldManager.apply(this,arguments);decorateManager();return r;};
+  function decoratePhotog(){const cal=document.getElementById('photogHallCalendar');if(!cal)return;cal.querySelectorAll('.photog-hall-day-cell').forEach(c=>{const date=cellDate(c);const names=new Set(Array.from(c.querySelectorAll('.photog-hall-day-label')).map(x=>String(x.textContent||'').trim()).filter(Boolean));putMarks(c,date,'photog',names);});if(window.lucide)window.lucide.createIcons();}
+  const oldPhotog=window.renderPhotogHallCalendar;if(oldPhotog)window.renderPhotogHallCalendar=function(){const r=oldPhotog.apply(this,arguments);decoratePhotog();return r;};
+  const esc=v=>window.hallEsc?window.hallEsc(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const sameHall=(item,name)=>String(item.hall||item.hallName||item.place||item.title||'').trim()===name;
+  window.openHallHistory=function(name){
+    name=String(name||'').trim();if(!name)return;document.getElementById('calendarActionModal')?.classList.add('hidden');
+    const s=getState(),dates=new Map();
+    (s.dailyEntries||[]).filter(e=>e.type==='entry'&&String(e.hall||'').trim()===name).forEach(e=>{const date=isoDate(e.date||e.id);if(!date)return;const row=dates.get(date)||{date,daily:[],bookings:[],jobs:[],photographers:new Set()};row.daily.push(e);(e.photographers||[]).forEach(p=>row.photographers.add(String(p.name||p).trim()));dates.set(date,row);});
+    (s.bookings||[]).filter(b=>b.status==='completed'&&sameHall(b,name)).forEach(b=>{const date=isoDate(b.date);if(!date)return;const row=dates.get(date)||{date,daily:[],bookings:[],jobs:[],photographers:new Set()};row.bookings.push(b);(b.photographers||[]).forEach(p=>row.photographers.add(String(p.name||p).trim()));dates.set(date,row);});
+    (s.upcomingJobs||[]).filter(j=>['completed','complete'].includes(j.status)||j.completed===true||j.isCompleted===true).filter(j=>sameHall(j,name)).forEach(j=>{const date=isoDate(j.date);if(!date)return;const row=dates.get(date)||{date,daily:[],bookings:[],jobs:[],photographers:new Set()};row.jobs.push(j);(j.photographers||[]).forEach(p=>row.photographers.add(String(p.name||p).trim()));dates.set(date,row);});
+    const rows=[...dates.values()].sort((a,b)=>b.date.localeCompare(a.date));
+    const body=rows.length?`<div class="space-y-2">${rows.map(row=>`<article class="rounded-xl border border-white/10 bg-white/[.035] p-3"><div class="flex flex-wrap items-center justify-between gap-2"><strong class="text-xs text-white">${esc(row.date)}</strong><span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-1 text-[9px] text-emerald-200"><i data-lucide="circle-check" class="h-3 w-3"></i> يوم مكتمل</span></div><div class="mt-2 flex flex-wrap gap-1.5">${row.daily.length?'<span class="rounded-full bg-blue-500/10 px-2 py-1 text-[9px] text-blue-200">تم تسجيل اليومية</span>':''}${row.bookings.length?`<span class="rounded-full bg-rose-500/10 px-2 py-1 text-[9px] text-rose-200">${row.bookings.length} حجز مكتمل</span>`:''}${row.jobs?.length?`<span class="rounded-full bg-violet-500/10 px-2 py-1 text-[9px] text-violet-200">${row.jobs.length} تكليف مكتمل</span>`:''}</div>${row.photographers.size?`<p class="mt-2 text-[10px] text-zinc-300"><i data-lucide="users-round" class="ml-1 inline h-3 w-3 text-cyan-300"></i>المصورون: ${[...row.photographers].map(esc).join('، ')}</p>`:'<p class="mt-2 text-[10px] text-zinc-500">لا توجد أسماء مصورين مسجلة لهذا اليوم.</p>'}</article>`).join('')}</div>`:'<div class="rounded-xl border border-white/10 bg-white/[.025] p-4 text-center text-xs text-zinc-400">لا توجد أيام مكتملة أو يوميات مسجلة لهذه القاعة حتى الآن.</div>';
+    window.showStatsModal?.(`سجل القاعة — ${esc(name)}`,`<div class="space-y-3"><p class="text-[10px] text-zinc-400">الأيام المكتملة، تسجيل اليومية، والمصورون المسجلون للقاعة.</p>${body}</div>`);if(window.lucide)window.lucide.createIcons();
+  };
+  window.openHallHistoryFromButton=function(button){window.openHallHistory(button?.dataset?.hall||'');};
+  const previousOpenDay=window.openBookingForDate;
+  if(previousOpenDay)window.openBookingForDate=function(){const result=previousOpenDay.apply(this,arguments);document.querySelectorAll('#calendarDayAppointments .calendar-hall-action').forEach(card=>{if(card.querySelector('.calendar-hall-history-button'))return;const hall=card.querySelector('b')?.textContent?.trim();if(!hall)return;const button=document.createElement('button');button.type='button';button.className='calendar-hall-history-button';button.dataset.hall=hall;button.title=`سجل ${hall}`;button.setAttribute('aria-label',`فتح سجل ${hall}`);button.innerHTML='<i data-lucide="history" aria-hidden="true"></i>';button.onclick=()=>window.openHallHistoryFromButton(button);const controls=card.querySelector('.flex.flex-col.items-center.gap-1');(controls||card).appendChild(button);});if(window.lucide)window.lucide.createIcons();return result;};
+  document.addEventListener('DOMContentLoaded',()=>{decorateAdmin();decorateManager();decoratePhotog();});
+})();
+</script>
+
+
+<style>
+.dashboard-calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.65rem}
+.dashboard-month-controls{display:flex;align-items:center;gap:.3rem;padding:.22rem;border:1px solid rgba(255,255,255,.08);border-radius:13px;background:rgba(255,255,255,.035)}
+.dashboard-month-nav{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(255,255,255,.055);color:#e4e4e7;transition:.18s}
+.dashboard-month-nav:hover{background:rgba(225,29,72,.17);border-color:rgba(251,113,133,.3);color:#fff}
+.dashboard-month-title{min-width:100px;text-align:center;font-size:12px;font-weight:800;color:#fff;white-space:nowrap}
+.dashboard-month-today{min-height:38px;padding:0 .7rem;border:1px solid rgba(52,211,153,.18);border-radius:9px;background:rgba(16,185,129,.09);color:#a7f3d0;font-size:10px;font-weight:800;white-space:nowrap}
+#dashboardCalendar{gap:4px!important}
+#dashboardCalendar .dashboard-hall-day{min-width:0;min-height:76px!important;padding:5px!important;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1px}
+#dashboardCalendar .dashboard-hall-name-chip{flex:1 1 calc(50% - 3px);justify-content:flex-start;font-size:7px;max-width:100%;}
+#dashboardCalendar .dashboard-hall-done-dot{width:8px;height:8px;flex-basis:8px}
+.weekly-report-card{margin-top:1rem;padding:.85rem;border:1px solid rgba(255,255,255,.08);border-radius:1rem;background:linear-gradient(145deg,rgba(16,185,129,.045),rgba(255,255,255,.018));}
+.weekly-report-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.weekly-report-head h4{display:flex;align-items:center;gap:.4rem;margin:0;color:#f4f4f5;font-size:12px;font-weight:800}
+.weekly-report-head h4 svg{width:15px;height:15px;color:#6ee7b7}
+.weekly-report-head p{margin:.2rem 0 0;color:#a1a1aa;font-size:9px}
+.weekly-nav{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid rgba(255,255,255,.07);border-radius:11px;background:rgba(0,0,0,.16)}
+.weekly-nav button{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;border:1px solid transparent;border-radius:8px;background:rgba(255,255,255,.045);color:#e4e4e7}
+.weekly-nav svg{width:15px;height:15px}
+.weekly-nav .weekly-current-btn{padding:0 8px;color:#a7f3d0;font-size:9px;font-weight:800;white-space:nowrap}
+.weekly-report-range{margin:.65rem 0 .5rem;color:#d4d4d8;font-size:10px;font-weight:700}
+.weekly-report-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.weekly-stat{min-width:0;padding:.55rem .45rem;border:1px solid rgba(255,255,255,.07);border-radius:.75rem;background:rgba(255,255,255,.025);text-align:center}
+.weekly-stat b{display:block;color:#fff;font-size:15px;line-height:1.2}
+.weekly-stat span{display:block;margin-top:.2rem;color:#a1a1aa;font-size:8px;line-height:1.35}
+.weekly-booking-breakdown{display:flex;flex-wrap:wrap;gap:.3rem;margin:.55rem 0}
+.weekly-booking-breakdown span{padding:.25rem .45rem;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(255,255,255,.025);color:#d4d4d8;font-size:8px}
+.weekly-photographer-list{display:grid;gap:.45rem;margin-top:.5rem}
+.weekly-photographer-card{padding:.65rem;border:1px solid rgba(255,255,255,.075);border-radius:.8rem;background:rgba(0,0,0,.14)}
+.weekly-photographer-title{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.weekly-photographer-title strong{min-width:0;color:#f4f4f5;font-size:10px;overflow-wrap:anywhere}
+.weekly-photographer-title>span{flex:0 0 auto;padding:.2rem .4rem;border-radius:999px;background:rgba(59,130,246,.1);color:#bfdbfe;font-size:8px}
+.weekly-photographer-stats{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.4rem}
+.weekly-photographer-stats span{padding:.2rem .35rem;border-radius:6px;background:rgba(255,255,255,.045);color:#d4d4d8;font-size:8px}
+.weekly-activity-day{margin-top:.45rem;padding-top:.4rem;border-top:1px solid rgba(255,255,255,.06);color:#a1a1aa;font-size:8px;line-height:1.6}
+.weekly-activity-day b{color:#d4d4d8}
+@media(max-width:520px){
+  .dashboard-calendar-toolbar{align-items:flex-start;flex-direction:column;gap:.45rem}
+  .dashboard-calendar-toolbar h3{font-size:12px}
+  .dashboard-month-controls{width:100%;justify-content:space-between}
+  .dashboard-month-title{flex:1;min-width:0;font-size:12px}
+  .dashboard-month-nav{width:42px;height:42px;min-width:42px;min-height:42px}
+  .dashboard-month-today{min-height:40px;padding:0 .85rem}
+  #dashboardCalendar{gap:3px!important}
+  #dashboardCalendar .dashboard-hall-day{min-height:70px!important;padding:3px!important;border-radius:9px}
+  #dashboardCalendar .dashboard-hall-day>span:first-child{font-size:10px!important;line-height:1.2}
+  #dashboardCalendar .dashboard-hall-inline{gap:2px;margin-top:3px}
+  #dashboardCalendar .dashboard-hall-name-chip{flex:1 1 calc(50% - 2px);padding:1px 3px;font-size:6px;line-height:1.15;border-right-width:1px!important}
+  #dashboardCalendar .dashboard-hall-done-dot{width:7px;height:7px;flex-basis:7px}
+  .weekly-report-card{padding:.65rem;margin-top:.8rem}
+  .weekly-report-head{align-items:flex-start;flex-direction:column}
+  .weekly-nav{width:100%;justify-content:space-between}
+  .weekly-nav button{min-height:38px;min-width:40px}
+  .weekly-photographer-card{padding:.55rem}
+}
+</style>
+<script>
+(function(){
+  const S=()=>window.state||{};
+  const dateOf=v=>{if(!v)return'';const s=String(v);if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const d=new Date(v);return Number.isNaN(d.getTime())?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+  const nameOf=p=>String(typeof p==='string'?p:(p?.name||'')).trim();
+  const esc=v=>window.hallEsc?window.hallEsc(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const parseLocal=d=>{const [y,m,day]=d.split('-').map(Number);return new Date(y,m-1,day);};
+  const fmt=d=>d.toLocaleDateString('ar-EG',{day:'numeric',month:'short'});
+  const dayLabel=d=>parseLocal(d).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+  const plusDays=(d,n)=>{const x=parseLocal(d);x.setDate(x.getDate()+n);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;};
+  const sundayOf=d=>{const x=parseLocal(d);x.setDate(x.getDate()-x.getDay());return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;};
+  let weekStart=sundayOf(dateOf(new Date()));
+  window.changeWeeklyReportWeek=function(delta){weekStart=plusDays(weekStart,Number(delta)*7);window.renderWeeklyReport();};
+  window.goToCurrentReportWeek=function(){weekStart=sundayOf(dateOf(new Date()));window.renderWeeklyReport();};
+  window.goToCurrentMonth=function(){const n=new Date();window.currentCalMonth=n.getMonth();window.currentCalYear=n.getFullYear();window.renderCalendar?.();};
+  window.renderWeeklyReport=function(){
+    const rangeEl=document.getElementById('weeklyReportRange'),summary=document.getElementById('weeklyReportSummary'),breakdown=document.getElementById('weeklyBookingBreakdown'),list=document.getElementById('weeklyPhotographerReport');if(!rangeEl||!summary||!breakdown||!list)return;
+    const end=plusDays(weekStart,6),inWeek=x=>{const d=dateOf(x);return d>=weekStart&&d<=end;},s=S(),bookings=(s.bookings||[]).filter(b=>inWeek(b.date)),requests=(s.hallRequests||[]).filter(r=>inWeek(r.date)&&!['rejected','cancelled'].includes(r.status)),jobs=(s.upcomingJobs||[]).filter(j=>inWeek(j.date)),daily=(s.dailyEntries||[]).filter(e=>inWeek(e.date||e.id)&&e.type==='entry');
+    rangeEl.textContent=`${dayLabel(weekStart)} — ${dayLabel(end)}`;
+    summary.innerHTML=`<div class="weekly-stat"><b>${bookings.length+requests.length}</b><span>إجمالي الحجوزات والمواعيد</span></div><div class="weekly-stat"><b>${bookings.length}</b><span>حجوزات العملاء</span></div><div class="weekly-stat"><b>${requests.length}</b><span>حجوزات القاعات</span></div>`;
+    breakdown.innerHTML=`<span>مكتمل: ${bookings.filter(b=>b.status==='completed').length} حجز</span><span>تكليفات: ${jobs.length}</span><span>يوميات مسجلة: ${daily.length}</span><span>مصوّر نشط: ${new Set([...bookings.flatMap(b=>(b.photographers||[]).map(nameOf)),...jobs.flatMap(j=>(j.photographers||[]).map(nameOf)),...daily.flatMap(e=>(e.photographers||[]).map(nameOf))].filter(Boolean)).size}</span>`;
+    const roster=(s.photographers||[]).map(p=>nameOf(p)).filter(Boolean),allPhotogs=[...new Set([...roster,...bookings.flatMap(b=>(b.photographers||[]).map(nameOf)),...jobs.flatMap(j=>(j.photographers||[]).map(nameOf)),...daily.flatMap(e=>(e.photographers||[]).map(nameOf))].filter(Boolean))];
+    const cards=allPhotogs.map(name=>{const personBookings=bookings.filter(b=>(b.photographers||[]).some(p=>nameOf(p)===name)),personJobs=jobs.filter(j=>(j.photographers||[]).some(p=>nameOf(p)===name)),personDaily=daily.filter(e=>(e.photographers||[]).some(p=>nameOf(p)===name));const activity=new Map();const add=(date,text)=>{date=dateOf(date);if(!date)return;const row=activity.get(date)||[];row.push(text);activity.set(date,row);};
+      personBookings.forEach(b=>add(b.date,`حجز عميل: ${b.name||'حجز'} (${b.status==='completed'?'مكتمل':'قيد المتابعة'})`));personJobs.forEach(j=>add(j.date,`تكليف: ${j.place||j.title||'عمل'} · ${j.shift||'نهاري'}${j.note?' · '+j.note:''}`));personDaily.forEach(e=>add(e.date||e.id,`يومية: ${e.hall||'بدون قاعة'}${e.note?' · '+e.note:''}`));
+      const days=[...activity.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([date,items])=>`<div class="weekly-activity-day"><b>${esc(dayLabel(date))}</b><br>${items.map(esc).join('<br>')}</div>`).join('');const total=personBookings.length+personJobs.length+personDaily.length;
+      return `<article class="weekly-photographer-card"><div class="weekly-photographer-title"><strong>${esc(name)}</strong><span>${total?`${total} نشاط`:'لا نشاط هذا الأسبوع'}</span></div><div class="weekly-photographer-stats"><span>حجوزات: ${personBookings.length}</span><span>مكتملة: ${personBookings.filter(b=>b.status==='completed').length}</span><span>تكليفات: ${personJobs.length}</span><span>يوميات: ${personDaily.length}</span></div>${days||'<div class="weekly-activity-day">لا توجد حجوزات أو تكليفات أو يوميات مسجلة للمصور خلال هذا الأسبوع.</div>'}</article>`;
+    }).sort((a,b)=>a.localeCompare(b,'ar'));
+    list.innerHTML=cards.length?cards.join(''):'<p class="rounded-lg border border-white/10 bg-white/[.025] p-3 text-center text-[10px] text-zinc-400">أضف مصورين أو سجّل نشاطًا لعرض التقرير الأسبوعي.</p>';
+  };
+  const baseRender=window.renderCalendar;if(baseRender)window.renderCalendar=function(){const result=baseRender.apply(this,arguments);window.renderWeeklyReport();return result;};
+  document.addEventListener('DOMContentLoaded',()=>window.renderWeeklyReport());
+})();
+</script>
+
+
+<style>
+.dashboard-topbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:.8rem;align-items:stretch;margin:0 0 .9rem}
+.dashboard-action-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;min-width:0}
+.dashboard-action-shortcuts>button{min-width:0;min-height:74px!important;padding:.65rem!important;border:1px solid rgba(255,255,255,.08);border-radius:1rem;justify-content:flex-start!important;gap:.6rem!important;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018))}
+.dashboard-action-shortcuts>button>div:first-child{padding:.55rem!important;border-radius:.8rem!important}
+.dashboard-action-shortcuts>button p:first-child{font-size:10px!important;white-space:nowrap}
+.dashboard-action-shortcuts>button p:last-child{font-size:8px!important;line-height:1.35}
+.dashboard-topbar #hallDailyReminder{margin:0!important;padding:.85rem!important;min-width:0}
+.dashboard-topbar #hallDailyReminder h3{font-size:12px}
+.dashboard-topbar #hallDailyReminder>div:first-child{gap:.5rem}
+.dashboard-topbar #hallDailyReminder .grid{grid-template-columns:1fr!important;max-height:145px;overflow:auto}
+.dashboard-topbar #hallDailyReminder>p:last-child{display:none}
+.dashboard-payroll-row{margin-bottom:.85rem}
+.dashboard-calendar-report-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:.9rem;align-items:start;margin-bottom:.5rem}
+.dashboard-calendar-report-grid>.glass{min-width:0;height:100%}
+.dashboard-calendar-report-grid #monthlyReport{min-width:0;height:100%;margin:0}
+.monthly-report-card{padding:1rem;border:1px solid rgba(255,255,255,.08);border-radius:1.1rem;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(0,0,0,.08))}
+.monthly-report-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.monthly-report-head h4{display:flex;align-items:center;gap:.45rem;margin:0;color:#f4f4f5;font-size:12px;font-weight:800;line-height:1.45}
+.monthly-report-head h4 svg{width:16px;height:16px;flex:0 0 16px;color:#6ee7b7}
+.monthly-report-head p{margin:.2rem 0 0;color:#a1a1aa;font-size:9px}
+.monthly-nav{display:flex;align-items:center;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(0,0,0,.16)}
+.monthly-nav button{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;border:1px solid transparent;border-radius:7px;background:rgba(255,255,255,.045);color:#e4e4e7}
+.monthly-nav svg{width:14px;height:14px}
+.monthly-nav .monthly-current-btn{padding:0 7px;color:#a7f3d0;font-size:8px;font-weight:800;white-space:nowrap}
+.monthly-report-label{margin:.65rem 0 .5rem;color:#d4d4d8;font-size:10px;font-weight:800}
+.monthly-report-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-bottom:.6rem}
+.monthly-stat{padding:.5rem .35rem;border:1px solid rgba(255,255,255,.07);border-radius:.75rem;background:rgba(255,255,255,.025);text-align:center;min-width:0}
+.monthly-stat b{display:block;color:#fff;font-size:15px;line-height:1.2}
+.monthly-stat span{display:block;margin-top:.2rem;color:#a1a1aa;font-size:8px;line-height:1.35}
+.monthly-balance-note{display:flex;align-items:flex-start;gap:.4rem;padding:.55rem .6rem;border:1px solid rgba(245,158,11,.14);border-radius:.7rem;background:rgba(245,158,11,.04);color:#d4d4d8;font-size:8px;line-height:1.55;margin:.55rem 0}
+.monthly-balance-note svg{width:13px;height:13px;flex:0 0 13px;color:#fbbf24;margin-top:1px}
+.monthly-table-heading{margin:.7rem 0 .35rem;color:#e4e4e7;font-size:10px;font-weight:800}
+.monthly-table-scroll{max-width:100%;overflow-x:auto;border:1px solid rgba(255,255,255,.07);border-radius:.75rem;scrollbar-width:thin}
+.monthly-data-table{width:100%;min-width:420px;border-collapse:collapse;text-align:right}
+.monthly-data-table th{padding:.5rem .45rem;background:rgba(255,255,255,.035);color:#a1a1aa;font-size:8px;font-weight:700;white-space:nowrap}
+.monthly-data-table td{padding:.5rem .45rem;border-top:1px solid rgba(255,255,255,.055);color:#e4e4e7;font-size:9px;vertical-align:top}
+.monthly-data-table tbody tr:hover{background:rgba(255,255,255,.025)}
+.monthly-photog-name{font-weight:800;color:#fff;white-space:nowrap}
+.monthly-days-badge{display:inline-flex;align-items:center;justify-content:center;min-width:27px;padding:.2rem .38rem;border-radius:999px;background:rgba(59,130,246,.12);color:#bfdbfe;font-weight:800}
+.monthly-balance-badge{display:inline-flex;align-items:center;gap:3px;padding:.2rem .38rem;border-radius:999px;font-size:8px;white-space:nowrap}
+.monthly-balance-badge.is-low{background:rgba(245,158,11,.1);color:#fcd34d}
+.monthly-balance-badge.is-even{background:rgba(16,185,129,.1);color:#6ee7b7}
+.monthly-table-empty{padding:.8rem;text-align:center;color:#a1a1aa;font-size:9px}
+.monthly-hall-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:5px;vertical-align:middle}
+@media(max-width:1050px){.dashboard-calendar-report-grid{grid-template-columns:minmax(0,1fr)}.dashboard-calendar-report-grid #monthlyReport{margin-top:0}}
+@media(max-width:760px){.dashboard-topbar{grid-template-columns:minmax(0,1fr)}.dashboard-action-shortcuts{grid-template-columns:repeat(4,minmax(78px,1fr));gap:.35rem;overflow-x:auto;padding-bottom:2px}.dashboard-action-shortcuts>button{min-height:65px!important;padding:.45rem!important;gap:.35rem!important}.dashboard-action-shortcuts>button>div:first-child{padding:.4rem!important}.dashboard-action-shortcuts>button p:first-child{font-size:9px!important}.dashboard-action-shortcuts>button p:last-child{display:none}.dashboard-topbar #hallDailyReminder .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:120px}.dashboard-payroll-row{margin-bottom:.7rem}.dashboard-calendar-report-grid{gap:.7rem}.monthly-report-card{padding:.75rem}}
+@media(max-width:430px){.dashboard-action-shortcuts{grid-template-columns:repeat(4,minmax(70px,1fr))}.dashboard-calendar-report-grid #monthlyReport{padding:.65rem}.monthly-report-head{align-items:flex-start;flex-direction:column}.monthly-nav{width:100%;justify-content:space-between}.monthly-nav button{min-height:36px;min-width:38px}.monthly-report-summary{gap:.25rem}.monthly-stat{padding:.45rem .25rem}.monthly-stat b{font-size:13px}}
+</style>
+<script>
+(function(){
+  const state=()=>window.state||{};
+  const esc=v=>window.hallEsc?window.hallEsc(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const nameOf=p=>String(typeof p==='string'?p:(p?.name||'')).trim();
+  const dateOf=v=>{if(!v)return'';const s=String(v);if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const d=new Date(v);if(Number.isNaN(d.getTime()))return'';return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+  const monthKey=()=>`${window.currentCalYear}-${String(Number(window.currentCalMonth)+1).padStart(2,'0')}`;
+  const inMonth=v=>dateOf(v).startsWith(monthKey());
+  const hallFor=r=>{const s=state();return (s.halls||[]).find(h=>String(h.id)===String(r.hallId))||window.getHallById?.(r.hallId)||null;};
+  function organizeDashboard(){
+    const cal=document.getElementById('dashboardCalendar'),report=document.getElementById('monthlyReport');if(!cal||!report||document.querySelector('.dashboard-calendar-report-grid'))return;
+    const oldGrid=cal.closest('.grid.grid-cols-1');const calendarCard=cal.closest('.glass');if(!oldGrid||!calendarCard)return;
+    const aside=Array.from(oldGrid.children).find(x=>x!==calendarCard);if(!aside)return;
+    const top=document.createElement('div');top.className='dashboard-topbar';
+    const actions=document.createElement('div');actions.className='dashboard-action-shortcuts';
+    Array.from(aside.querySelectorAll(':scope > button')).forEach(btn=>actions.appendChild(btn));
+    const reminder=document.getElementById('hallDailyReminder');if(reminder)top.append(actions,reminder);else top.append(actions);
+    const payroll=document.getElementById('payrollReminderWidget');if(payroll){payroll.classList.add('dashboard-payroll-row');}
+    const grid=document.createElement('div');grid.className='dashboard-calendar-report-grid';
+    calendarCard.classList.remove('lg:col-span-2');report.remove();grid.append(calendarCard,report);
+    oldGrid.parentNode.insertBefore(top,oldGrid);
+    if(payroll)oldGrid.parentNode.insertBefore(payroll,oldGrid);
+    oldGrid.parentNode.insertBefore(grid,oldGrid);oldGrid.remove();
+  }
+  window.changeMonthlyReportMonth=function(delta){let y=Number(window.currentCalYear),m=Number(window.currentCalMonth)+Number(delta);const d=new Date(y,m,1);window.currentCalYear=d.getFullYear();window.currentCalMonth=d.getMonth();window.renderCalendar?.();window.renderMonthlyReport();};
+  window.goToCurrentMonthlyReport=function(){window.goToCurrentMonth?.();window.renderMonthlyReport();};
+  window.renderMonthlyReport=function(){
+    const label=document.getElementById('monthlyReportLabel'),summary=document.getElementById('monthlyReportSummary'),hallTiles=document.getElementById('monthlyHallTiles'),photogTable=document.getElementById('monthlyPhotographersTable');if(!label||!summary||!hallTiles||!photogTable)return;
+    const s=state(),requests=(s.hallRequests||[]).filter(r=>inMonth(r.date)&&!['rejected','cancelled'].includes(String(r.status||'').toLowerCase())),clientBookings=(s.bookings||[]).filter(b=>inMonth(b.date)&&!['rejected','cancelled'].includes(String(b.status||'').toLowerCase())),jobs=(s.upcomingJobs||[]).filter(j=>inMonth(j.date)),daily=(s.dailyEntries||[]).filter(e=>inMonth(e.date||e.id)&&e.type==='entry');
+    const mName=new Date(Number(window.currentCalYear),Number(window.currentCalMonth),1).toLocaleDateString('ar-EG',{month:'long',year:'numeric'});label.textContent=mName;
+    const workedPhotographers=new Set(daily.flatMap(e=>(e.photographers||[]).map(nameOf)).filter(Boolean));
+    const roster=(s.photographers||[]).map(nameOf).filter(Boolean),photoNames=[...new Set([...roster,...workedPhotographers])];
+    const halls=new Map();requests.forEach(r=>{const h=hallFor(r),name=String(h?.name||r.hallName||'قاعة').trim(),raw=String(h?.color||'#06b6d4'),color=/^#[0-9a-f]{3,8}$/i.test(raw)?raw:'#06b6d4',row=halls.get(name)||{name,color,count:0};row.count++;halls.set(name,row);});
+    const hallRows=[...halls.values()].sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+    hallTiles.innerHTML=hallRows.length?hallRows.map(h=>`<div class="monthly-hall-tile" style="--hall-color:${h.color}" title="${esc(h.name)}: ${h.count} حجوزات"><span class="monthly-hall-tile-dot"></span><span class="monthly-hall-tile-name">${esc(h.name)}</span><b>${h.count}</b></div>`).join(''):'<div class="monthly-table-empty">لا توجد حجوزات قاعات في هذا الشهر.</div>';
+    const diaryKeySet=new Set(daily.filter(e=>e.hall).map(e=>`${dateOf(e.date||e.id)}|${String(e.hall).trim()}`));
+    const jobIsDone=j=>['completed','complete'].includes(String(j.status||'').toLowerCase())||j.completed===true||j.isCompleted===true,requestIds=new Set(requests.map(r=>String(r.id))),standaloneJobs=jobs.filter(j=>!j.hallRequestId||!requestIds.has(String(j.hallRequestId))),completedLinkedRequestIds=new Set(jobs.filter(j=>j.hallRequestId&&jobIsDone(j)).map(j=>String(j.hallRequestId))),hallDone=requests.filter(r=>{const h=hallFor(r),name=String(h?.name||r.hallName||'').trim();return String(r.status||'').toLowerCase()==='completed'||diaryKeySet.has(`${dateOf(r.date)}|${name}`)||completedLinkedRequestIds.has(String(r.id));}).length;
+    const clientDone=clientBookings.filter(b=>String(b.status||'').toLowerCase()==='completed').length,jobDone=standaloneJobs.filter(j=>jobIsDone(j)||diaryKeySet.has(`${dateOf(j.date)}|${String(j.place||j.title||'').trim()}`)).length,completedAppointments=hallDone+clientDone+jobDone,pendingAppointments=(requests.length-hallDone)+(clientBookings.length-clientDone)+(standaloneJobs.length-jobDone),totalAppointments=completedAppointments+pendingAppointments;
+    const photographers=photoNames.map(name=>{const dates=[...new Set(daily.filter(e=>(e.photographers||[]).some(p=>nameOf(p)===name)).map(e=>dateOf(e.date||e.id)).filter(Boolean))].sort();return {name,dates,days:dates.length};}).sort((a,b)=>a.days-b.days||a.name.localeCompare(b.name,'ar'));
+    const minDays=photographers.length?photographers[0].days:0,maxDays=photographers.reduce((max,p)=>Math.max(max,p.days),0),hasImbalance=maxDays>minDays;
+    summary.innerHTML=`<div class="monthly-stat monthly-stat-total"><b>${totalAppointments}</b><span>مواعيد الشهر من التقويم</span></div><div class="monthly-stat monthly-stat-done"><b>${completedAppointments}</b><span>تمت</span></div><div class="monthly-stat monthly-stat-pending"><b>${pendingAppointments}</b><span>لم تتم بعد</span></div><div class="monthly-stat"><b>${requests.length}</b><span>مواعيد القاعات</span></div><div class="monthly-stat"><b>${clientBookings.length}</b><span>حجوزات العملاء</span></div><div class="monthly-stat"><b>${standaloneJobs.length}</b><span>تكليفات مستقلة</span></div>`;
+    photogTable.innerHTML=photographers.length?`<div class="monthly-photographer-cards">${photographers.map((p,index)=>{const isLeast=hasImbalance&&p.days===minDays,dates=p.dates.map(d=>{return `<span class="monthly-work-date">${Number(d.slice(8,10))}</span>`;}).join(''),badge=isLeast?'أولوية التوزيع':p.days===0?'لم يسجل عمل':hasImbalance?`أعلى بـ ${p.days-minDays} يوم`:'التوزيع متوازن';return `<article class="monthly-photographer-card ${isLeast?'is-priority':''}"><div class="monthly-photographer-card-top"><div class="monthly-photographer-identity"><span class="monthly-photographer-avatar"><i data-lucide="camera" aria-hidden="true"></i></span><div><strong>${esc(p.name)}</strong><span class="monthly-photographer-label">${isLeast?'الأقل عملًا — أولوية التكليف':p.days===0?'لم تسجل له يومية مكتملة':hasImbalance?'لديه أيام عمل مسجلة':'متوازن مع الفريق'}</span></div></div><span class="monthly-days-badge">${p.days}<small>${p.days===1?'يوم':'أيام'}</small></span></div><div class="monthly-photographer-card-bottom"><div class="monthly-work-dates">${dates||'<span class="monthly-no-dates">لا توجد يوميات مسجلة</span>'}</div><span class="monthly-balance-badge ${isLeast?'is-low':p.days===0?'is-none':'is-even'}"><i data-lucide="${isLeast?'arrow-down':p.days===0?'minus':'check'}" aria-hidden="true"></i>${badge}</span></div></article>`;}).join('')}</div><p class="monthly-work-rule"><i data-lucide="info" aria-hidden="true"></i> تُحتسب أيام المصور من اليوميات المسجلة وأسماء من عملوا فعليًا فقط؛ التكليفات القادمة لا تُحتسب. عند تبديل المصور، سجّل في اليومية اسم من نفّذ العمل ليُحدّث التوزيع.</p>`:'<div class="monthly-table-empty">لا يوجد مصورون مسجلون.</div>';
+    if(window.lucide)window.lucide.createIcons();
+  };
+  const oldCalendarRender=window.renderCalendar;if(oldCalendarRender)window.renderCalendar=function(){const r=oldCalendarRender.apply(this,arguments);window.renderMonthlyReport();return r;};
+  document.addEventListener('DOMContentLoaded',()=>{organizeDashboard();window.renderMonthlyReport();if(window.lucide)window.lucide.createIcons();});
+})();
+</script>
+
+<style>
+.monthly-hall-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:.42rem;margin-bottom:.55rem}
+.monthly-hall-tile{display:flex;align-items:center;gap:.45rem;min-width:0;min-height:44px;padding:.48rem .55rem;border:1px solid color-mix(in srgb,var(--hall-color) 28%,transparent);border-radius:.78rem;background:color-mix(in srgb,var(--hall-color) 10%,rgba(12,14,20,.7));box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.monthly-hall-tile-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--hall-color);box-shadow:0 0 9px color-mix(in srgb,var(--hall-color) 55%,transparent)}
+.monthly-hall-tile-name{min-width:0;flex:1;color:#f4f4f5;font-size:9px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.monthly-hall-tile>b{display:grid;place-items:center;min-width:23px;height:23px;padding:0 .35rem;border-radius:7px;background:var(--hall-color);color:#071014;font-size:10px;font-weight:900}
+.monthly-photographer-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+.monthly-photographer-heading>span{color:#a1a1aa;font-size:8px}
+.monthly-data-table.monthly-photographer-table{min-width:350px}
+.monthly-work-dates{display:flex;flex-wrap:wrap;gap:3px;min-width:55px}
+.monthly-work-date{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 3px;border-radius:6px;border:1px solid rgba(96,165,250,.14);background:rgba(59,130,246,.08);color:#bfdbfe;font-size:8px;font-weight:800}
+.monthly-balance-badge.is-none{background:rgba(255,255,255,.05);color:#a1a1aa}
+@media(max-width:430px){.monthly-hall-tiles{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:.3rem}.monthly-hall-tile{min-height:40px;padding:.38rem}.monthly-hall-tile-name{font-size:8px}.monthly-data-table.monthly-photographer-table{min-width:340px}.monthly-work-date{min-width:17px;height:18px}}
+</style>
+<style>
+.monthly-report-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+.monthly-stat-total{border-color:rgba(96,165,250,.18);background:linear-gradient(145deg,rgba(59,130,246,.1),rgba(255,255,255,.02))}
+.monthly-stat-done{border-color:rgba(52,211,153,.18);background:linear-gradient(145deg,rgba(16,185,129,.1),rgba(255,255,255,.02))}
+.monthly-stat-pending{border-color:rgba(251,191,36,.17);background:linear-gradient(145deg,rgba(245,158,11,.08),rgba(255,255,255,.02))}
+.monthly-stat-done b{color:#6ee7b7}.monthly-stat-pending b{color:#fcd34d}
+.monthly-photographer-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.monthly-photographer-heading>span{color:#a1a1aa;font-size:8px}
+.monthly-photographer-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.5rem}
+.monthly-photographer-card{min-width:0;padding:.65rem;border:1px solid rgba(255,255,255,.075);border-radius:.9rem;background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(0,0,0,.15));transition:border-color .18s,transform .18s}
+.monthly-photographer-card.is-priority{border-color:rgba(251,191,36,.3);background:linear-gradient(145deg,rgba(245,158,11,.09),rgba(255,255,255,.018))}
+.monthly-photographer-card-top,.monthly-photographer-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.monthly-photographer-card-top{padding-bottom:.5rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.monthly-photographer-identity{display:flex;align-items:center;gap:.45rem;min-width:0}
+.monthly-photographer-avatar{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border:1px solid rgba(103,232,249,.15);border-radius:10px;background:rgba(6,182,212,.09);color:#67e8f9}
+.monthly-photographer-avatar svg{width:14px;height:14px}
+.monthly-photographer-identity>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.monthly-photographer-identity strong{color:#f4f4f5;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.monthly-photographer-label{color:#a1a1aa;font-size:8px;line-height:1.3}
+.monthly-days-badge{gap:3px;min-width:48px;min-height:31px;padding:.25rem .45rem;border-radius:10px;font-size:13px}
+.monthly-days-badge small{font-size:7px;font-weight:600}
+.monthly-photographer-card-bottom{align-items:flex-start;padding-top:.5rem}
+.monthly-work-dates{display:flex;flex:1;flex-wrap:wrap;gap:3px;min-width:0}
+.monthly-work-date{min-width:23px;height:21px;padding:0 3px;font-size:9px}
+.monthly-no-dates{color:#71717a;font-size:8px;padding:.3rem 0}
+.monthly-balance-badge{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.monthly-work-rule{display:flex;align-items:flex-start;gap:.35rem;margin:.5rem 0 0;padding:.45rem .55rem;border:1px solid rgba(96,165,250,.12);border-radius:.7rem;background:rgba(59,130,246,.045);color:#a1a1aa;font-size:8px;line-height:1.55}
+.monthly-work-rule svg{width:12px;height:12px;flex:0 0 12px;color:#93c5fd;margin-top:1px}
+@media(max-width:700px){.monthly-report-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.monthly-photographer-cards{grid-template-columns:minmax(0,1fr)}.monthly-stat-total{grid-column:span 2}}
+@media(max-width:430px){.monthly-photographer-heading{align-items:flex-start;flex-direction:column;gap:0}.monthly-photographer-card{padding:.55rem}.monthly-stat span{font-size:7px}}
+</style>
+<style>
+#dashboardCalendar .dashboard-hall-inline{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;min-width:0;margin-top:3px}
+#dashboardCalendar .dashboard-hall-name-chip{display:block;flex:0 1 auto;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:2px 4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dashboardCalendar .dashboard-hall-done-dot{display:block;align-self:flex-start;flex:0 0 8px;width:8px;height:8px;margin:2px 3px}
+#dashboardCalendar .dashboard-hall-inline-more{display:block;align-self:flex-start;flex:0 0 auto;padding:1px 4px;border-radius:5px;background:rgba(255,255,255,.07);color:#d4d4d8;font-size:7px;line-height:1.2}
+@media(max-width:520px){#dashboardCalendar .dashboard-hall-inline{gap:2px;margin-top:2px}#dashboardCalendar .dashboard-hall-name-chip{padding:2px 3px;font-size:6px;line-height:1.2}#dashboardCalendar .dashboard-hall-done-dot{width:7px;height:7px;flex-basis:7px;margin:2px}#dashboardCalendar .dashboard-hall-inline-more{font-size:6px}}
+</style>
 </body>
 </html>
