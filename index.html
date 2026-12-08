@@ -560,6 +560,249 @@
 #tab-halls #hallsGrid>.hall-admin-card .hall-confirmed-button{grid-column:1/-1!important;width:100%!important;max-width:100%;min-width:0;box-sizing:border-box}
 #tab-halls #hallsGrid>.hall-admin-card .hall-confirmed-button p{flex:1;text-align:right}
 </style>
+<style id="mainbar-month-filter-polish">
+/* شريط رئيسي مرن وفلتر شهور بنفس روح فلتر التقويم */
+#mainContent>nav{align-items:stretch!important;flex-wrap:wrap!important}
+#mainContent>nav>div:first-child{flex:0 0 auto;min-width:0}
+#mainContent>nav>div:nth-child(2){flex:1 1 28rem;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;overflow:visible!important}
+#mainContent>nav>div:nth-child(2)>button{flex:0 0 auto}
+#mainContent>nav>div:last-child{flex:1 1 22rem;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.global-month-filter-shell{display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:42px;min-width:0;max-width:100%;padding:.25rem .35rem;border:1px solid rgba(96,165,250,.24);border-radius:.85rem;background:linear-gradient(135deg,rgba(30,41,59,.78),rgba(15,23,42,.62));box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 6px 16px rgba(0,0,0,.16)}
+.global-month-filter-icon{width:16px;height:16px;flex:none;color:#6ee7b7;stroke-width:2.4;filter:drop-shadow(0 0 5px rgba(110,231,183,.35))}.global-month-filter-shell input[type=month]{width:112px;min-width:0;padding:.35rem .25rem;border:0;background:transparent;color:#f8fafc;font-size:.68rem;font-weight:800;outline:0;cursor:pointer}.global-month-filter-shell input[type=month]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(1.7);cursor:pointer}
+.global-month-nav,.global-month-current,.global-month-all{display:inline-flex;align-items:center;justify-content:center;min-height:32px;border:1px solid rgba(148,163,184,.18);border-radius:.55rem;font-size:.6rem;font-weight:800;white-space:nowrap;transition:transform .18s,background .18s,border-color .18s,color .18s}.global-month-nav{width:32px;padding:0;background:rgba(96,165,250,.13);color:#dbeafe}.global-month-nav svg{width:15px;height:15px;stroke-width:2.5}.global-month-nav:hover{background:rgba(59,130,246,.3);border-color:rgba(147,197,253,.5);color:#fff;transform:translateY(-1px)}.global-month-current{padding:0 .6rem;background:rgba(16,185,129,.15);border-color:rgba(110,231,183,.3);color:#bbf7d0}.global-month-current:hover{background:rgba(16,185,129,.28);color:#fff}.global-month-all{padding:0 .6rem;background:rgba(255,255,255,.08);color:#e4e4e7}.global-month-all:hover{background:rgba(255,255,255,.16);color:#fff}
+@media(max-width:900px){#mainContent>nav>div:first-child{width:100%;justify-content:center}#mainContent>nav>div:nth-child(2){order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto!important;flex-wrap:nowrap!important;padding-bottom:.15rem}#mainContent>nav>div:last-child{order:2;flex:1 1 auto;justify-content:center}}
+@media(max-width:560px){#mainContent>nav{margin:0!important;padding:.75rem!important;border-radius:0 0 1rem 1rem!important}#mainContent>nav>div:nth-child(2)>button{padding:.42rem .45rem;font-size:.6rem}#mainContent>nav>div:last-child{width:100%;flex-basis:100%;justify-content:center}.global-month-filter-shell{width:100%;justify-content:space-between}.global-month-filter-shell input[type=month]{flex:1;width:auto;text-align:center}.global-month-current,.global-month-all{padding:0 .5rem}}
+</style>
+
+<style id="professional-right-sidebar-calendar-refresh">
+  :root{--sidebar-width:286px;--sidebar-bg:rgba(9,12,20,.94);--sidebar-border:rgba(148,163,184,.16);--sidebar-accent:#e11d48}
+  body{background:radial-gradient(circle at 8% 0%,rgba(225,29,72,.08),transparent 28%),#050505}
+  #mainContent{min-height:100vh;padding-right:var(--sidebar-width);}
+  #mainContent>nav{
+    position:fixed!important;top:0;right:0;bottom:0;left:auto!important;z-index:1000;width:var(--sidebar-width);height:100vh;
+    margin:0!important;padding:1.35rem 1rem!important;border:0!important;border-left:1px solid var(--sidebar-border)!important;border-radius:0!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:1.25rem!important;
+    background:linear-gradient(180deg,rgba(18,21,32,.98),rgba(7,9,15,.98))!important;box-shadow:-16px 0 42px rgba(0,0,0,.28);backdrop-filter:blur(22px)
+  }
+  #mainContent>nav:before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,#9f1239,#e11d48,#fb7185);}
+  #mainContent>nav>div:first-child{width:100%;justify-content:flex-start!important;padding:.55rem .65rem 1.15rem;border-bottom:1px solid rgba(255,255,255,.08)}
+  #mainContent>nav>div:first-child i{filter:drop-shadow(0 0 12px rgba(225,29,72,.5))}
+  #mainContent>nav>div:first-child h2{display:block!important;font-size:1rem!important;letter-spacing:-.02em}
+  #mainContent>nav>div:nth-child(2){width:100%!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:.42rem!important;overflow:visible!important}
+  #mainContent>nav>div:nth-child(2) button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:.75rem!important;width:100%!important;min-height:46px;padding:.72rem .85rem!important;border:1px solid transparent;border-radius:.8rem;color:#a1a1aa;font-size:.76rem!important;font-weight:700;transition:transform .2s,background .2s,border-color .2s,color .2s}
+  #mainContent>nav>div:nth-child(2) button:hover{color:#fff;background:rgba(225,29,72,.1);border-color:rgba(225,29,72,.25);transform:translateX(-3px)}
+  #mainContent>nav>div:nth-child(2) button:first-child{color:#fff;background:linear-gradient(100deg,rgba(225,29,72,.2),rgba(225,29,72,.05));border-color:rgba(225,29,72,.3);box-shadow:inset -3px 0 #e11d48}
+  #mainContent>nav>div:nth-child(2) button i{width:18px;height:18px;flex:none}
+  #mainContent>nav>div:nth-child(3){width:100%!important;margin-top:auto;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:.75rem!important}
+  #mainContent>nav .global-month-filter-shell{width:100%;justify-content:space-between;padding:.45rem!important;border-radius:.85rem!important;background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.1)!important;flex-wrap:wrap}
+  #mainContent>nav .global-month-filter-shell input{flex:1;min-width:115px;font-size:.68rem!important}
+  #mainContent>nav>div:nth-child(3)>button{width:100%;justify-content:center!important;min-height:42px}
+  #mainContent>.container{width:100%!important;max-width:none!important;padding-left:clamp(1rem,2.2vw,2.5rem)!important;padding-right:clamp(1rem,2.2vw,2.5rem)!important}
+  #tab-dashboard{width:100%;max-width:none}
+  #tab-dashboard>div:first-child{display:block!important;width:100%!important;margin-bottom:1rem!important}
+  #tab-dashboard>div:first-child>.glass{width:100%!important;max-width:none!important;padding:clamp(1rem,2vw,1.75rem)!important;border-color:rgba(225,29,72,.18);background:linear-gradient(145deg,rgba(20,23,34,.88),rgba(8,10,16,.95));box-shadow:0 18px 55px rgba(0,0,0,.3)}
+  #tab-dashboard .dashboard-calendar-toolbar{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(190px,1fr);align-items:center;gap:1rem;padding-bottom:1.15rem;margin-bottom:1rem;border-bottom:1px solid rgba(148,163,184,.14)}
+  #tab-dashboard .dashboard-calendar-toolbar>h3{font-size:1.05rem!important;color:#f8fafc}
+  #tab-dashboard .dashboard-calendar-toolbar>h3 i{width:20px;height:20px}
+  #tab-dashboard .dashboard-month-controls{justify-content:center;gap:.55rem}
+  #tab-dashboard .dashboard-month-title{font-size:1rem!important;min-width:130px;text-align:center;color:#fff}
+  #tab-dashboard .monthly-calendar-actions{justify-content:flex-end}
+  #tab-dashboard .dashboard-weekdays{gap:clamp(.3rem,.65vw,.75rem)!important;padding:0 .2rem;margin-bottom:.55rem!important;color:#a1a1aa!important;font-size:.7rem!important}
+  #tab-dashboard #dashboardCalendar{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:clamp(.35rem,.7vw,.75rem)!important;padding:.35rem!important;border:1px solid rgba(148,163,184,.13);border-radius:1rem;overflow:hidden;background:rgba(2,6,23,.35)}
+  #tab-dashboard #dashboardCalendar .dashboard-hall-day{min-height:clamp(100px,9.4vw,142px)!important;padding:clamp(.55rem,.8vw,.8rem)!important;border-radius:.8rem!important;background:linear-gradient(145deg,rgba(30,41,59,.55),rgba(9,12,20,.75));border-color:rgba(148,163,184,.14);font-size:.8rem!important}
+  #tab-dashboard #dashboardCalendar .dashboard-hall-day:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  #tab-dashboard #dashboardCalendar .dashboard-hall-day>span:first-child{font-size:.86rem!important;margin-bottom:.2rem}
+  #tab-dashboard #monthlyReport{margin-top:1.5rem!important;padding-top:1.25rem;border-top:1px solid rgba(148,163,184,.14)}
+  #tab-dashboard>div:nth-child(2){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1rem!important}
+  @media(max-width:1100px){:root{--sidebar-width:245px}#tab-dashboard .dashboard-calendar-toolbar{grid-template-columns:1fr auto}.monthly-calendar-actions{grid-column:1/-1;justify-content:center!important}#tab-dashboard>div:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+  @media(max-width:760px){
+    :root{--sidebar-width:0px}#mainContent{padding-right:0}
+    #mainContent>nav{position:sticky!important;top:0;right:auto;bottom:auto;width:100%;height:auto;min-height:0;padding:.7rem!important;gap:.7rem!important;border-left:0!important;border-bottom:1px solid var(--sidebar-border)!important;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+    #mainContent>nav>div:first-child{padding:.15rem .4rem .65rem;border-bottom:0;justify-content:center!important}
+    #mainContent>nav>div:nth-child(2){flex-direction:row!important;overflow-x:auto!important;justify-content:flex-start!important;padding-bottom:.1rem}
+    #mainContent>nav>div:nth-child(2) button{width:auto!important;min-width:max-content;min-height:40px;padding:.55rem .7rem!important;font-size:.68rem!important}
+    #mainContent>nav>div:nth-child(2) button:hover{transform:none}
+    #mainContent>nav>div:nth-child(3){margin-top:0;flex-direction:row!important;align-items:center}
+    #mainContent>nav .global-month-filter-shell{flex:1;min-width:0}
+    #mainContent>nav>div:nth-child(3)>button{width:auto;flex:none}
+    #mainContent>.container{padding-left:.7rem!important;padding-right:.7rem!important}
+    #tab-dashboard .dashboard-calendar-toolbar{grid-template-columns:1fr;gap:.7rem;text-align:center}
+    #tab-dashboard .dashboard-calendar-toolbar>h3{justify-content:center}
+    #tab-dashboard .dashboard-month-controls,#tab-dashboard .monthly-calendar-actions{justify-content:center}
+    #tab-dashboard #dashboardCalendar{gap:.28rem!important;padding:.25rem!important}
+    #tab-dashboard #dashboardCalendar .dashboard-hall-day{min-height:clamp(68px,16vw,96px)!important;padding:.35rem!important;border-radius:.55rem!important}
+    #tab-dashboard #dashboardCalendar .dashboard-hall-day>span:first-child{font-size:.7rem!important}
+  }
+  @media(max-width:430px){#mainContent>nav>div:nth-child(3){flex-wrap:wrap}#mainContent>nav .global-month-filter-shell{flex-basis:100%}#mainContent>nav>div:nth-child(3)>button{flex:1}#tab-dashboard>div:nth-child(2){grid-template-columns:1fr 1fr!important;gap:.55rem!important}#tab-dashboard #dashboardCalendar .dashboard-hall-day{min-height:62px!important}.dashboard-hall-name-chip{font-size:5.5px!important}}
+</style>
+
+
+<style id="global-layout-final-polish">
+  /* نظام تخطيط موحّد: يمنع تداخل الشبكات والحقول في كل أقسام الإدارة */
+  #mainContent,#mainContent *{box-sizing:border-box}
+  #mainContent .container{isolation:isolate}
+  #mainContent .grid,#mainContent .flex,#mainContent .space-y-6,#mainContent .space-y-8{min-width:0}
+  #mainContent .grid>* ,#mainContent .flex>*{min-width:0;max-width:100%}
+  #mainContent input,#mainContent select,#mainContent textarea{width:100%;min-width:0;max-width:100%;min-height:42px;padding:.68rem .8rem!important;line-height:1.45;box-sizing:border-box}
+  #mainContent textarea{min-height:96px;resize:vertical}
+  #mainContent label{max-width:100%;line-height:1.55;overflow-wrap:anywhere}
+  #mainContent button,#mainContent a{max-width:100%;overflow-wrap:anywhere}
+  #mainContent .glass{min-width:0;max-width:100%;overflow:visible}
+  #mainContent .glass>*,#mainContent section>*,#mainContent article>*{min-width:0}
+  #mainContent .hidden{display:none!important}
+
+  /* شريط التنقل وحالة العنصر النشط */
+  #mainContent>nav>div:nth-child(2) button.is-active{color:#fff!important;background:linear-gradient(100deg,rgba(225,29,72,.22),rgba(225,29,72,.06))!important;border-color:rgba(225,29,72,.35)!important;box-shadow:inset -3px 0 #e11d48,0 8px 20px rgba(0,0,0,.12)!important}
+  #mainContent>nav>div:nth-child(2) button:first-child:not(.is-active){background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#a1a1aa!important}
+
+  /* كل تبويب عبارة عن مساحة مستقلة متباعدة */
+  #tab-dashboard,#tab-bookings,#tab-inventory,#tab-halls,#tab-reports{width:100%;max-width:none;min-width:0}
+  #tab-bookings,#tab-inventory,#tab-halls,#tab-reports{display:flex;flex-direction:column;gap:1.25rem!important}
+  #tab-bookings>*,#tab-inventory>*,#tab-halls>*,#tab-reports>*{width:100%;min-width:0;margin:0!important}
+
+  /* لوحة الحجوزات */
+  #tab-bookings #bookingFormContainer{padding:clamp(1rem,2.2vw,2rem)!important;border:1px solid rgba(225,29,72,.2);background:linear-gradient(145deg,rgba(25,20,29,.9),rgba(9,10,16,.96));}
+  #tab-bookings #bookingFormContainer>h3{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 1.35rem!important;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.09);font-size:clamp(1rem,1.5vw,1.35rem)!important}
+  #tab-bookings #bookingFormContainer>h3>span{flex:1;min-width:220px}
+  #tab-bookings #bookingFormContainer>h3 button{flex:none}
+  #tab-bookings #bookingFormContainer>div.grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(1rem,2vw,2rem)!important;align-items:start}
+  #tab-bookings #bookingFormContainer>div.grid>div{display:flex;flex-direction:column;gap:.75rem;min-width:0;padding:clamp(.8rem,1.4vw,1.2rem);border:1px solid rgba(148,163,184,.12);border-radius:1rem;background:rgba(255,255,255,.025)}
+  #tab-bookings #bookingFormContainer>div.grid>div>label{margin:0!important}
+  #tab-bookings #servicesGrid,#tab-bookings #bookingPhotographerList{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.6rem!important}
+  #tab-bookings #bookingFormContainer>div:last-child{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:end;gap:.75rem!important;width:100%;margin-top:1.25rem!important;padding-top:1.25rem!important}
+  #tab-bookings #bookingFormContainer>div:last-child>div{width:100%!important;min-width:0}
+  #tab-bookings #bookingFormContainer>div:last-child input{width:100%!important}
+  #tab-bookings #btnSaveBooking{width:100%!important;min-height:48px;margin:0!important}
+  #tab-bookings>div.glass:not(#bookingFormContainer){padding:clamp(1rem,1.8vw,1.5rem)!important}
+  #tab-bookings>div.glass:not(#bookingFormContainer)>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem!important;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.09)}
+  #tab-bookings>div.glass:not(#bookingFormContainer)>div:first-child>div:last-child{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:.55rem;width:min(100%,560px)}
+  #tab-bookings #bookingsTable{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important;gap:clamp(.75rem,1.2vw,1.1rem)!important;align-items:stretch}
+  #tab-bookings #bookingsTable>*{min-width:0;width:100%;height:100%;overflow:hidden}
+
+  /* لوحة اليومية والمعاملات */
+  #tab-inventory #inventoryLayout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:1.25rem!important;width:100%}
+  #tab-inventory #dailyEntryFormContainer{padding:clamp(1rem,2vw,1.6rem)!important;border:1px solid rgba(16,185,129,.2);background:linear-gradient(145deg,rgba(11,28,27,.78),rgba(8,11,16,.96))}
+  #tab-inventory #dailyEntryFormContainer>div{min-width:0}
+  #tab-inventory #dailyEntryFormContainer input,#tab-inventory #dailyEntryFormContainer select{min-height:44px}
+  #tab-inventory #dailyEntryFormContainer .grid{width:100%;min-width:0}
+  #tab-inventory #dailyEntryFormContainer .grid[id$="Grid"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important}
+  #tab-inventory #dailyEntryFormContainer #dailyPhotographerList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.6rem!important}
+  #tab-inventory #dailyEntryFormContainer .flex.flex-col.sm\:flex-row{align-items:stretch}
+  #tab-inventory #dailyEntryFormContainer .flex.flex-col.sm\:flex-row>*{min-width:0}
+  #tab-inventory #dailyEntryFormContainer #btnSaveEntry{min-height:48px;margin-top:.5rem}
+  #tab-inventory #inventoryLayout>div.glass:last-child{padding:clamp(1rem,2vw,1.6rem)!important;min-height:0!important;height:auto!important}
+  #tab-inventory #inventoryLayout>div.glass:last-child>div:first-child{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  #tab-inventory #inventoryLayout>div.glass:last-child>div:first-child>div:first-child{display:flex;align-items:center;gap:.7rem;flex:1 1 340px;flex-wrap:wrap;min-width:0}
+  #tab-inventory #inventoryLayout>div.glass:last-child>div:first-child>div:first-child>div{display:grid;grid-template-columns:minmax(130px,1fr) repeat(3,minmax(88px,auto));gap:.45rem;flex:1;min-width:min(100%,420px)}
+  #tab-inventory #dailyEntryLog{max-height:none!important;min-height:140px;padding:.25rem!important}
+  #tab-inventory #dailyRecentTransactions{margin-top:1rem!important}
+
+  /* إدارة القاعات والتكليفات */
+  #tab-halls>.halls-and-assignment-grid{display:flex!important;flex-direction:column!important;gap:1.25rem!important;width:100%;min-width:0}
+  #tab-halls>.halls-and-assignment-grid>div{width:100%;min-width:0}
+  #tab-halls>.halls-and-assignment-grid>.glass{padding:clamp(1rem,2vw,1.6rem)!important}
+  #tab-halls #hallManagementContent{width:100%;min-width:0}
+  #tab-halls #hallForm .grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;gap:.7rem!important}
+  #tab-halls #hallsGrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important;gap:1rem!important;align-items:stretch}
+  #tab-halls #hallsGrid>*{min-width:0;width:100%;height:100%;overflow:hidden}
+  #tab-halls .assignment-form-card{display:block!important;position:relative;overflow:visible!important}
+  #tab-halls .assignment-form-card .work-section-heading{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center;gap:.85rem!important;width:100%;min-width:0}
+  #tab-halls .assignment-form-card .assignment-header-search{grid-column:1/-1;width:100%;min-width:0}
+  #tab-halls .assignment-form-card .work-fields-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.8rem!important;width:100%}
+  #tab-halls .assignment-form-card .work-field{width:100%;min-width:0}
+  #tab-halls .assignment-form-card .work-field-booking,#tab-halls .assignment-form-card .work-field-note{grid-column:1/-1!important}
+  #tab-halls .assignment-form-card .work-field-place{grid-column:span 1!important}
+  #tab-halls .assignment-form-card .work-place-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;width:100%}
+  #tab-halls .assignment-form-card .assignment-save-row{display:flex!important;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;width:100%;margin-top:1rem!important}
+  #tab-halls .assignment-form-card .assignment-save-row p{flex:1;min-width:220px}
+  #tab-halls .assignment-form-card .assignment-save-button{min-width:190px}
+  #tab-halls #photographerWorkPanel{width:100%;min-width:0}
+  #tab-halls .work-operations-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%;gap:1rem!important}
+  #tab-halls .work-schedule-card{width:100%;min-width:0}
+
+  /* التقارير */
+  #tab-reports>div,#tab-reports .glass{width:100%;min-width:0}
+  #tab-reports #reportPhotographers{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important;gap:.9rem!important;width:100%}
+  #tab-reports #reportPhotographers>*{min-width:0;width:100%;height:100%;overflow:hidden}
+
+  /* أحجام متجاوبة ثابتة بدل التزاحم */
+  @media(max-width:900px){
+    #tab-bookings #bookingFormContainer>div.grid{grid-template-columns:1fr!important}
+    #tab-bookings #bookingFormContainer>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #tab-bookings #btnSaveBooking{grid-column:1/-1}
+    #tab-inventory #inventoryLayout>div.glass:last-child>div:first-child>div:first-child>div{grid-template-columns:1fr 1fr;min-width:100%}
+    #tab-halls .assignment-form-card .work-fields-grid{grid-template-columns:1fr!important}
+    #tab-halls .assignment-form-card .work-field-booking,#tab-halls .assignment-form-card .work-field-note,#tab-halls .assignment-form-card .work-field-place{grid-column:1!important}
+    #tab-halls .assignment-form-card .work-place-inputs{grid-template-columns:1fr!important}
+  }
+  @media(max-width:640px){
+    #mainContent>.container{padding-bottom:2rem!important}
+    #mainContent .glass{border-radius:1rem!important}
+    #tab-bookings,#tab-inventory,#tab-halls,#tab-reports{gap:.85rem!important}
+    #tab-bookings #bookingFormContainer>div:last-child{grid-template-columns:1fr 1fr!important;gap:.6rem!important}
+    #tab-bookings #bookingFormContainer>div:last-child>div:nth-child(3),#tab-bookings #bookingFormContainer>div:last-child>div:nth-child(4){grid-column:span 1}
+    #tab-bookings #btnSaveBooking{grid-column:1/-1}
+    #tab-bookings>div.glass:not(#bookingFormContainer)>div:first-child>div:last-child{grid-template-columns:1fr 1fr;width:100%}
+    #tab-inventory #inventoryLayout>div.glass:last-child>div:first-child>div:first-child{flex-basis:100%;width:100%}
+    #tab-inventory #inventoryLayout>div.glass:last-child>div:first-child>div:first-child>div{grid-template-columns:1fr 1fr}
+    #tab-halls .assignment-form-card .assignment-save-row{align-items:stretch}
+    #tab-halls .assignment-form-card .assignment-save-row p,#tab-halls .assignment-form-card .assignment-save-button{width:100%;min-width:0}
+    #tab-reports #reportPhotographers{grid-template-columns:1fr!important}
+  }
+  @media(max-width:400px){
+    #tab-bookings #bookingFormContainer>div:last-child{grid-template-columns:1fr!important}
+    #tab-bookings #bookingFormContainer>div:last-child>div,#tab-bookings #btnSaveBooking{grid-column:1!important}
+    #tab-inventory #inventoryLayout>div.glass:last-child>div:first-child>div:first-child>div{grid-template-columns:1fr}
+    #tab-inventory #inventoryLayout>div.glass:last-child>div:first-child>div:last-child{width:100%}
+  }
+</style>
+
+
+<style id="dashboard-runtime-wrapper-fix">
+  /* بعض وظائف العرض القديمة تنشئ هذا الغلاف بعد تحميل الصفحة؛ يجب أن يبقى عموديًا بعرض كامل */
+  #tab-dashboard .dashboard-calendar-report-grid{display:block!important;width:100%!important;min-width:0!important}
+  #tab-dashboard .dashboard-calendar-report-grid>.glass{display:block!important;width:100%!important;max-width:none!important;min-width:0!important}
+  #tab-dashboard .dashboard-calendar-report-grid>#monthlyReport{display:block!important;width:100%!important;max-width:none!important;min-width:0!important}
+  #tab-dashboard .dashboard-calendar-report-grid #dashboardCalendar{width:100%!important;max-width:none!important}
+</style>
+
+
+<style id="collapsible-sidebar-and-filter-redesign">
+  :root{--sidebar-transition:transform .32s cubic-bezier(.22,.61,.36,1),opacity .25s ease;--sidebar-width:286px}
+  #mainContent>nav{transition:var(--sidebar-transition)!important;will-change:transform;}
+  #mainContent.sidebar-collapsed{padding-right:0!important}
+  #mainContent.sidebar-collapsed>nav{transform:translateX(105%);opacity:0;pointer-events:none}
+  #sidebarToggle{position:fixed;right:0;top:50%;z-index:1200;display:grid;place-items:center;width:38px;height:76px;transform:translateY(-50%);border:1px solid rgba(225,29,72,.4);border-right:0;border-radius:1rem 0 0 1rem;background:linear-gradient(180deg,#e11d48,#9f1239);color:#fff;box-shadow:-8px 8px 28px rgba(0,0,0,.3);cursor:pointer;transition:right .32s ease,transform .2s ease,background .2s ease}
+  #sidebarToggle:hover{background:linear-gradient(180deg,#fb7185,#be123c);transform:translateY(-50%) translateX(-3px)}
+  #sidebarToggle svg{width:20px;height:20px;transition:transform .3s ease}
+  #sidebarToggle.is-open{right:var(--sidebar-width);border-right:1px solid rgba(225,29,72,.45);border-left:0;border-radius:0 1rem 1rem 0;background:rgba(20,23,34,.9);color:#fda4af}
+  #sidebarToggle.is-open svg{transform:rotate(180deg)}
+  #mainContent>nav>div:nth-child(3){gap:.6rem!important}
+  #mainContent>nav .global-month-filter-shell{display:grid!important;grid-template-columns:auto 28px minmax(0,1fr) 28px auto;align-items:center;gap:.35rem!important;width:100%!important;padding:.55rem!important;border:1px solid rgba(96,165,250,.2)!important;border-radius:1rem!important;background:linear-gradient(145deg,rgba(30,41,59,.55),rgba(15,23,42,.4))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+  #mainContent>nav .global-month-filter-icon{width:15px!important;height:15px!important;color:#93c5fd}
+  #mainContent>nav .global-month-filter-shell input{width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;padding:.35rem .4rem!important;border:1px solid rgba(148,163,184,.16)!important;border-radius:.6rem!important;background:rgba(2,6,23,.48)!important;text-align:center;font-size:.68rem!important;color:#e0f2fe!important}
+  #mainContent>nav .global-month-nav{display:grid!important;place-items:center;width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;border:1px solid rgba(147,197,253,.18)!important;border-radius:.55rem!important;background:rgba(59,130,246,.1)!important;color:#bfdbfe!important}
+  #mainContent>nav .global-month-nav svg{width:13px!important;height:13px!important}
+  #mainContent>nav .global-month-current,#mainContent>nav .global-month-all{height:29px!important;min-height:29px!important;padding:.25rem .5rem!important;border-radius:.55rem!important;font-size:.58rem!important;font-weight:800!important;white-space:nowrap}
+  #mainContent>nav .global-month-current{border:1px solid rgba(16,185,129,.24)!important;background:rgba(16,185,129,.1)!important;color:#a7f3d0!important}
+  #mainContent>nav .global-month-all{border:1px solid rgba(148,163,184,.18)!important;background:rgba(255,255,255,.05)!important;color:#cbd5e1!important}
+  #mainContent>nav>div:nth-child(3)>button:last-child{display:flex!important;align-items:center;justify-content:center;gap:.45rem;width:100%!important;min-height:40px!important;padding:.55rem .75rem!important;border:1px solid rgba(248,113,113,.18)!important;border-radius:.75rem!important;background:rgba(244,63,94,.07)!important;color:#fda4af!important;font-size:.68rem!important;font-weight:800!important}
+  #mainContent>nav>div:nth-child(3)>button:last-child:hover{background:rgba(244,63,94,.16)!important;border-color:rgba(248,113,113,.38)!important}
+  #mainContent>nav>div:nth-child(3)>button:last-child span{display:inline!important}
+  @media(max-width:760px){
+    :root{--sidebar-width:100vw}
+    #mainContent>nav{position:fixed!important;inset:0 0 0 auto!important;width:min(88vw,340px)!important;height:100vh!important;transform:translateX(0);padding:1rem!important;border-radius:0!important;border-left:1px solid rgba(148,163,184,.18)!important;border-bottom:0!important;box-shadow:-18px 0 48px rgba(0,0,0,.42)!important}
+    #mainContent>nav>div:nth-child(2){flex-direction:column!important;overflow:visible!important}
+    #mainContent>nav>div:nth-child(3){margin-top:auto!important;flex-direction:column!important}
+    #mainContent.sidebar-collapsed>nav{transform:translateX(105%)}
+    #sidebarToggle{top:50%;width:34px;height:68px}
+    #sidebarToggle.is-open{right:min(88vw,340px)}
+    #mainContent>nav .global-month-filter-shell{grid-template-columns:auto 26px minmax(0,1fr) 26px;}
+    #mainContent>nav .global-month-current,#mainContent>nav .global-month-all{grid-column:span 2;width:100%!important}
+    #mainContent>nav>div:nth-child(3)>button:last-child{margin-top:.1rem}
+  }
+</style>
+
 </head>
 <body class="min-h-screen relative">
 
@@ -676,6 +919,11 @@
             </div>
             <!-- تم إزالة زر رفع الصورة من هنا بناءً على طلبك -->
             <div class="max-h-[60vh] overflow-y-auto pr-2 mb-4 space-y-2" id="managePhotogsList"></div>
+            <div id="externalPhotographersSettingsCard" class="external-photographers-settings-card">
+              <div class="external-settings-heading"><span class="external-settings-icon"><i data-lucide="camera-off"></i></span><div><b>المصورون المكلفون من الخارج</b><small>أضف مصورًا خارجيًا ليظهر ضمن اختيار فريق التصوير والتكليفات.</small></div></div>
+              <div class="external-settings-fields"><input id="externalPhotographerSettingsName" type="text" placeholder="اسم المصور الخارجي"><input id="externalPhotographerSettingsPhone" type="tel" dir="ltr" placeholder="رقم الهاتف (اختياري)"><button type="button" onclick="window.addExternalPhotographerFromSettings()"><i data-lucide="plus"></i> إضافة</button></div>
+              <div id="externalPhotographersSettingsList" class="external-settings-list"></div>
+            </div>
             <button onclick="window.addNewPhotographer()" class="w-full bg-white/5 hover:bg-white/10 text-white p-3 rounded-xl border border-white/10 transition text-sm flex justify-center gap-2 items-center"><i data-lucide="plus" class="w-4 h-4"></i> إضافة مصور جديد</button>
         </div>
     </div>
@@ -792,15 +1040,15 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 items-start">
+            <div id="photogTrackingDashboard" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 items-start">
                 <div>
                     <section class="photog-hall-calendar glass p-4 sm:p-5 mb-5 border border-cyan-400/15 rounded-2xl" aria-label="تقويم مواعيد القاعات المؤكدة">
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-cyan-300"></i> جدول القاعات</h3><p class="text-[10px] text-zinc-500 mt-1">للاطلاع على أيام العمل المؤكدة؛ اضغط يومًا ملوّنًا لعرض تفاصيله.</p></div><div class="flex items-center gap-2"><button type="button" onclick="window.changePhotogHallCalendarMonth(-1)" aria-label="الشهر السابق" class="p-2 rounded-lg bg-white/5 hover:bg-white/10">‹</button><span id="photogHallCalendarTitle" class="text-xs font-bold text-cyan-100 min-w-[105px] text-center"></span><button type="button" onclick="window.changePhotogHallCalendarMonth(1)" aria-label="الشهر التالي" class="p-2 rounded-lg bg-white/5 hover:bg-white/10">›</button></div></div>
                         <div class="grid grid-cols-7 gap-1 text-center text-[9px] text-zinc-500 mb-2"><div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div><div>سبت</div></div>
                         <div id="photogHallCalendar" class="photog-hall-calendar-grid" aria-live="polite"></div>
-                        <div class="flex flex-wrap items-center gap-2 mt-3 text-[9px] text-zinc-500"><span class="w-2 h-2 rounded-full bg-cyan-300"></span> موعد القاعة <span class="w-2 h-2 rounded-full bg-violet-300 mr-2"></span> تكليف مسند إليك — اضغط اليوم للتفاصيل</div>
+                        <div class="photog-calendar-legend flex flex-wrap items-center gap-2 mt-3 text-[9px] text-zinc-500"><span class="photog-calendar-legend-dot"></span> نقطة بلون القاعة = تكليف مسند إليك · يعرض التقويم المواعيد والتكليفات فقط</div>
                     </section>
-                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="calendar-clock" class="text-yellow-400"></i> أعمال قادمة</h3>
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i data-lucide="calendar-clock" class="text-yellow-400"></i> تقرير حجوزات القاعات والمصورين</h3>
                     <div id="trackPhotogUpcoming" class="space-y-4"></div>
                 </div>
                 <div>
@@ -821,7 +1069,7 @@
 
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
                             <div onclick="window.showPhotogStatLog('earnings')" class="cursor-pointer hover:bg-blue-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-blue-500/10 p-3 rounded-xl border border-blue-500/20 text-center"><p class="text-[9px] text-blue-200/70 mb-1">أجور اليومية (الشهر)</p><h3 class="text-sm font-bold text-blue-400" id="trackPhotogEarnings">0 ج.م</h3></div>
-                            <div onclick="window.showPhotogStatLog('withdrawals')" class="cursor-pointer hover:bg-red-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-red-500/10 p-3 rounded-xl border border-red-500/20 text-center"><p class="text-[9px] text-red-200/70 mb-1">مسحوبات (الشهر)</p><h3 class="text-sm font-bold text-red-400" id="trackPhotogTotalWithdrawals">0 ج.م</h3></div>
+                            <div onclick="window.showPhotogStatLog('withdrawals')" class="cursor-pointer hover:bg-red-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-red-500/10 p-3 rounded-xl border border-red-500/20 text-center"><p class="text-[9px] text-red-200/70 mb-1">إجمالي المسحوبات والسلف (بالسالب)</p><h3 class="text-sm font-bold text-red-400" id="trackPhotogTotalWithdrawals">−0 ج.م</h3></div>
                             <div onclick="window.showPhotogStatLog('bonuses')" class="cursor-pointer hover:bg-purple-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-purple-500/10 p-3 rounded-xl border border-purple-500/20 text-center"><p class="text-[9px] text-purple-200/70 mb-1">مكافآت (الشهر)</p><h3 class="text-sm font-bold text-purple-400" id="trackPhotogTotalBonuses">0 ج.م</h3></div>
                             <div onclick="window.showPhotogStatLog('jobs')" class="cursor-pointer hover:bg-zinc-800/80 transition hover:-translate-y-1 hover:shadow-lg bg-zinc-800/50 p-3 rounded-xl border border-white/10 text-center" title="أيام عمل تمت إضافتها في الشهر المحدد"><p class="text-[9px] text-zinc-400 mb-1">أماكن/أيام (الشهر)</p><h3 class="text-sm font-bold text-white" id="trackPhotogJobs">0</h3></div>
                         </div>
@@ -834,11 +1082,19 @@
                         <!-- بطاقة المسحوبات الشخصية -->
                         <div class="bg-red-500/10 border border-red-500/20 p-4 rounded-xl flex flex-col sm:flex-row gap-3 items-center mb-2 shadow-[0_0_15px_rgba(239,68,68,0.1)]">
                             <div class="flex-grow w-full text-right">
-                                <p class="text-sm font-bold text-red-400 mb-0.5">تسجيل سحب نقدي</p>
-                                <p class="text-[10px] text-red-400/70">أدخل المبلغ الذي قمت بسحبه ليتم خصمه من رصيدك</p>
+                                <p class="text-sm font-bold text-red-400 mb-0.5">تسجيل سحب نقدي أو سلفة</p>
+                                <p class="text-[10px] text-red-400/70">اختر نوع السحب ثم أدخل المبلغ ليتم تسجيله في حسابك</p>
+                            </div>
+                            <select id="withdrawType" class="hidden" aria-hidden="true" tabindex="-1">
+                                <option value="withdrawal">من المستحق</option>
+                                <option value="advance">سحب سلفة</option>
+                            </select>
+                            <div class="personal-withdraw-choices" role="group" aria-label="نوع السحب">
+                                <button type="button" class="is-selected" data-personal-withdraw="withdrawal" onclick="window.selectPersonalWithdrawalType(this,'withdrawal')"><i data-lucide="arrow-down-left"></i> سحب من المستحق</button>
+                                <button type="button" data-personal-withdraw="advance" onclick="window.selectPersonalWithdrawalType(this,'advance')"><i data-lucide="hand-coins"></i> سلفة على الحساب</button>
                             </div>
                             <input type="number" id="withdrawAmount" placeholder="المبلغ" class="w-full sm:w-28 p-2.5 bg-black/50 text-white rounded-lg border border-red-500/30 text-center font-bold outline-none focus:border-red-400 transition">
-                            <button onclick="window.requestWithdrawal()" class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-lg font-bold transition flex items-center justify-center gap-2"><i data-lucide="wallet" class="w-4 h-4"></i> تأكيد السحب</button>
+                            <button onclick="window.requestWithdrawal()" class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-lg font-bold transition flex items-center justify-center gap-2"><i data-lucide="wallet" class="w-4 h-4"></i> تسجيل العملية</button>
                         </div>
                     </div>
                 </div>
@@ -889,13 +1145,16 @@
                 <button onclick="window.showTab('inventory')" class="hover:text-red-500 transition-all flex items-center gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap"><i data-lucide="badge-dollar-sign" class="w-4 h-4"></i> اليومية</button>
                 <button onclick="window.showTab('reports')" class="hover:text-red-500 transition-all flex items-center gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap"><i data-lucide="pie-chart" class="w-4 h-4"></i> التقارير</button>
                 
-                <button onclick="window.showTab('halls')" class="hover:text-cyan-400 transition-all flex items-center gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap"><i data-lucide="building-2" class="w-4 h-4"></i> القاعات <span id="hallRequestsBadge" class="hidden bg-yellow-500 text-black rounded-full px-1.5 text-[9px]">0</span></button>
+                <button onclick="window.openHallsSection?.()" class="hover:text-cyan-400 transition-all flex items-center gap-1 sm:gap-2 text-xs sm:text-sm whitespace-nowrap" title="فتح إدارة القاعات"><i data-lucide="building-2" class="w-4 h-4"></i> إدارة القاعات <span id="hallRequestsBadge" class="hidden bg-yellow-500 text-black rounded-full px-1.5 text-[9px]">0</span></button>
             </div>
             <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-                <div class="flex items-center gap-2 bg-white/5 px-2 py-1.5 rounded-lg border border-white/10">
-                    <i data-lucide="filter" class="w-4 h-4 text-emerald-400"></i>
-                    <input type="month" id="globalMonthFilter" onchange="window.setGlobalMonth(this.value)" class="bg-transparent border-none text-[11px] sm:text-xs text-white font-bold outline-none cursor-pointer w-[110px] p-0 m-0" title="اختر الشهر لفلترة النظام بالكامل">
-                    <button onclick="window.setGlobalMonth('all')" class="text-[9px] bg-white/10 hover:bg-white/20 text-zinc-300 px-2 py-1 rounded transition whitespace-nowrap">كل الشهور</button>
+                <div class="global-month-filter-shell" role="group" aria-label="فلترة شهور النظام">
+                    <i data-lucide="filter" class="global-month-filter-icon"></i>
+                    <button type="button" class="global-month-nav" onclick="window.shiftGlobalMonth(-1)" aria-label="الشهر السابق" title="الشهر السابق"><i data-lucide="chevron-right"></i></button>
+                    <input type="month" id="globalMonthFilter" onchange="window.setGlobalMonth(this.value)" title="اختر الشهر لفلترة النظام بالكامل" aria-label="الشهر المحدد">
+                    <button type="button" class="global-month-nav" onclick="window.shiftGlobalMonth(1)" aria-label="الشهر التالي" title="الشهر التالي"><i data-lucide="chevron-left"></i></button>
+                    <button type="button" class="global-month-current" onclick="window.setGlobalMonth(new Date().toISOString().slice(0,7))" title="الشهر الحالي">اليوم</button>
+                    <button type="button" class="global-month-all" onclick="window.setGlobalMonth('all')">كل الشهور</button>
                 </div>
                 <button onclick="window.adminLogout()" class="text-zinc-500 hover:text-red-500 transition flex items-center gap-2 text-xs sm:text-sm font-bold bg-white/5 px-3 py-2 rounded-lg" title="تسجيل الخروج"><span class="hidden sm:block">خروج</span> <i data-lucide="log-out" class="w-4 h-4 sm:w-5 sm:h-5"></i></button>
             </div>
@@ -937,10 +1196,7 @@
                         <h3 class="text-xl font-bold mb-6 flex items-center gap-2 text-yellow-400"><i data-lucide="calendar-clock"></i> الأعمال القادمة والمواعيد</h3>
                         <div id="dashboardUpcomingBookings" class="space-y-3 overflow-y-auto pr-2 flex-grow"></div>
                     </div>
-                    <div class="glass p-6 flex flex-col max-h-[500px]">
-                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2"><i data-lucide="history" class="cinema-red"></i> آخر المعاملات</h3>
-                        <div id="recentBookings" class="space-y-3 overflow-y-auto pr-2 flex-grow"></div>
-                    </div>
+                    <div class="hidden" aria-hidden="true"><div id="recentBookings"></div></div>
                 </div>
             </div>
 
@@ -984,13 +1240,6 @@
             </div>
 
             <div id="tab-inventory" class="hidden space-y-6 animate-in fade-in duration-500">
-                <div class="glass p-4 sm:p-5 border border-indigo-500/20 rounded-2xl mb-6 shadow-[0_4px_20px_rgba(99,102,241,0.05)]">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-3 border-b border-white/5 gap-3">
-                        <h4 class="font-bold text-sm text-indigo-400 flex items-center gap-2"><i data-lucide="banknote" class="w-4 h-4"></i> رواتب ومستحقات المصورين (تصفية الحسابات)</h4>
-                        <button onclick="window.settleAllPhotogs()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-[11px] font-bold transition shadow-lg flex items-center justify-center gap-1.5"><i data-lucide="check-square" class="w-3.5 h-3.5"></i> تصفية حسابات الجميع</button>
-                    </div>
-                    <div id="payrollList" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 max-h-[320px] overflow-y-auto pr-1 pb-1"></div>
-                </div>
 
                 <div id="inventoryLayout" class="grid grid-cols-1 lg:grid-cols-1 gap-6">
                     <div id="dailyEntryFormContainer" class="hidden glass p-4 sm:p-6 space-y-6">
@@ -1060,6 +1309,10 @@
                         </div>
                         <div id="dailyPeriodStats" class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4"></div>
                         <div id="dailyEntryLog" class="space-y-3 overflow-y-auto flex-grow max-h-[600px] pr-1"></div>
+                        <section id="dailyRecentTransactions" class="daily-recent-transactions" aria-labelledby="dailyRecentTransactionsTitle">
+                            <div class="daily-recent-transactions-heading"><div><h4 id="dailyRecentTransactionsTitle"><i data-lucide="history"></i> آخر المعاملات</h4><p>أحدث الحركات المالية المسجلة خلال الشهر المحدد</p></div><span class="daily-recent-badge">تحديث مباشر</span></div>
+                            <div id="dailyRecentTransactionsList" class="daily-recent-transactions-list"></div>
+                        </section>
                     </div>
                 </div>
             </div>
@@ -1067,10 +1320,12 @@
             <div id="tab-halls" class="hidden space-y-6 animate-in fade-in duration-500">
               <div class="halls-and-assignment-grid">
               <div class="glass p-5 sm:p-7 border border-cyan-500/20">
-                <div class="flex flex-wrap justify-between items-center gap-3 mb-5"><div><h3 class="text-xl font-bold flex items-center gap-2"><i data-lucide="building-2" class="text-cyan-400"></i> إدارة القاعات</h3><p class="text-xs text-zinc-400 mt-1">إدارة الروابط والتقويمات وطلبات مديري القاعات</p></div><div class="flex flex-wrap items-center gap-2"><button onclick="window.openHallTemplateManager()" class="text-purple-200 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-400/20 px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition"><i data-lucide="layers-3" class="w-4 h-4"></i> قوالب القاعات</button><button onclick="window.toggleHallForm(true)" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold"><i data-lucide="plus" class="w-4 h-4 inline"></i> إضافة قاعة</button></div></div>
-                <div id="hallForm" class="hidden bg-white/5 border border-white/10 rounded-xl p-4 mb-5"><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"><input id="hallNameInput" class="p-3" placeholder="اسم القاعة"><input id="hallManagerNameInput" class="p-3" placeholder="اسم مدير القاعة"><input id="hallManagerPhoneInput" class="p-3" dir="ltr" placeholder="رقم واتساب المدير"><input id="hallColorInput" type="color" value="#06b6d4" class="w-full h-12 p-1"></div><div class="flex gap-2 mt-3"><button onclick="window.saveHall()" class="bg-cyan-600 px-5 py-2 rounded-lg text-sm font-bold">حفظ القاعة</button><button onclick="window.toggleHallForm(false)" class="bg-zinc-700 px-5 py-2 rounded-lg text-sm">إلغاء</button></div></div>
-                <div id="hallRequestsPanel" class="hidden mb-5"><h4 class="font-bold text-yellow-300 mb-3">طلبات جديدة</h4><div id="hallRequestsList" class="space-y-2"></div></div>
-                <div id="hallsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-5"><div><h3 onclick="window.toggleHallManagementPanel?.()" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' ')window.toggleHallManagementPanel?.()" class="text-xl font-bold flex items-center gap-2 cursor-pointer hover:text-cyan-300 transition" title="إظهار أو إخفاء إدارة القاعات"><i data-lucide="building-2" class="text-cyan-400"></i> إدارة القاعات <i data-lucide="chevron-down" class="hall-management-chevron w-4 h-4 text-cyan-300"></i></h3><p class="text-xs text-zinc-400 mt-1">اضغط على العنوان لإظهار القاعات وإدارتها</p></div><div class="flex flex-wrap items-center gap-2"><button onclick="window.openHallTemplateManager()" class="text-purple-200 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-400/20 px-3 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition"><i data-lucide="layers-3" class="w-4 h-4"></i> قوالب القاعات</button><button onclick="window.toggleHallForm(true)" class="bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold"><i data-lucide="plus" class="w-4 h-4 inline"></i> إضافة قاعة</button></div></div>
+                <div id="hallManagementContent" class="hall-management-content is-collapsed">
+                  <div id="hallForm" class="hidden bg-white/5 border border-white/10 rounded-xl p-4 mb-5"><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"><input id="hallNameInput" class="p-3" placeholder="اسم القاعة"><input id="hallManagerNameInput" class="p-3" placeholder="اسم مدير القاعة"><input id="hallManagerPhoneInput" class="p-3" dir="ltr" placeholder="رقم واتساب المدير"><input id="hallColorInput" type="color" value="#06b6d4" class="w-full h-12 p-1"></div><div class="flex gap-2 mt-3"><button onclick="window.saveHall()" class="bg-cyan-600 px-5 py-2 rounded-lg text-sm font-bold">حفظ القاعة</button><button onclick="window.toggleHallForm(false)" class="bg-zinc-700 px-5 py-2 rounded-lg text-sm">إلغاء</button></div></div>
+                  <div id="hallRequestsPanel" class="hidden mb-5"><h4 class="font-bold text-yellow-300 mb-3">طلبات جديدة</h4><div id="hallRequestsList" class="space-y-2"></div></div>
+                  <div id="hallsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                </div>
               </div>
 
                 <div class="glass p-5 sm:p-7 border border-blue-400/15 work-assignment-card assignment-form-card">
@@ -1117,16 +1372,6 @@
                         <div id="reportPhotographers" class="grid grid-cols-1 gap-3 w-full min-w-0"></div>
                     </div>
                     
-                    <div class="glass p-4 sm:p-6 border-t-4 border-emerald-500 flex flex-col min-w-0">
-                        <div class="flex justify-between items-center mb-4 sm:mb-6 border-b border-white/10 pb-3 sm:pb-4">
-                            <h4 class="text-base sm:text-lg font-bold flex items-center gap-2"><i data-lucide="building-2" class="text-emerald-400 w-4 h-4 sm:w-5 sm:h-5"></i> إحصائيات القاعات والسجلات</h4>
-                            <div class="text-left">
-                                <span class="block text-[9px] sm:text-[10px] text-zinc-400 mb-0.5">الصافي الفعلي (بعد الأجور)</span>
-                                <span id="reportNetProfit" class="font-bold text-emerald-400 text-xs sm:text-sm">0</span>
-                            </div>
-                        </div>
-                        <div id="reportHalls" class="space-y-3 w-full min-w-0"></div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -1244,6 +1489,11 @@
             window.saveState();
             window.refreshAllViews();
         };
+        window.shiftGlobalMonth = function(direction) {
+            const base = state.activeMonth && state.activeMonth !== 'all' ? state.activeMonth : new Date().toISOString().slice(0,7);
+            const [year,month] = base.split('-').map(Number); const d = new Date(year, (month||1)-1 + Number(direction), 1);
+            window.setGlobalMonth(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);
+        };
 
         window.isCurrentMonth = function(dateVal) {
             if (!state.activeMonth || state.activeMonth === 'all') return true;
@@ -1252,14 +1502,16 @@
             return dStr.startsWith(state.activeMonth);
         };
 
-        window.markAsSettled = function(name) {
+        window.markAsSettled = function(name, monthOnly = false) {
             (state.bookings || []).forEach(b => {
+                if (monthOnly && !window.isCurrentMonth(b.date)) return;
                 if (b.photographers) {
                     let p = b.photographers.find(x => x.name === name);
                     if (p) p.isSettled = true;
                 }
             });
             (state.dailyEntries || []).forEach(d => {
+                if (monthOnly && !window.isCurrentMonth(d.date || d.id)) return;
                 if (d.photographers) {
                     let p = d.photographers.find(x => x.name === name);
                     if (p) p.isSettled = true;
@@ -1327,7 +1579,7 @@
                 if (!ignoreMonth && !window.isCurrentMonth(d.date || d.id)) return;
                 if (d.photographers?.some(px=>px.name===name)) {
                     const dP = d.photographers.find(px=>px.name===name);
-                    if (d.type === 'withdrawal' && String(d.note || '').includes('بواسطة المصور')) {
+                    if (d.type === 'withdrawal') {
                         const withdrawalAmount = Math.abs(dP.totalFee || 0);
                         balance -= withdrawalAmount;
                         availableBalance -= withdrawalAmount;
@@ -1389,7 +1641,7 @@
                 if (d.photographers?.some(px => px.name === pName)) {
                     let pObj = d.photographers.find(px => px.name === pName);
                     if (d.type === 'withdrawal') {
-                        if (type === 'all' || type === 'withdrawals' || type === 'net') addWithdrawal(dDate, `سحب نقدي (تصفية)`, Math.abs(pObj.totalFee), d.id);
+                        if (type === 'all' || type === 'withdrawals' || type === 'net') addWithdrawal(dDate, d.isAdvance || pObj.isAdvance ? `سلفة نقدية` : `سحب من المستحق`, Math.abs(pObj.totalFee), d.id);
                     } else if (d.type === 'bonus') {
                         if (type === 'all' || type === 'bonuses' || type === 'net') addBonus(dDate, `مكافأة: ${d.note || 'عامة'}`, pObj.totalFee, d.id);
                     } else if (d.type === 'entry' || !d.type) {
@@ -1493,7 +1745,7 @@
             window.showConfirm(`تأكيد تصفية حساب ${name} بصرف مبلغ ${amount} ج.م؟`, () => {
                 if(!state.dailyEntries) state.dailyEntries = [];
                 state.dailyEntries.push({ id: Date.now(), note: `تصفية حساب: ${name}`, income: 0, date: new Date().toISOString().split('T')[0], photographers: [{name: name, totalFee: -amount, isWithdrawal: true}], gear: null, totalExpenses: amount, time: new Date().toLocaleTimeString('ar-EG'), type: 'withdrawal' });
-                window.markAsSettled(name); 
+                window.markAsSettled(name, true); 
                 window.saveState(); window.showToast(`تمت تصفية حساب ${name} بنجاح`); window.refreshAllViews();
                 window.notifyPhotogWithdrawal(name, amount);
             });
@@ -1830,7 +2082,7 @@
                 }).join('') || '<p class="text-zinc-500 text-sm text-center py-4 bg-black/20 rounded-xl border border-white/5">لا توجد حجوزات قادمة مجدولة في هذا الشهر</p>';
             }
 
-            const log = el('recentBookings'); if(!log) return; let h = '';
+            const log = el('recentBookings'), dailyRecentList = el('dailyRecentTransactionsList'); if(!log && !dailyRecentList) return; let h = '';
             const recentFiltered = (state.dailyEntries || []).filter(a => window.isCurrentMonth(a.date || a.id)).slice(-5).reverse();
             recentFiltered.forEach(a => { 
                 let cashOut = 0;
@@ -1843,7 +2095,9 @@
                 let netStr = netVal >= 0 ? `+${netVal}` : `${netVal}`;
                 h += `<div onclick="window.showEntryDetails(${a.id})" class="flex justify-between items-center p-3 glass border-l-4 border-emerald-500 cursor-pointer transition hover:bg-white/5"><div><p class="font-bold text-sm text-white">${a.note}</p><p class="text-[10px] text-zinc-400 mt-1 flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> <span class="bg-white/10 px-1.5 py-0.5 rounded border border-white/5 text-zinc-300">${new Date(a.date||a.id).toLocaleDateString('ar-EG')}</span></p></div><span class="text-emerald-400 font-bold text-xs ${netVal < 0 ? 'text-red-400' : ''}">${netStr} ج.م</span></div>`; 
             });
-            log.innerHTML = h || '<p class="text-zinc-500 text-sm text-center">لا توجد معاملات في هذا الشهر</p>'; 
+            const recentHtml = h || '<p class="text-zinc-500 text-sm text-center">لا توجد معاملات في هذا الشهر</p>';
+            if(log) log.innerHTML = recentHtml;
+            if(dailyRecentList) dailyRecentList.innerHTML = recentHtml;
         };
 
         window.renderBookings = function() {
@@ -1979,7 +2233,7 @@
             const equipmentRental = fin.equipmentRental || 0;
             const withdrawals = (state.dailyEntries || [])
                 .filter(d => inMonth(d.date || new Date(d.id).toISOString().split('T')[0]) && d.type === 'withdrawal' && d.photographers?.some(x => x.name === p.name))
-                .map(d => ({ date: d.date || new Date(d.id).toISOString().split('T')[0], amount: Math.abs(d.photographers.find(x => x.name === p.name)?.totalFee || 0) }))
+                .map(d => ({ date: d.date || new Date(d.id).toISOString().split('T')[0], amount: Math.abs(d.photographers.find(x => x.name === p.name)?.totalFee || 0), isAdvance: !!d.isAdvance || !!d.photographers.find(x => x.name === p.name)?.isAdvance }))
                 .sort((a, b) => new Date(b.date) - new Date(a.date));
             const totalWithdrawals = withdrawals.reduce((sum, item) => sum + item.amount, 0);
             const workDays = new Set();
@@ -2005,7 +2259,7 @@
                 : 'لا توجد أعمال مسجلة هذا الشهر';
             const monthEquipment = (state.dailyEntries || []).filter(d => inMonth(d.date || new Date(d.id).toISOString().split('T')[0]) && d.type === 'entry' && d.gear?.assignedTo === p.name).reduce((sum, d) => sum + (d.gear.amount || 0), 0);
             const withdrawalLines = withdrawals.length
-                ? withdrawals.slice(0, 10).map(item => `- ${item.date}: ${item.amount} ج.م`).join('\n')
+                ? withdrawals.slice(0, 10).map(item => `- ${item.date}: ${item.isAdvance ? 'سلفة' : 'سحب من المستحق'} — ${item.amount} ج.م`).join('\n')
                 : '- لا توجد سحوبات مسجلة';
             return `أهلاً ${p.name} 🎬\n\nكشف حساب شهر ${monthKey}:\n📅 عدد أيام العمل: ${workDays.size} يوم\n\n📋 سجل الأعمال لهذا الشهر:\n${workLogLines}\n\n💰 رصيد التصوير للشهر: ${fin.photographerBalance} ج.م\n🎥 إيجار المعدات للشهر: ${monthEquipment} ج.م\n💸 إجمالي السحوبات للشهر: ${totalWithdrawals} ج.م\n\nتفاصيل السحوبات:\n${withdrawalLines}\n\nرابط لوحة المصور:\n${window.getPhotogLink(p)}\n\nيرجى الاحتفاظ بهذا الرابط وعدم مشاركته مع الآخرين.`;
         };
@@ -2035,12 +2289,13 @@
             });
         };
 
-        window.notifyPhotogWithdrawal = function(name, amount) {
+        window.notifyPhotogWithdrawal = function(name, amount, isAdvance = false) {
             const p = (state.photographers || []).find(x => x.name === name);
             const phone = p ? window.normalizePhotogPhone(p.phone) : '';
             if (!p || !phone) return;
             const fin = window.getPhotogFinances(name, true);
-            const message = `أهلاً ${name} 🎬\n\nتم تسجيل سحب جديد في حسابك:\n💸 مبلغ السحب: ${amount} ج.م\n💰 رصيد التصوير بعد السحب: ${fin.photographerBalance} ج.م\n🎥 إجمالي إيجار المعدات: ${fin.equipmentRental} ج.م\n\n${window.getPhotogWhatsAppMessage(p)}\n\nهذه رسالة إشعار تلقائية من Cinema Studio Pro.`;
+            const operationLabel = isAdvance ? 'سلفة' : 'سحب من المستحق';
+            const message = `أهلاً ${name} 🎬\n\nتم تسجيل ${operationLabel} جديد في حسابك:\n💸 المبلغ: ${amount} ج.م\n💰 رصيد التصوير بعد العملية: ${fin.photographerBalance} ج.م\n🎥 إجمالي إيجار المعدات: ${fin.equipmentRental} ج.م\n\n${window.getPhotogWhatsAppMessage(p)}\n\nهذه رسالة إشعار تلقائية من Cinema Studio Pro.`;
             window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
         };
 
@@ -2054,13 +2309,15 @@
             });
         };
 
-        // دالة سحب المستحقات للمصور
+        // دالة سحب المستحقات أو السلفة للمصور
         window.requestWithdrawal = function() {
             const amt = parseFloat(el('withdrawAmount').value);
             if (!amt || amt <= 0) return window.showToast("يرجى إدخال مبلغ صحيح للسحب", "error");
             
             const pName = window.currentTrackingPhotog;
             if (!pName) return window.showToast("خطأ في تحديد المصور", "error");
+            const withdrawalType = el('withdrawType')?.value === 'advance' ? 'advance' : 'withdrawal';
+            const isAdvance = withdrawalType === 'advance';
 
             // حساب الرصيد المتاح الفعلي للمصور الكلي
             let tE = 0, tW = 0;
@@ -2081,28 +2338,35 @@
             
             const netAvailable = tE - tW;
 
-            if (amt > netAvailable) {
-                return window.showToast("عفواً، المبلغ المطلوب أكبر من رصيدك المتاح للسحب!", "error");
+            if (!isAdvance && amt > netAvailable) {
+                return window.showToast("المبلغ أكبر من المستحق الحالي؛ اختر نوع العملية (سحب سلفة) لتسجيله كسلفة.", "error");
             }
 
-            window.showConfirm(`تأكيد سحب مبلغ ${amt} ج.م؟ سيتم تسجيله وخصمه من رصيدك الحالي.`, () => {
+            const operationLabel = isAdvance ? 'سلفة' : 'سحب من المستحق';
+            const confirmation = isAdvance
+                ? `تأكيد تسجيل سلفة بقيمة ${amt} ج.م؟ سيتم خصمها من مستحقاتك الحالية والقادمة.`
+                : `تأكيد سحب مبلغ ${amt} ج.م؟ سيتم تسجيله وخصمه من رصيدك الحالي.`;
+            window.showConfirm(confirmation, () => {
                 if(!state.dailyEntries) state.dailyEntries = [];
                 state.dailyEntries.push({ 
                     id: Date.now(), 
-                    note: `سحب نقدي (بواسطة المصور): ${pName}`, 
+                    note: `${operationLabel} (بواسطة المصور): ${pName}`, 
                     income: 0, 
                     date: new Date().toISOString().split('T')[0], 
-                    photographers: [{name: pName, totalFee: -amt, isWithdrawal: true}], 
+                    photographers: [{name: pName, totalFee: -amt, isWithdrawal: true, isAdvance}], 
                     gear: null, 
                     flash: null, 
                     totalExpenses: amt, 
                     time: new Date().toLocaleTimeString('ar-EG'), 
-                    type: 'withdrawal' 
+                    type: 'withdrawal',
+                    isAdvance,
+                    withdrawalType
                 });
                 window.saveState(); 
-                window.showToast(`تم تسجيل سحب مبلغ ${amt} ج.م بنجاح`); 
-                window.notifyPhotogWithdrawal(pName, amt);
+                window.showToast(`تم تسجيل ${operationLabel} بمبلغ ${amt} ج.م بنجاح`); 
+                window.notifyPhotogWithdrawal(pName, amt, isAdvance);
                 el('withdrawAmount').value = '';
+                if (el('withdrawType')) el('withdrawType').value = 'withdrawal';
                 window.refreshAllViews();
             });
         };
@@ -2561,7 +2825,7 @@
 
                     if (d.type === 'withdrawal') {
                         tW += Math.abs(fee);
-                        items.push({ date: d.date || d.id, text: `سحب نقدي`, val: Math.abs(fee), type: 'withdrawal', id: d.id });
+                        items.push({ date: d.date || d.id, text: d.isAdvance || feeObj.isAdvance ? `سلفة نقدية` : `سحب من المستحق`, val: Math.abs(fee), type: 'withdrawal', id: d.id });
                     } else if (d.type === 'bonus') {
                         tE += fee;
                         tB += fee;
@@ -2709,7 +2973,7 @@
 
                     if (d.type === 'withdrawal') {
                         tW += Math.abs(fee);
-                        items.push({ date: dDate, text: `سحب نقدي`, val: Math.abs(fee), type: 'withdrawal', id: d.id });
+                        items.push({ date: dDate, text: d.isAdvance || feeObj.isAdvance ? `سلفة نقدية` : `سحب من المستحق`, val: Math.abs(fee), type: 'withdrawal', id: d.id });
                     } else if (d.type === 'bonus') {
                         tE += fee;
                         tB += fee;
@@ -2769,7 +3033,7 @@
             el('trackPhotogEarnings').innerText = `${tE} ج.م`;
             const equipmentEl = el('trackPhotogEquipmentRental');
             if (equipmentEl) equipmentEl.innerText = `${tGear} ج.م`;
-            el('trackPhotogTotalWithdrawals').innerText = `${tW} ج.م`;
+            el('trackPhotogTotalWithdrawals').innerText = `−${Math.abs(tW)} ج.م`;
             el('trackPhotogTotalBonuses').innerText = `${tB} ج.م`;
             el('trackPhotogJobs').innerText = unsettledDaysSet.size;
             
@@ -3837,7 +4101,7 @@
         <button type="button" class="upcoming-shift-option" data-upcoming-shift="طوال اليوم" aria-pressed="false" onclick="window.selectUpcomingShiftOption(this)"><i data-lucide="clock-3"></i><span>طوال اليوم</span></button>
       </div>
     </div>
-    <div class="upcoming-photog-modal-toolbar"><p>اضغط على بطاقة المصور لإضافته أو إلغاء اختياره. يمكنك اختيار أكثر من مصور.</p><button type="button" onclick="window.toggleAdminUpcomingPhotogs()" class="assignment-select-all-btn"><i data-lucide="users-round" class="w-3.5 h-3.5"></i> تحديد / إلغاء الكل</button></div>
+    <div class="upcoming-photog-modal-toolbar"><p>اضغط على بطاقة المصور لإضافته أو إلغاء اختياره. يتم تطبيق الإلغاء بعد الحفظ.</p><div class="upcoming-photog-toolbar-actions"><button type="button" onclick="window.toggleAdminUpcomingPhotogs()" class="assignment-select-all-btn"><i data-lucide="users-round" class="w-3.5 h-3.5"></i> تحديد / إلغاء الكل</button><button type="button" onclick="window.clearUpcomingPhotogSelection()" class="assignment-clear-selection-btn"><i data-lucide="user-round-minus" class="w-3.5 h-3.5"></i> إلغاء تكليف المصورين</button></div></div>
     <div id="adminUpcomingPhotogs" class="admin-upcoming-photogs-grid upcoming-photog-modal-grid"></div>
     <div class="upcoming-photog-modal-footer"><span><i data-lucide="shield-check"></i> يتم تذكّر فريق كل حجز بشكل مستقل ولا ينتقل إلى حجز آخر؛ أكمل النموذج ثم اضغط «حفظ التكليف».</span><button type="button" class="upcoming-photog-modal-done" onclick="window.closeUpcomingPhotogModal()">تم، متابعة التكليف <i data-lucide="arrow-left"></i></button></div>
   </div>
@@ -4631,8 +4895,979 @@ body.financial-values-hidden .financial-private-value{filter:blur(7px);opacity:.
 })();
 </script>
 
+
+<style id="hall-archive-external-ios-polish">
+.external-photographers-settings-card,.external-equipment-assignment-card{margin:0 0 1rem;padding:.85rem;border:1px solid rgba(245,158,11,.2);border-radius:1rem;background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(255,255,255,.025))}.external-settings-heading{display:flex;align-items:flex-start;gap:.65rem}.external-settings-icon{display:grid;place-items:center;width:2rem;height:2rem;flex:none;border-radius:.7rem;background:rgba(245,158,11,.13);color:#fcd34d}.external-settings-icon svg{width:1rem;height:1rem}.external-settings-heading b{display:block;color:#fde68a;font-size:.72rem}.external-settings-heading small,.external-equipment-toggle small{display:block;margin-top:.22rem;color:#a1a1aa;font-size:.58rem;line-height:1.5}.external-settings-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:.45rem;margin-top:.7rem}.external-settings-fields input,.external-equipment-fields input{min-width:0;padding:.6rem;border:1px solid rgba(255,255,255,.1);border-radius:.6rem;background:rgba(0,0,0,.2);color:#fff;font-size:.65rem;outline:none}.external-settings-fields button{display:inline-flex;align-items:center;justify-content:center;gap:.25rem;padding:0 .7rem;border:1px solid rgba(110,231,183,.25);border-radius:.6rem;background:rgba(16,185,129,.13);color:#bbf7d0;font-size:.62rem;font-weight:800}.external-settings-fields button svg{width:.8rem;height:.8rem}.external-settings-list{display:grid;gap:.4rem;margin-top:.65rem}.external-settings-person{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .6rem;border:1px solid rgba(255,255,255,.07);border-radius:.6rem;background:rgba(0,0,0,.16)}.external-settings-person span{min-width:0;overflow-wrap:anywhere;color:#f4f4f5;font-size:.65rem;font-weight:700}.external-settings-person small{color:#fbbf24;font-size:.55rem}.external-settings-person button{border:0;background:transparent;color:#fca5a5;font-size:.65rem;cursor:pointer}.external-equipment-toggle{display:flex;align-items:center;gap:.6rem;cursor:pointer}.external-equipment-toggle input{position:absolute;opacity:0;pointer-events:none}.external-equipment-check{display:grid;place-items:center;width:1.55rem;height:1.55rem;flex:none;border:1px solid rgba(245,158,11,.35);border-radius:.5rem;color:transparent;background:rgba(245,158,11,.08)}.external-equipment-toggle input:checked~.external-equipment-check{color:#111827;background:#fbbf24}.external-equipment-check svg{width:.85rem;height:.85rem}.external-equipment-toggle b{display:block;color:#fde68a;font-size:.68rem}.external-equipment-fields{display:flex;align-items:center;gap:.4rem;margin-top:.65rem}.external-equipment-fields[hidden]{display:none}.external-equipment-fields input:first-child{flex:1}.external-equipment-fields input:nth-child(2){width:8rem}.external-equipment-fields span{color:#fbbf24;font-size:.62rem;font-weight:800}.hall-archive-button{display:flex!important;align-items:center;justify-content:center;gap:.4rem;width:100%;min-height:38px;margin-top:.5rem;border:1px solid rgba(52,211,153,.18)!important;border-radius:.7rem!important;background:rgba(16,185,129,.08)!important;color:#a7f3d0!important;font-size:.62rem!important;font-weight:800}.hall-archive-button:hover{background:rgba(16,185,129,.17)!important}.hall-completed-section{padding:.75rem;border:1px solid rgba(52,211,153,.16);border-radius:.8rem;background:rgba(16,185,129,.04)}.hall-completed-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.07)}.hall-completed-row:last-child{border-bottom:0}.hall-completed-row b{display:block;color:#d1fae5;font-size:.7rem}.hall-completed-row small{display:block;margin-top:.25rem;color:#a1a1aa;font-size:.58rem;line-height:1.5}@media(max-width:560px){.external-settings-fields{grid-template-columns:1fr}.external-settings-fields button{min-height:34px}.external-equipment-fields{flex-wrap:wrap}.external-equipment-fields input:nth-child(2){width:calc(100% - 2.2rem)}.hall-completed-row{flex-direction:column}}
+/* Safari/iPhone: لا نعتمد على فتح نافذة جديدة لروابط التطبيق الخارجية. */
+.ios-safe-link{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+</style>
+<script id="hall-archive-external-ios-runtime">
+(function(){
+  const $=id=>document.getElementById(id), S=()=>window.state||{}, esc=v=>window.hallEsc?window.hallEsc(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const day=v=>String(v||'').slice(0,10), today=()=>new Date().toISOString().slice(0,10);
+  const hallName=r=>{const h=window.getHallById?.(r?.hallId)||(S().halls||[]).find(x=>String(x.id)===String(r?.hallId));return String(h?.name||r?.hallName||'').trim();};
+  function hasDaily(r){const name=hallName(r);return (S().dailyEntries||[]).some(e=>e.type==='entry'&&day(e.date||e.id)===day(r.date)&&String(e.hall||'').trim()===name);}
+  function archiveHallAppointments(){
+    const st=S();st.hallRequests=st.hallRequests||[];st.completedHallRequests=st.completedHallRequests||[];
+    const done=st.hallRequests.filter(r=>r.status==='confirmed'&&hasDaily(r));if(!done.length)return false;
+    const ids=new Set(st.completedHallRequests.map(r=>String(r.id)));
+    done.forEach(r=>{if(!ids.has(String(r.id)))st.completedHallRequests.push({...r,status:'completed',completedAt:new Date().toISOString(),completionReason:'تم تسجيل اليومية'});});
+    st.hallRequests=st.hallRequests.filter(r=>!done.includes(r));window.saveState?.();return true;
+  }
+  function archiveForHall(id){return (S().completedHallRequests||[]).filter(r=>String(r.hallId)===String(id)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));}
+  window.openHallCompletedSchedule=function(id){
+    archiveHallAppointments();const h=window.getHallById?.(id),box=$('hallConfirmedScheduleContent');if(!h||!box)return;
+    const active=(S().hallRequests||[]).filter(r=>String(r.hallId)===String(id)&&r.status==='confirmed'&&String(r.date)>=today()).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    const done=archiveForHall(id), card=(r,complete=false)=>`<div class="p-4 rounded-xl border ${complete?'border-emerald-400/20 bg-emerald-500/[.045]':'border-blue-400/20 bg-blue-500/[.045]'}"><div class="flex justify-between gap-3"><div><p class="text-[10px] font-bold mb-1 ${complete?'text-emerald-200':'text-cyan-200'}">${complete?'تم الانتهاء':'موعد مؤكد'} · ${esc(h.name)}</p><b class="text-white">${esc(r.date)}</b><span class="mr-2 text-xs text-cyan-200">${esc(r.period||'طوال اليوم')}</span><p class="text-[11px] text-zinc-300 mt-2">${esc(r.services?'الخدمات: '+r.services:'بدون خدمات إضافية')}</p><p class="text-[11px] text-zinc-400 mt-1">${esc(r.note||'لا توجد ملاحظات')}</p></div>${complete?'<span class="text-[10px] text-emerald-300 whitespace-nowrap">✓ يومية مسجلة</span>':`<a target="_blank" rel="noopener noreferrer" class="ios-safe-link h-max text-blue-300 bg-blue-500/10 p-2 rounded-lg text-[10px]" href="${window.getHallGoogleCalendarLink(r)}">Google Calendar</a>`}</div></div>`;
+    if($('hallConfirmedScheduleTitle'))$('hallConfirmedScheduleTitle').textContent=`مواعيد وسجل ${h.name}`;
+    box.innerHTML=`<section><h4 class="mb-2 flex items-center gap-2 text-xs font-bold text-cyan-200"><i data-lucide="calendar-days" class="w-4 h-4"></i> المواعيد المؤكدة القادمة (${active.length})</h4>${active.length?active.map(r=>card(r)).join(''):'<p class="rounded-xl border border-white/10 p-4 text-center text-xs text-zinc-500">لا توجد مواعيد مؤكدة قادمة.</p>'}</section><section class="hall-completed-section mt-4"><h4 class="mb-2 flex items-center gap-2 text-xs font-bold text-emerald-200"><i data-lucide="archive-check" class="w-4 h-4"></i> سجل القاعة — تم الانتهاء (${done.length})</h4>${done.length?done.map(r=>card(r,true)).join(''):'<p class="text-center text-xs text-zinc-500">لا توجد مواعيد منتهية بعد.</p>'}</section>`;
+    $('hallConfirmedScheduleModal')?.classList.remove('hidden');window.lucide?.createIcons();
+  };
+  function addArchiveButton(){
+    document.querySelectorAll('#hallsGrid>.hall-admin-card').forEach(card=>{if(card.querySelector('.hall-archive-button'))return;const b=[...card.querySelectorAll('button')].find(x=>x.getAttribute('onclick')?.includes('openHallConfirmedSchedule'));const m=b?.getAttribute('onclick')?.match(/openHallConfirmedSchedule\('([^']+)'\)/);const actions=card.querySelector('.hall-actions');if(!m||!actions)return;const btn=document.createElement('button');btn.type='button';btn.className='hall-archive-button';btn.innerHTML='<i data-lucide="archive-check" class="w-3.5 h-3.5"></i> سجل القاعة — تم الانتهاء';btn.onclick=()=>window.openHallCompletedSchedule(m[1]);actions.appendChild(btn);});window.lucide?.createIcons();
+  }
+  const oldRH=window.renderHalls;window.renderHalls=function(){archiveHallAppointments();const r=oldRH?.apply(this,arguments);setTimeout(addArchiveButton,30);return r;};
+  const oldRefresh=window.refreshAllViews;window.refreshAllViews=function(){archiveHallAppointments();const r=oldRefresh?.apply(this,arguments);setTimeout(addArchiveButton,50);return r;};
+  // External photographers are regular roster entries with a visible external marker, so they work in links and assignments.
+  function renderExternalSettings(){const list=$('externalPhotographersSettingsList');if(!list)return;const people=(S().photographers||[]).filter(p=>p.isExternal);list.innerHTML=people.length?people.map(p=>`<div class="external-settings-person"><span>${esc(p.name)} <small>خارجي</small></span><button type="button" onclick="window.removeExternalPhotographer('${esc(p.id||p.name)}')">حذف</button></div>`).join(''):'<small class="text-zinc-500 text-[10px]">لم تتم إضافة مصورين خارجيين بعد.</small>';window.lucide?.createIcons();}
+  window.addExternalPhotographerFromSettings=function(){const name=$('externalPhotographerSettingsName')?.value.trim(),phone=$('externalPhotographerSettingsPhone')?.value.trim()||'';if(!name)return window.showToast?.('اكتب اسم المصور الخارجي أولاً','error');S().photographers=S().photographers||[];if(S().photographers.some(p=>p.name===name))return window.showToast?.('هذا المصور موجود بالفعل','error');const id='ext_'+Date.now();S().photographers.push({id,name,phone,isExternal:true,isAvailable:true,slug:window.getPhotogSlug?.(name,id)||id,token:Math.random().toString(36).slice(2)+Date.now().toString(36)});window.saveState?.();if($('externalPhotographerSettingsName'))$('externalPhotographerSettingsName').value='';if($('externalPhotographerSettingsPhone'))$('externalPhotographerSettingsPhone').value='';renderExternalSettings();window.renderPhotographers?.();window.renderAdminUpcoming?.();window.showToast?.('تمت إضافة المصور الخارجي إلى فريق التصوير');};
+  window.removeExternalPhotographer=function(id){const st=S();const p=(st.photographers||[]).find(x=>String(x.id||x.name)===String(id));if(!p)return;st.photographers=st.photographers.filter(x=>x!==p);window.saveState?.();renderExternalSettings();window.renderPhotographers?.();window.renderAdminUpcoming?.();window.showToast?.('تم حذف المصور الخارجي');};
+  const oldRPhotogs=window.renderPhotographers;window.renderPhotographers=function(){const r=oldRPhotogs?.apply(this,arguments);setTimeout(renderExternalSettings,0);return r;};
+  function syncExternalCards(){document.querySelectorAll('#adminUpcomingPhotogs .admin-photog-select-card').forEach(card=>{const name=card.querySelector('input')?.value,p=(S().photographers||[]).find(x=>x.name===name);if(p?.isExternal){card.classList.add('is-external-photog');const small=card.querySelector('small');if(small){small.textContent='مصوّر خارجي — متاح';small.className='is-available';}}});}
+  const oldRUpcoming=window.renderAdminUpcoming;window.renderAdminUpcoming=function(){const r=oldRUpcoming?.apply(this,arguments);setTimeout(()=>{renderExternalSettings();syncExternalCards();},0);return r;};
+  function syncEquipmentFields(){const toggle=$('adminExternalEquipmentToggle'),fields=$('adminExternalEquipmentFields');if(!toggle||!fields)return;fields.hidden=!toggle.checked;}
+  document.addEventListener('change',e=>{if(e.target?.id==='adminExternalEquipmentToggle')syncEquipmentFields();});
+  const oldOpen=window.openUpcomingPhotogModal;window.openUpcomingPhotogModal=function(){const r=oldOpen?.apply(this,arguments);const id=String($('adminUpcomingHallRequest')?.value||'');const job=(S().upcomingJobs||[]).find(j=>String(j.hallRequestId||'')===id);const x=job?.externalEquipment||null;if($('adminExternalEquipmentToggle'))$('adminExternalEquipmentToggle').checked=!!x;if($('adminExternalEquipmentNote'))$('adminExternalEquipmentNote').value=x?.note||'';if($('adminExternalEquipmentAmount'))$('adminExternalEquipmentAmount').value=x?.amount??'';syncEquipmentFields();return r;};
+  const oldSave=window.saveUpcomingAssignment;window.saveUpcomingAssignment=function(){const r=oldSave?.apply(this,arguments);if(!r)return r;const date=$('adminUpcomingDate')?.value||'',place=($('adminUpcomingCustomPlace')?.value||'').trim()||$('adminUpcomingPlace')?.value||'',toggle=$('adminExternalEquipmentToggle'),note=$('adminExternalEquipmentNote')?.value.trim()||'',amount=Number($('adminExternalEquipmentAmount')?.value||0);const job=(S().upcomingJobs||[]).slice().reverse().find(j=>String(j.date)===String(date)&&String(j.place||j.title||'')===String(place));if(job){job.externalEquipment=toggle?.checked?{note,amount}:null;window.saveState?.();window.renderAdminUpcoming?.();}return r;};
+  // Robust iPhone-safe URL and clipboard behavior.
+  const originalPhotogLink=window.getPhotogLink;window.getPhotogLink=function(p){if(!p)return '';const u=new URL(window.location.href);u.hash='';u.search='';u.searchParams.set('photographer',p.slug||window.getPhotogSlug?.(p.name,p.id)||p.name);const phone=window.normalizePhotogPhone?.(p.phone);if(phone)u.searchParams.set('phone',phone);if(p.token)u.searchParams.set('token',p.token);return u.toString();};
+  window.getHallManagerLink=function(h){if(!h)return '';const u=new URL(window.location.href);u.hash='';u.search='';u.searchParams.set('hallManager',String(h.id));if(h.managerToken)u.searchParams.set('token',String(h.managerToken));return u.toString();};
+  const originalClipboard=window.copyToClipboard;window.copyToClipboard=function(text,msg){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(String(text)).then(()=>window.showToast?.(msg)).catch(()=>originalClipboard?.(text,msg));}else return originalClipboard?.(text,msg);};
+  document.addEventListener('DOMContentLoaded',()=>{archiveHallAppointments();renderExternalSettings();syncEquipmentFields();addArchiveButton();window.lucide?.createIcons();});
+})();
+</script>
+<style>#adminUpcomingPhotogs .is-external-photog{border-color:rgba(245,158,11,.3)!important;background:rgba(245,158,11,.07)!important}#adminUpcomingPhotogs .is-external-photog .admin-photog-select-mark{color:#fbbf24}</style><style id="cinema-reapplied-linkage-style">
+.upcoming-photog-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;flex-wrap:wrap}.assignment-clear-selection-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .65rem;border:1px solid rgba(251,113,133,.25);border-radius:.65rem;background:rgba(244,63,94,.08);color:#fda4af;font-size:.62rem;font-weight:800}.assignment-clear-selection-btn:hover{background:rgba(244,63,94,.18)}.assignment-clear-selection-btn svg{width:.85rem;height:.85rem}
+.external-monthly-financial-report{background:radial-gradient(circle at 100% 0,rgba(245,158,11,.1),transparent 34%),rgba(9,9,11,.9);border-color:rgba(251,191,36,.24)!important}.external-report-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding-bottom:.9rem;margin-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.09)}.external-report-icon{display:grid;place-items:center;width:2.7rem;height:2.7rem;flex:none;border-radius:.9rem;background:rgba(245,158,11,.14);color:#fcd34d}.external-report-icon svg{width:1.25rem}.external-report-badge{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .65rem;border-radius:999px;color:#fde68a;background:rgba(245,158,11,.1);font-size:.6rem;font-weight:800}.external-report-badge svg{width:.8rem}.external-report-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:1rem}.external-report-summary-card{padding:.75rem;border:1px solid rgba(255,255,255,.08);border-radius:.85rem;background:rgba(0,0,0,.2);text-align:center}.external-report-summary-card small{display:block;color:#a1a1aa;font-size:.58rem}.external-report-summary-card b{display:block;margin-top:.25rem;color:#fcd34d;font-size:1rem}.external-report-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.external-report-list-box{padding:.8rem;border:1px solid rgba(255,255,255,.075);border-radius:.9rem;background:rgba(0,0,0,.16)}.external-report-list-title{display:flex;align-items:center;gap:.4rem;margin-bottom:.55rem;color:#e4e4e7;font-size:.68rem;font-weight:800}.external-report-list-title svg{width:.9rem;color:#fbbf24}.external-report-row{display:flex;justify-content:space-between;gap:.75rem;padding:.5rem 0;border-top:1px solid rgba(255,255,255,.06);font-size:.62rem}.external-report-row b{color:#fcd34d}.external-report-empty{padding:.65rem;color:#71717a;font-size:.62rem;text-align:center}.external-report-planned-notice{margin-top:.8rem;padding:.65rem;border:1px dashed rgba(96,165,250,.25);border-radius:.75rem;background:rgba(59,130,246,.06);color:#bfdbfe;font-size:.6rem}.assignment-daily-linkage-banner{display:flex;gap:.65rem;margin-bottom:1rem;padding:.75rem;border:1px solid rgba(96,165,250,.22);border-right:3px solid #60a5fa;border-radius:.85rem;background:rgba(59,130,246,.1);color:#dbeafe;font-size:.68rem;line-height:1.6}.assignment-daily-linkage-banner svg{width:1rem;flex:none}.assignment-daily-linkage-banner small{display:block;color:#93c5fd}.linked-job-equipment-card{margin-top:.7rem;padding:.75rem;border:1px solid rgba(245,158,11,.2);border-radius:.8rem;background:rgba(245,158,11,.07);font-size:.62rem}.linked-job-equipment-card svg{width:.9rem;color:#fcd34d}.linked-job-equipment-card strong{color:#fcd34d}.admin-external-equipment-badge,.photog-external-equipment-badge{display:inline-flex;align-items:center;gap:.3rem;margin-top:.4rem;padding:.3rem .5rem;border:1px solid rgba(245,158,11,.23);border-radius:.55rem;background:rgba(245,158,11,.08);color:#fde68a;font-size:.58rem;font-weight:800}.admin-external-equipment-badge svg,.photog-external-equipment-badge svg{width:.8rem}@media(max-width:640px){.external-report-heading{flex-direction:column}.external-report-summary-grid,.external-report-columns{grid-template-columns:1fr}.upcoming-photog-toolbar-actions{width:100%}.upcoming-photog-toolbar-actions button{flex:1;min-width:0}}
+</style>
+<script id="cinema-reapplied-linkage-runtime">
+(function(){
+ const E=id=>document.getElementById(id),S=()=>window.state||{},esc=v=>window.hallEsc?window.hallEsc(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),day=v=>String(v||'').slice(0,10),place=j=>String(j?.place||j?.title||'').trim(),names=a=>(a||[]).map(x=>typeof x==='string'?x:String(x?.name||'')).filter(Boolean);
+ const findJob=(hall,date)=>{const a=(S().upcomingJobs||[]).filter(j=>day(j.date)===day(date)&&place(j)===String(hall||'').trim());return a.find(j=>j.hallRequestId)||a[0]||null};
+ const jobById=id=>[...(S().upcomingJobs||[]),...(S().completedUpcomingJobs||[])].find(j=>String(j.id)===String(id));
+ function banner(job){const box=E('dailyEntryFormContainer');if(!box)return;box.querySelector('.assignment-daily-linkage-banner')?.remove();if(!job)return;box.insertAdjacentHTML('afterbegin',`<div class="assignment-daily-linkage-banner"><i data-lucide="link-2"></i><div><b>اليومية مرتبطة بالتكليف</b><small>${names(job.photographers).length?'الفريق: '+esc(names(job.photographers).join('، ')):'لم يتم إسناد مصورين بعد'}${job.externalEquipment?' · معدات خارجية: '+esc(job.externalEquipment.note||'معدات خارجية أخرى')+(Number(job.externalEquipment.amount||0)>0?' — '+job.externalEquipment.amount+' ج.م':''):''}</small></div></div>`);window.lucide?.createIcons();}
+ function fill(job){if(!job)return;const set=new Set(names(job.photographers));document.querySelectorAll('.daily-photog-check').forEach(cb=>{cb.checked=set.has(String(cb.dataset.name||''));});if(job.externalEquipment){if(E('gearRentalNote'))E('gearRentalNote').value=job.externalEquipment.note||'';if(E('gearRentalAmount'))E('gearRentalAmount').value=job.externalEquipment.amount||'';if(E('gearRentalType'))E('gearRentalType').value='external';}banner(job);}
+ window.getAssignmentForDailyEntry=e=>e?(jobById(e.jobId||e.assignmentId)||findJob(e.hall,e.date||e.id)):null;
+ const oldOpen=window.openHallDailyEntry;window.openHallDailyEntry=function(hall,date){const r=oldOpen?.apply(this,arguments),job=findJob(hall,date);window._pendingHallDailyAssignment=job||null;setTimeout(()=>{if(job){window.renderPhotographers?.();fill(job);}},45);return r;};
+ const oldRecord=window.recordUnifiedTransaction;window.recordUnifiedTransaction=function(){const pending=window._pendingHallDailyAssignment,edit=window.currentEditEntryId,r=oldRecord?.apply(this,arguments),a=S().dailyEntries||[];const e=edit?a.find(x=>String(x.id)===String(edit)):a.slice().reverse().find(x=>x.type==='entry'&&pending&&day(x.date)===day(pending.date)&&String(x.hall||'').trim()===place(pending));const j=pending||window.getAssignmentForDailyEntry(e);if(e&&j){e.jobId=j.id;e.assignmentId=j.id;if(j.hallRequestId)e.hallRequestId=j.hallRequestId;e.assignmentPhotographers=names(j.photographers);if(j.externalEquipment)e.plannedExternalEquipment=j.externalEquipment;const active=(S().upcomingJobs||[]).find(x=>String(x.id)===String(j.id));if(active){active.dailyEntryId=e.id;active.status='daily-recorded';}window.saveState?.();}window._pendingHallDailyAssignment=null;return r;};
+ const oldEdit=window.editEntry;window.editEntry=function(id){const r=oldEdit?.apply(this,arguments),e=(S().dailyEntries||[]).find(x=>String(x.id)===String(id)),j=window.getAssignmentForDailyEntry(e);if(j){window._pendingHallDailyAssignment=j;setTimeout(()=>banner(j),40);}return r;};
+ function eqCard(j,e){const x=e?.gear?.assignedTo==='external'?e.gear:(j?.externalEquipment||e?.plannedExternalEquipment);return x?`<div class="linked-job-equipment-card"><b><i data-lucide="briefcase-business"></i> المعدات الخارجية المرتبطة بالتكليف</b><p>${esc(x.note||'معدات خارجية أخرى')} · <strong>${Number(x.amount||0)} ج.م</strong>${e?.gear?' — تم تسجيلها في اليومية':' — مخططة ولم تسجل بعد'}</p></div>`:'';}
+ const oldDetails=window.showEntryDetails;window.showEntryDetails=function(id){const r=oldDetails?.apply(this,arguments),e=(S().dailyEntries||[]).find(x=>String(x.id)===String(id)),j=window.getAssignmentForDailyEntry(e),c=E('statsModalContent');if(e&&j&&c){c.insertAdjacentHTML('afterbegin',eqCard(j,e)+`<div class="assignment-daily-linkage-banner"><i data-lucide="link-2"></i><div><b>مرتبط بتكليف تصوير</b><small>الفريق المخطط: ${esc(names(j.photographers).join('، ')||'غير محدد')}</small></div></div>`);window.lucide?.createIcons();}return r;};
+ const oldDay=window.openBookingForDate;window.openBookingForDate=function(){const r=oldDay?.apply(this,arguments);setTimeout(()=>{const root=E('calendarDayAppointments'),date=window.selectedCalendarDate;if(!root)return;root.querySelectorAll('.calendar-hall-action').forEach(card=>{if(card.querySelector('.linked-job-equipment-card'))return;const h=card.querySelector('b')?.textContent?.trim(),j=findJob(h,date);if(j?.externalEquipment)(card.querySelector('.min-w-0.flex-1')||card).insertAdjacentHTML('beforeend',eqCard(j,null));});window.lucide?.createIcons();},35);return r;};
+ window.clearUpcomingPhotogSelection=function(){document.querySelectorAll('.admin-upcoming-photog').forEach(c=>c.checked=false);window.updateUpcomingPhotogSelectionCount?.();window.showToast?.('تم إلغاء اختيار المصورين؛ اضغط حفظ التكليف لتطبيق الإلغاء');};
+ const oldSave=window.saveUpcomingAssignment;window.saveUpcomingAssignment=function(){const link=E('adminUpcomingHallRequest'),rid=String(link?.value||''),checks=[...document.querySelectorAll('.admin-upcoming-photog:checked')];if(rid&&!checks.length){const j=(S().upcomingJobs||[]).find(x=>String(x.hallRequestId||'')===rid);if(j){j.photographers=[];window.saveState?.();window.selectUpcomingHallRequest?.('');window.renderAdminUpcoming?.();window.refreshAllViews?.();window.showToast?.('تم إلغاء تكليف المصورين من المهمة');return true;}}const r=oldSave?.apply(this,arguments),jobs=S().upcomingJobs||[],date=E('adminUpcomingDate')?.value||'',p=E('adminUpcomingCustomPlace')?.value.trim()||E('adminUpcomingPlace')?.value||'',j=(rid?jobs.find(x=>String(x.hallRequestId||'')===rid):jobs.slice().reverse().find(x=>day(x.date)===day(date)&&place(x)===String(p).trim()));if(j){j.jobId=j.jobId||j.id;j.assignmentId=j.assignmentId||j.id;window.saveState?.();}return r;};
+ function renderExternalReport(){const sum=E('externalMonthlyFinancialSummary'),pl=E('externalMonthlyPhotographersList'),ge=E('externalMonthlyEquipmentList');if(!sum||!pl||!ge)return;const key=S().activeMonth||'all',ok=d=>key==='all'||day(d).startsWith(key),pt={},gt={};let pv=0,gv=0;(S().dailyEntries||[]).forEach(e=>{if(e.type!=='entry'||!ok(e.date||e.id))return;(e.photographers||[]).forEach(p=>{const roster=(S().photographers||[]).find(x=>x.name===p.name);if(!(p.isExternal||roster?.isExternal))return;const v=Number(p.totalFee||0);pv+=v;pt[p.name]=(pt[p.name]||0)+v;});if(e.gear?.assignedTo==='external'){const v=Number(e.gear.amount||0);gv+=v;gt[e.gear.note||'معدات خارجية أخرى']=(gt[e.gear.note||'معدات خارجية أخرى']||0)+v;}});const fmt=v=>Number(v||0).toLocaleString('ar-EG'),rows=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="external-report-row"><span>${esc(n)}</span><b>${fmt(v)} ج.م</b></div>`).join('');sum.innerHTML=`<div class="external-report-summary-card"><small>أجور المصورين الخارجيين</small><b>${fmt(pv)} ج.م</b></div><div class="external-report-summary-card"><small>المعدات الخارجية</small><b>${fmt(gv)} ج.م</b></div><div class="external-report-summary-card"><small>الإجمالي الخارجي</small><b>${fmt(pv+gv)} ج.م</b></div>`;pl.innerHTML=rows(pt)||'<div class="external-report-empty">لا توجد بيانات.</div>';ge.innerHTML=rows(gt)||'<div class="external-report-empty">لا توجد بيانات.</div>';const title=E('externalMonthlyFinancialReportTitle');if(title)title.textContent='التقرير المالي للمصورين والمعدات الخارجية';window.lucide?.createIcons();}
+ const oldReports=window.renderReports;window.renderReports=function(){const r=oldReports?.apply(this,arguments);renderExternalReport();return r;};document.addEventListener('DOMContentLoaded',renderExternalReport);
+})();
+</script>
+<!-- Cinema Studio Pro: final unified responsive design layer -->
+<style id="cinema-unified-design-v2">
+/* Cinema Studio Pro — unified professional UI layer */
+:root{
+  --c-bg:#070b14;--c-surface:#0d1422;--c-surface-2:#111b2d;--c-surface-3:#162238;
+  --c-border:rgba(148,163,184,.16);--c-border-strong:rgba(103,232,249,.32);
+  --c-text:#f8fafc;--c-muted:#94a3b8;--c-dim:#64748b;--c-primary:#22d3ee;--c-primary-2:#3b82f6;
+  --c-success:#34d399;--c-warning:#fbbf24;--c-danger:#fb7185;--radius-lg:1.25rem;--radius-md:.85rem;
+}
+html{background:var(--c-bg);scroll-behavior:smooth}
+body{background:radial-gradient(900px 500px at 100% -10%,rgba(14,165,233,.12),transparent 60%),radial-gradient(700px 420px at 0 20%,rgba(99,102,241,.10),transparent 58%),var(--c-bg);color:var(--c-text);font-family:Cairo,system-ui,sans-serif;line-height:1.55}
+*,*::before,*::after{box-sizing:border-box}
+button,a,input,select,textarea{touch-action:manipulation}
+button{font-family:inherit;cursor:pointer}
+#mainContent{max-width:1540px;margin-inline:auto;padding-inline:clamp(.75rem,2.5vw,2rem);padding-bottom:3rem}
+#mainContent>nav{position:sticky;top:.65rem;z-index:30;backdrop-filter:blur(18px);background:rgba(8,13,24,.84)!important;border:1px solid var(--c-border)!important;border-radius:1.15rem!important;box-shadow:0 16px 42px rgba(0,0,0,.25);margin-bottom:1.25rem}
+#mainContent>nav button{min-height:38px;border-radius:.7rem!important;color:#cbd5e1;transition:transform .18s,background .18s,color .18s,border-color .18s}
+#mainContent>nav button:hover{transform:translateY(-1px);color:#fff;background:rgba(34,211,238,.10)!important}
+#mainContent>nav button[aria-selected=true],#mainContent>nav button.active{background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(59,130,246,.18))!important;color:#cffafe;border:1px solid rgba(103,232,249,.28)}
+#mainContent .glass,#mainContent section.glass,#mainContent form.glass{background:linear-gradient(145deg,rgba(17,27,45,.82),rgba(8,13,24,.88))!important;border:1px solid var(--c-border)!important;border-radius:var(--radius-lg)!important;box-shadow:0 14px 42px rgba(0,0,0,.18);}
+#mainContent .glass:hover{border-color:rgba(103,232,249,.24)!important}
+#mainContent h1,#mainContent h2,#mainContent h3,#mainContent h4{letter-spacing:-.015em}
+#mainContent h1{font-size:clamp(1.4rem,2.5vw,2.25rem);line-height:1.2}
+#mainContent h2{font-size:clamp(1.15rem,2vw,1.65rem)}
+#mainContent h3{font-size:clamp(1rem,1.6vw,1.25rem)}
+#mainContent h4{font-size:clamp(.82rem,1.3vw,1rem)}
+#mainContent label{color:#cbd5e1;font-size:.72rem;font-weight:700;line-height:1.45}
+#mainContent input:not([type=checkbox]):not([type=radio]),#mainContent select,#mainContent textarea{width:100%;min-height:42px;border:1px solid rgba(148,163,184,.18)!important;border-radius:.72rem!important;background:rgba(2,6,23,.62)!important;color:#f8fafc!important;padding:.65rem .8rem!important;outline:none;transition:border-color .18s,box-shadow .18s,background .18s}
+#mainContent textarea{min-height:88px;resize:vertical}
+#mainContent input::placeholder,#mainContent textarea::placeholder{color:#64748b}
+#mainContent input:not([type=checkbox]):not([type=radio]):focus,#mainContent select:focus,#mainContent textarea:focus{border-color:rgba(34,211,238,.65)!important;box-shadow:0 0 0 3px rgba(34,211,238,.10);background:rgba(8,20,36,.9)!important}
+#mainContent input[type=checkbox],#mainContent input[type=radio]{accent-color:#22d3ee}
+#mainContent button:not(.dashboard-hall-day):not(.photog-hall-day-cell){border-radius:.72rem;transition:transform .18s,box-shadow .18s,filter .18s}
+#mainContent button:not(.dashboard-hall-day):not(.photog-hall-day-cell):hover{filter:brightness(1.1);box-shadow:0 7px 20px rgba(0,0,0,.16)}
+#mainContent button:not(.dashboard-hall-day):not(.photog-hall-day-cell):active{transform:translateY(1px)}
+#mainContent .grid{min-width:0}
+#mainContent .grid>*,#mainContent .flex>*{min-width:0}
+#mainContent .hall-admin-card,.hall-admin-card{background:linear-gradient(145deg,rgba(23,37,61,.86),rgba(7,12,22,.96))!important;border:1px solid rgba(148,163,184,.17)!important;border-radius:1.1rem!important;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:clamp(.85rem,1.6vw,1.15rem)!important}
+#mainContent .hall-admin-card:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.42)!important}
+#hallsGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important;gap:1rem!important}
+#hallsGrid .hall-confirmed-button{min-height:64px!important;border-radius:.85rem!important;background:linear-gradient(135deg,rgba(59,130,246,.16),rgba(34,211,238,.06))!important}
+#hallsGrid .hall-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem!important}
+#hallsGrid .hall-actions button,#hallsGrid .hall-actions a{min-height:38px!important;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+#dashboardCalendar,.hall-calendar-grid,.photog-hall-calendar-grid{border:1px solid var(--c-border);border-radius:1rem;overflow:hidden;background:rgba(2,6,23,.32)}
+.dashboard-hall-day,.hall-calendar-day,.photog-hall-day-cell{min-height:86px!important;padding:.55rem!important;background:rgba(15,23,42,.48)!important;border:1px solid rgba(148,163,184,.08)!important;transition:background .18s,border-color .18s,transform .18s!important}
+.dashboard-hall-day:hover,.hall-calendar-day:hover,.photog-hall-day-cell:hover{background:rgba(34,211,238,.10)!important;border-color:rgba(103,232,249,.35)!important;transform:translateY(-1px)}
+.dashboard-hall-event{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:.4rem;padding:.2rem .35rem;margin-top:.3rem;font-size:.58rem}
+.monthly-report-card,.external-monthly-financial-report{border-radius:var(--radius-lg)!important;overflow:hidden}
+.monthly-stat,.external-report-summary-card{border:1px solid rgba(148,163,184,.14)!important;border-radius:.9rem!important;background:linear-gradient(145deg,rgba(30,41,59,.65),rgba(2,6,23,.5))!important;padding:1rem!important}
+.monthly-stat b{font-size:1.35rem}
+#photographerWorkPanel,.photographerWorkPanel{scroll-margin-top:1rem}
+.upcoming-photog-modal{backdrop-filter:blur(10px);background:rgba(2,6,23,.74)!important}
+.upcoming-photog-modal>div{border:1px solid rgba(103,232,249,.22)!important;border-radius:1.35rem!important;background:linear-gradient(145deg,#111b2d,#080d18)!important;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.upcoming-hall-card,.admin-photog-select-card{border:1px solid rgba(148,163,184,.16)!important;border-radius:.9rem!important;background:rgba(15,23,42,.62)!important;transition:all .18s!important}
+.upcoming-hall-card:hover,.admin-photog-select-card:hover{border-color:rgba(34,211,238,.42)!important;background:rgba(34,211,238,.08)!important}
+.upcoming-hall-card.is-selected,.admin-photog-select-card.is-selected{border-color:rgba(52,211,153,.6)!important;background:rgba(16,185,129,.11)!important}
+#mainContent .financial-private-value{transition:filter .2s,opacity .2s}
+@media(max-width:760px){
+ #mainContent{padding-inline:.65rem}
+ #mainContent>nav{position:relative;top:0;border-radius:.9rem!important}
+ #mainContent>nav .flex{flex-wrap:wrap!important;gap:.35rem!important}
+ #mainContent>nav button{flex:1 1 auto;font-size:.68rem!important;padding-inline:.55rem!important}
+ #hallsGrid .hall-actions{grid-template-columns:1fr 1fr!important}
+ .external-report-summary-grid,.external-report-columns{grid-template-columns:1fr!important}
+ .dashboard-hall-day,.hall-calendar-day,.photog-hall-day-cell{min-height:74px!important}
+}
+@media(max-width:430px){
+ #mainContent>nav button{font-size:.61rem!important;min-height:34px}
+ #hallsGrid .hall-actions{grid-template-columns:1fr!important}
+ #mainContent .glass{border-radius:1rem!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style>
+
+<!-- Cinema Studio Pro: hall actions spacing refinement -->
+<style id="cinema-hall-actions-refinement">
+#tab-halls #hallsGrid>.hall-admin-card .hall-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.65rem!important;align-items:stretch;margin-top:.75rem}
+#tab-halls #hallsGrid>.hall-admin-card .hall-actions>div{display:contents!important}
+#tab-halls #hallsGrid>.hall-admin-card .hall-actions>button,#tab-halls #hallsGrid>.hall-admin-card .hall-actions>div button{width:100%;min-width:0;min-height:44px;height:100%;padding:.6rem .55rem!important;display:flex;align-items:center;justify-content:center;gap:.4rem;text-align:center;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+#tab-halls #hallsGrid>.hall-admin-card .hall-actions>div button:last-child{grid-column:auto}
+#tab-halls #hallsGrid>.hall-admin-card .hall-actions .hall-archive-button{grid-column:1/-1!important;margin-top:0!important}
+@media(max-width:900px){#tab-halls #hallsGrid>.hall-admin-card .hall-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.55rem!important}}
+@media(max-width:430px){#tab-halls #hallsGrid>.hall-admin-card .hall-actions{grid-template-columns:1fr!important;gap:.5rem!important}}
+</style>
+
+<!-- Photographer link: read-only hall calendar redesign -->
+<style id="photographer-readonly-calendar-design">
+  .photog-hall-calendar-readonly .photog-hall-day-cell{position:relative;min-height:78px;padding:.5rem;border:1px solid rgba(148,163,184,.12);border-radius:.8rem;background:rgba(15,23,42,.5);display:flex;flex-direction:column;align-items:stretch;text-align:right;overflow:hidden;transition:border-color .18s,background .18s}
+  .photog-hall-calendar-readonly .photog-hall-day-cell.has-events{border-color:rgba(103,232,249,.22);background:linear-gradient(145deg,rgba(34,211,238,.07),rgba(15,23,42,.58))}
+  .photog-hall-calendar-readonly .photog-hall-day-number{display:flex;align-items:center;justify-content:space-between;font-size:.72rem;font-weight:800;color:#e2e8f0;line-height:1.2}
+  .photog-hall-calendar-readonly .photog-hall-day-cell.is-today .photog-hall-day-number{color:#67e8f9}
+  .photog-hall-calendar-readonly .photog-hall-event{display:flex;align-items:center;gap:.35rem;min-width:0;margin-top:.32rem;padding:.2rem .28rem;border-radius:.36rem;background:rgba(255,255,255,.045);font-size:.52rem;line-height:1.35;color:#cbd5e1}
+  .photog-hall-calendar-readonly .photog-hall-event-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .photog-hall-calendar-readonly .photog-hall-event-kind{margin-inline-start:auto;flex:none;font-size:.47rem;color:#a5f3fc}
+  .photog-hall-calendar-readonly .photog-hall-assignment-dot{width:.42rem;height:.42rem;flex:none;border-radius:999px;box-shadow:0 0 0 3px rgba(255,255,255,.06),0 0 9px currentColor}
+  .photog-hall-calendar-readonly .photog-hall-more{margin-top:.25rem;color:#94a3b8;font-size:.48rem;text-align:center}
+  .photog-hall-calendar-readonly .photog-calendar-legend{display:flex;align-items:center;gap:.35rem;color:#94a3b8;font-size:.54rem}
+  .photog-hall-calendar-readonly .photog-calendar-legend-dot{width:.45rem;height:.45rem;border-radius:999px;background:#22d3ee;box-shadow:0 0 7px #22d3ee}
+  @media(max-width:520px){.photog-hall-calendar-readonly .photog-hall-day-cell{min-height:62px;padding:.32rem;border-radius:.6rem}.photog-hall-calendar-readonly .photog-hall-day-number{font-size:.62rem}.photog-hall-calendar-readonly .photog-hall-event{font-size:.45rem;padding:.16rem .2rem}.photog-hall-calendar-readonly .photog-hall-event-kind{display:none}.photog-hall-calendar-readonly .photog-hall-assignment-dot{width:.36rem;height:.36rem}}
+</style>
+<script id="photographer-readonly-calendar-runtime">
+(function(){
+  const E=id=>document.getElementById(id), S=()=>window.state||{};
+  const esc=v=>window.hallEsc?window.hallEsc(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeColor=v=>/^#[0-9a-f]{3,8}$/i.test(String(v||''))?String(v):'#06b6d4';
+  const hallByRequest=r=>(window.getHallById?.(r?.hallId)||(S().halls||[]).find(h=>String(h.id)===String(r?.hallId)||String(h.name)===String(r?.hallName)))||{name:r?.hallName||'قاعة',color:'#06b6d4'};
+  const hallByJob=j=>(window.getHallById?.(j?.hallId)||(S().halls||[]).find(h=>String(h.id)===String(j?.hallId)||String(h.name)===String(j?.place||j?.title)))||{name:j?.place||j?.title||'قاعة',color:j?.color||'#a78bfa'};
+  const photographerName=()=>String(window.currentTrackingPhotog||'').trim();
+  const confirmedRequests=date=>(S().hallRequests||[]).filter(r=>String(r.date||'')===date&&String(r.status||'').toLowerCase()==='confirmed');
+  const myJobs=date=>(S().upcomingJobs||[]).filter(j=>String(j.date||'')===date&&(j.photographers||[]).some(p=>String(typeof p==='string'?p:p?.name||'').trim()===photographerName()));
+  function render(){
+    const cal=E('photogHallCalendar');if(!cal)return;
+    cal.classList.add('photog-hall-calendar-readonly');
+    if(!Number.isInteger(window.photogHallCalendarYear)||!Number.isInteger(window.photogHallCalendarMonth)){const now=new Date();window.photogHallCalendarYear=now.getFullYear();window.photogHallCalendarMonth=now.getMonth();}
+    const y=window.photogHallCalendarYear,m=window.photogHallCalendarMonth,title=E('photogHallCalendarTitle');
+    if(title)title.textContent=new Date(y,m,1).toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+    const first=new Date(y,m,1).getDay(),total=new Date(y,m+1,0).getDate(),today=new Date().toISOString().slice(0,10);let html='';
+    for(let i=0;i<first;i++)html+='<div aria-hidden="true"></div>';
+    for(let n=1;n<=total;n++){
+      const date=`${y}-${String(m+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`;
+      const requests=confirmedRequests(date),jobs=myJobs(date),items=[],seen=new Set();
+      requests.forEach(r=>{const h=hallByRequest(r),name=String(h.name||r.hallName||'قاعة').trim(),key='r|'+name+'|'+String(r.period||'');if(seen.has(key))return;seen.add(key);items.push({name,color:safeColor(h.color),kind:'موعد',dot:false,period:r.period||'طوال اليوم'});});
+      jobs.forEach(j=>{const h=hallByJob(j),name=String(j.place||j.title||h.name||'قاعة').trim(),key='j|'+String(j.id||name);if(seen.has(key))return;seen.add(key);items.push({name,color:safeColor(h.color),kind:'تكليف',dot:true,period:j.shift||'نهاري'});});
+      const visible=items.slice(0,3),more=items.length-visible.length;
+      html+=`<div class="photog-hall-day-cell${items.length?' has-events':''}${date===today?' is-today':''}" aria-label="${esc(date)}${items.length?' — '+esc(items.map(x=>x.name).join('، ')):''}"><span class="photog-hall-day-number"><span>${n}</span>${items.some(x=>x.dot)?'<span class="photog-calendar-legend-dot" title="يوجد تكليف مسند إليك"></span>':''}</span>${visible.map(x=>`<span class="photog-hall-event" title="${esc(x.name)} — ${esc(x.kind)}"><span class="photog-hall-event-name">${esc(x.name)}</span>${x.dot?`<span class="photog-hall-assignment-dot" style="color:${esc(x.color)};background:${esc(x.color)}" title="تكليف مسند إليك"></span>`:''}<span class="photog-hall-event-kind">${x.kind}</span></span>`).join('')}${more>0?`<span class="photog-hall-more">+${more} مواعيد</span>`:''}</div>`;
+    }
+    cal.innerHTML=html;
+    const section=cal.closest('.photog-hall-calendar');
+    if(section){section.classList.add('photog-hall-calendar-readonly');const legend=section.querySelector('.photog-calendar-legend');if(legend)legend.innerHTML='<span class="photog-calendar-legend-dot"></span><span>نقطة بلون القاعة = تكليف مسند إليك</span>';}
+    window.lucide?.createIcons();
+  }
+  window.renderPhotogHallCalendar=render;
+  document.addEventListener('DOMContentLoaded',()=>setTimeout(render,0));
+  const oldTracking=window.renderPhotogTracking;
+  if(oldTracking)window.renderPhotogTracking=function(){const r=oldTracking.apply(this,arguments);setTimeout(render,0);return r;};
+  const oldRefresh=window.refreshAllViews;
+  if(oldRefresh)window.refreshAllViews=function(){const r=oldRefresh.apply(this,arguments);setTimeout(render,0);return r;};
+})();
+</script>
+
+<style id="daily-recent-and-collapsible-halls">
+  .daily-recent-transactions{margin-top:1.25rem;padding:1rem;border:1px solid rgba(148,163,184,.14);border-radius:1rem;background:linear-gradient(135deg,rgba(30,41,59,.38),rgba(9,9,11,.28));}
+  .daily-recent-transactions-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-bottom:.7rem;margin-bottom:.7rem;border-bottom:1px solid rgba(255,255,255,.08)}
+  .daily-recent-transactions-heading h4{display:flex;align-items:center;gap:.4rem;margin:0;color:#e2e8f0;font-size:.78rem;font-weight:800}.daily-recent-transactions-heading h4 svg{width:1rem;height:1rem;color:#fb7185}.daily-recent-transactions-heading p{margin:.2rem 0 0;color:#71717a;font-size:.58rem}.daily-recent-badge{padding:.3rem .55rem;border:1px solid rgba(96,165,250,.2);border-radius:999px;background:rgba(59,130,246,.08);color:#93c5fd;font-size:.55rem;font-weight:800;white-space:nowrap}
+  .daily-recent-transactions-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;max-height:420px;overflow:auto}.daily-recent-transactions-list>div{margin:0!important;min-width:0;border-color:rgba(148,163,184,.12)!important;background:rgba(255,255,255,.035)!important}.daily-recent-transactions-list>div p{min-width:0;overflow-wrap:anywhere}
+  .hall-management-content{overflow:hidden;max-height:2200px;opacity:1;transform:translateY(0);transition:max-height .45s ease,opacity .3s ease,transform .45s ease,margin-top .45s ease}.hall-management-content.is-collapsed{max-height:0;opacity:0;transform:translateY(-8px);margin-top:-1rem;pointer-events:none}.hall-management-chevron{transition:transform .3s ease}.hall-management-content:not(.is-collapsed)~*{}
+  @media(max-width:700px){.daily-recent-transactions-list{grid-template-columns:1fr}.daily-recent-transactions{padding:.75rem}.daily-recent-transactions-heading{align-items:flex-start}.daily-recent-badge{font-size:.5rem}}
+</style>
+
+<!-- Photographer cards: embedded payroll and calendar spacing -->
+<style id="photographer-payroll-and-calendar-spacing">
+  /* Give the photographer calendar cells breathing room instead of crowding them together. */
+  #photographerTrackingView .photog-hall-calendar-grid,
+  #photographerTrackingView #photogHallCalendar{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:.6rem!important;padding:.55rem!important;border:1px solid rgba(148,163,184,.14);border-radius:1rem;background:rgba(2,6,23,.28)}
+  #photographerTrackingView .photog-hall-calendar-grid + *{margin-top:.65rem!important}
+  #photographerTrackingView .photog-hall-day-cell{min-width:0!important;min-height:82px!important;margin:0!important;border-radius:.85rem!important}
+  #photographerTrackingView .photog-hall-day-cell:not(.has-events){background:rgba(15,23,42,.34)!important}
+  #photographerTrackingView .photog-hall-event{margin-top:.38rem!important}
+  .photographer-payroll-panel{margin-top:.1rem;padding:.8rem;border:1px solid rgba(129,140,248,.24);border-radius:1rem;background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(15,23,42,.42));box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 20px rgba(0,0,0,.12)}
+  .photographer-payroll-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.55rem;color:#c4b5fd;font-size:.65rem;font-weight:800}
+  .photographer-payroll-heading span{display:inline-flex;align-items:center;gap:.35rem}.photographer-payroll-heading svg{width:.9rem;height:.9rem}
+  .photographer-payroll-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:.65rem}
+  .photographer-payroll-action{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;min-height:38px;padding:.5rem .55rem;border:1px solid rgba(52,211,153,.28);border-radius:.7rem;background:rgba(16,185,129,.12);color:#a7f3d0;font-size:.6rem;font-weight:800;transition:background .18s,transform .18s}
+  .photographer-payroll-action:hover{background:rgba(16,185,129,.23);transform:translateY(-1px)}.photographer-payroll-action svg{width:.85rem;height:.85rem}
+  .photographer-payroll-action.withdraw{border-color:rgba(248,113,113,.3);background:rgba(239,68,68,.1);color:#fecaca}.photographer-payroll-action.withdraw:hover{background:rgba(239,68,68,.22)}
+  .photographer-payroll-action.is-disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+  .photographer-card-withdraw-form{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.6rem;padding:.65rem;border:1px solid rgba(248,113,113,.22);border-radius:.75rem;background:rgba(127,29,29,.12)}
+  .photographer-card-withdraw-form input,.photographer-card-withdraw-form select{min-width:0;width:100%;padding:.42rem .45rem!important;border-radius:.55rem!important;font-size:.6rem!important}
+  .photographer-card-withdraw-form .form-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:.5rem}.photographer-card-withdraw-form button{min-height:32px;border-radius:.58rem;font-size:.59rem;font-weight:800}
+  .photographer-card-withdraw-form .save{background:rgba(239,68,68,.18);border:1px solid rgba(248,113,113,.3);color:#fecaca}.photographer-card-withdraw-form .cancel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#a1a1aa}
+  .photographer-advance-summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.5rem;padding:.55rem .65rem;border:1px solid rgba(251,191,36,.22);border-radius:.7rem;background:rgba(245,158,11,.07);color:#fde68a;font-size:.59rem;font-weight:800}.photographer-advance-summary b{color:#fbbf24;font-size:.7rem;white-space:nowrap}
+  .photographer-balance-status{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.5rem;padding:.55rem .65rem;border-radius:.7rem;font-size:.59rem;font-weight:800}.photographer-balance-status b{font-size:.72rem;white-space:nowrap}.photographer-balance-status.is-positive{border:1px solid rgba(52,211,153,.24);background:rgba(16,185,129,.08);color:#a7f3d0}.photographer-balance-status.is-positive b{color:#34d399}.photographer-balance-status.is-negative{border:1px solid rgba(248,113,113,.25);background:rgba(239,68,68,.08);color:#fecaca}.photographer-balance-status.is-negative b{color:#f87171}.photographer-balance-status.is-zero{border:1px solid rgba(148,163,184,.16);background:rgba(148,163,184,.06);color:#cbd5e1}.photographer-balance-status.is-zero b{color:#94a3b8}
+  @media(max-width:900px){#photographerTrackingView .photog-hall-calendar-grid,#photographerTrackingView #photogHallCalendar{gap:.48rem!important;padding:.45rem!important}}
+  @media(max-width:520px){#photographerTrackingView .photog-hall-calendar-grid,#photographerTrackingView #photogHallCalendar{gap:.34rem!important;padding:.32rem!important}#photographerTrackingView .photog-hall-day-cell{min-height:70px!important;padding:.38rem!important;border-radius:.65rem!important}.photographer-payroll-actions{grid-template-columns:1fr}.photographer-card-withdraw-form{grid-template-columns:1fr}.photographer-card-withdraw-form .form-actions{grid-column:auto;grid-template-columns:1fr auto}}
+</style>
+<style id="compact-responsive-studio-layout">
+  /* ترتيب قسم القاعات: التكليف أولاً ثم إدارة القاعات بعرض كامل */
+  #tab-halls>.halls-and-assignment-grid{display:flex!important;flex-direction:column!important;gap:1rem!important;min-width:0;width:100%}
+  #tab-halls>.halls-and-assignment-grid>.assignment-form-card{order:1;width:100%;min-width:0}
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child{order:2;width:100%;min-width:0}
+  #tab-halls .assignment-form-card,#tab-halls .halls-and-assignment-grid>.glass:first-child{box-sizing:border-box;max-width:100%;overflow:hidden}
+  #tab-halls .work-fields-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;align-items:stretch;width:100%}
+  #tab-halls .work-field{min-width:0;width:100%}
+  #tab-halls .work-field input,#tab-halls .work-field select,#tab-halls .work-place-inputs{width:100%;max-width:100%}
+  #tab-halls .assignment-save-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;width:100%}
+  #tab-halls .assignment-save-row>p{flex:1 1 240px;min-width:0}
+  #tab-halls .assignment-save-button{flex:0 1 auto;min-width:190px}
+
+  /* أزرار صغيرة مرنة لاختيار نوع العملية */
+  .photographer-withdraw-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1/-1;gap:.35rem;min-width:0}
+  .photographer-withdraw-choices button{display:flex;align-items:center;justify-content:center;gap:.28rem;min-width:0;min-height:30px;padding:.35rem .4rem;border:1px solid rgba(148,163,184,.2);border-radius:.55rem;background:rgba(255,255,255,.045);color:#cbd5e1;font-size:.57rem;font-weight:800;line-height:1.25;transition:.18s}
+  .photographer-withdraw-choices button svg{width:.72rem;height:.72rem;flex:0 0 auto}
+  .photographer-withdraw-choices button:hover{border-color:rgba(96,165,250,.55);background:rgba(59,130,246,.12);color:#dbeafe}
+  .photographer-withdraw-choices button.is-selected{border-color:rgba(248,113,113,.55);background:rgba(239,68,68,.16);color:#fecaca;box-shadow:inset 0 0 0 1px rgba(248,113,113,.12)}
+
+  /* بطاقات المصورين: عرض مضغوط وحدود موحدة */
+  #reportPhotographers{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;gap:.65rem!important}
+  #reportPhotographers>div{padding:.72rem!important;gap:.58rem!important;border:1px solid rgba(148,163,184,.2)!important;border-right:2px solid #60a5fa!important;border-radius:.85rem!important;box-shadow:0 6px 18px rgba(0,0,0,.14)!important}
+  #reportPhotographers>div>div:first-child>div:first-child{gap:.3rem!important}
+  #reportPhotographers>div>div:first-child>div:nth-child(2){gap:.25rem!important}
+  #reportPhotographers>div>div:first-child>div:nth-child(2) span{font-size:8px!important;padding:.25rem .15rem!important;border-radius:.45rem!important}
+  #reportPhotographers h5{font-size:.78rem!important}
+  .photographer-payroll-panel{padding:.58rem!important;border-color:rgba(148,163,184,.2)!important;border-radius:.78rem!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 5px 14px rgba(0,0,0,.1)!important}
+  .photographer-payroll-heading{margin-bottom:.35rem!important;font-size:.58rem!important}
+  .photographer-advance-summary,.photographer-balance-status{margin-top:.35rem!important;padding:.4rem .5rem!important;border-radius:.58rem!important;font-size:.54rem!important}
+  .photographer-advance-summary b,.photographer-balance-status b{font-size:.64rem!important}
+  .photographer-payroll-actions{gap:.35rem!important;margin-top:.45rem!important}
+  .photographer-payroll-action{min-height:30px!important;padding:.35rem .35rem!important;border-radius:.55rem!important;font-size:.54rem!important}
+  .photographer-payroll-action svg{width:.72rem!important;height:.72rem!important}
+  .photographer-card-withdraw-form{gap:.35rem!important;margin-top:.4rem!important;padding:.45rem!important;border-radius:.6rem!important}
+  .photographer-card-withdraw-form input{min-height:30px!important;padding:.3rem .4rem!important;font-size:.55rem!important}
+  .photographer-card-withdraw-form .form-actions{gap:.35rem!important}
+  .photographer-card-withdraw-form button{min-height:28px!important;border-radius:.5rem!important;font-size:.54rem!important}
+  @media(max-width:640px){
+    #tab-halls .assignment-save-row{align-items:stretch}
+    #tab-halls .assignment-save-button{width:100%;min-width:0}
+    #reportPhotographers{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}
+  }
+  @media(max-width:420px){.photographer-withdraw-choices button{font-size:.52rem;padding:.3rem .25rem}.photographer-withdraw-choices button svg{width:.65rem;height:.65rem}}
+</style>
+<script id="photographer-payroll-and-calendar-spacing-runtime">
+(function(){
+  const E=id=>document.getElementById(id), S=()=>window.state||{};
+  const esc=v=>window.hallEsc?window.hallEsc(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money=v=>Number(v||0).toLocaleString('ar-EG');
+  window.toggleHallManagementPanel=function(force){
+    const content=E('hallManagementContent'),title=content?.parentElement?.querySelector('h3');if(!content)return;
+    const open=typeof force==='boolean'?force:content.classList.contains('is-collapsed');
+    content.classList.toggle('is-collapsed',!open);title?.setAttribute('aria-expanded',open?'true':'false');
+    const chevron=title?.querySelector('.hall-management-chevron');if(chevron)chevron.style.transform=open?'rotate(180deg)':'rotate(0deg)';
+  };
+  window.openHallsSection=function(){
+    window.showTab?.('halls');
+    setTimeout(()=>{window.toggleHallManagementPanel?.(true);E('tab-halls')?.scrollIntoView({behavior:'smooth',block:'start'});},40);
+  };
+  window.togglePhotogCardWithdrawal=function(button){
+    const form=button?.closest('.photographer-payroll-panel')?.querySelector('.photographer-card-withdraw-form');
+    if(!form)return;
+    form.classList.toggle('hidden');
+    if(!form.classList.contains('hidden'))form.querySelector('input')?.focus();
+  };
+  window.selectPhotogWithdrawalType=function(button,type){
+    const form=button?.closest('.photographer-card-withdraw-form');if(!form)return;
+    const field=form.querySelector('[data-withdraw-type]');if(field)field.value=type;
+    form.querySelectorAll('[data-withdraw-choice]').forEach(b=>b.classList.toggle('is-selected',b===button));
+  };
+  window.cancelPhotogCardWithdrawal=function(button){button?.closest('.photographer-card-withdraw-form')?.classList.add('hidden');};
+  window.submitPhotogCardWithdrawal=function(name,button){
+    const form=button?.closest('.photographer-card-withdraw-form');if(!form)return;
+    const amount=Number(form.querySelector('[data-withdraw-amount]')?.value||0),type=form.querySelector('[data-withdraw-type]')?.value==='advance'?'advance':'withdrawal';
+    if(!amount||amount<=0)return window.showToast?.('أدخل مبلغًا صحيحًا أولاً','error');
+    const isAdvance=type==='advance';let earned=0,withdrawn=0;
+    (S().bookings||[]).forEach(b=>{if(!window.isCurrentMonth(b.date))return;if(b.status==='completed'&&b.photographers?.some(x=>x.name===name)){const x=b.photographers.find(x=>x.name===name);if(!x.isSettled)earned+=Number(x.fee||0);}});
+    (S().dailyEntries||[]).forEach(d=>{if(!window.isCurrentMonth(d.date||d.id)||!d.photographers?.some(x=>x.name===name))return;const x=d.photographers.find(x=>x.name===name);if(d.type==='withdrawal')withdrawn+=Math.abs(Number(x.totalFee||0));else if(d.type==='bonus')earned+=Number(x.totalFee||0);else if(d.type==='entry'&&!x.isSettled&&!x.isPaidImmediately)earned+=Number(x.totalFee||0);});
+    const available=earned-withdrawn;
+    if(!isAdvance&&amount>available)return window.showToast?.('المبلغ أكبر من المستحق الحالي؛ اختر نوع العملية «سلفة».','error');
+    const label=isAdvance?'سلفة':'سحب من المستحق';
+    window.showConfirm?.(`تأكيد تسجيل ${label} للمصور ${name} بقيمة ${amount} ج.م؟`,()=>{
+      S().dailyEntries=S().dailyEntries||[];S().dailyEntries.push({id:Date.now(),note:`${label} (بواسطة الإدارة): ${name}`,income:0,date:new Date().toISOString().split('T')[0],photographers:[{name,totalFee:-amount,isWithdrawal:true,isAdvance}],gear:null,flash:null,totalExpenses:amount,time:new Date().toLocaleTimeString('ar-EG'),type:'withdrawal',isAdvance,withdrawalType:type});
+      window.saveState?.();window.showToast?.(`تم تسجيل ${label} للمصور ${name}`);window.notifyPhotogWithdrawal?.(name,amount,isAdvance);window.refreshAllViews?.();
+    });
+  };
+  function renderEmbeddedPayroll(){
+    const root=E('reportPhotographers');if(!root)return;
+    const people=S().photographers||[],cards=[...root.children];
+    cards.forEach((card,index)=>{
+      card.querySelector('.photographer-payroll-panel')?.remove();
+      const p=people[index];if(!p)return;
+      let fin={balance:0,equipmentPending:0,totalBalance:0};try{fin=window.getPhotogFinances?.(p.name,false)||fin}catch(_e){}
+      const advanceTotal=(S().dailyEntries||[]).filter(d=>window.isCurrentMonth(d.date||d.id)&&d.type==='withdrawal'&&(d.isAdvance||d.withdrawalType==='advance'||d.photographers?.some(x=>x.name===p.name&&x.isAdvance))).reduce((sum,d)=>{const x=d.photographers?.find(px=>px.name===p.name);return sum+Math.abs(Number(x?.totalFee||0));},0);
+      const panel=document.createElement('section');panel.className='photographer-payroll-panel';panel.setAttribute('aria-label',`رواتب ومستحقات ${p.name}`);panel.setAttribute('onclick','event.stopPropagation()');panel.setAttribute('onpointerdown','event.stopPropagation()');
+      const netBalance=Number(fin.totalBalance||0),due=netBalance>0;
+      const balanceStatus=netBalance>0?`<div class="photographer-balance-status is-positive"><span><i data-lucide="circle-dollar-sign"></i> المتبقي الواجب دفعه للشهر</span><b>${money(netBalance)} ج.م</b></div>`:netBalance<0?`<div class="photographer-balance-status is-negative"><span><i data-lucide="arrow-down-left"></i> السلفة المتبقية للشهر</span><b>${money(-Math.abs(netBalance))} ج.م</b></div>`:`<div class="photographer-balance-status is-zero"><span><i data-lucide="badge-check"></i> حساب الشهر متعادل</span><b>0 ج.م</b></div>`;
+      const safeName=esc(p.name).replace(/'/g,"\\'");
+      panel.innerHTML=`<div class="photographer-payroll-heading"><span><i data-lucide="banknote"></i> رواتب ومستحقات المصور</span><span class="text-[9px] text-zinc-500">حساب الشهر المحدد</span></div>${balanceStatus}<div class="photographer-payroll-actions"><button type="button" class="photographer-payroll-action ${due?'':'is-disabled'}" ${due?'':'disabled'} onclick="event.stopPropagation();window.settlePhotog('${safeName}',${Number(netBalance)})"><i data-lucide="hand-coins"></i> ${due?`دفع المتبقي للشهر (${money(netBalance)} ج.م)`:'لا يوجد مبلغ للدفع الآن'}</button><button type="button" class="photographer-payroll-action withdraw" onclick="event.stopPropagation();window.togglePhotogCardWithdrawal(this)"><i data-lucide="wallet-cards"></i> تسجيل خصم من الحساب</button></div><div class="photographer-card-withdraw-form hidden"><input type="hidden" data-withdraw-type value="withdrawal"><div class="photographer-withdraw-choices" role="group" aria-label="نوع الخصم"><button type="button" data-withdraw-choice class="is-selected" onclick="event.stopPropagation();window.selectPhotogWithdrawalType(this,'withdrawal')"><i data-lucide="arrow-down-left"></i> سحب من المستحق</button><button type="button" data-withdraw-choice onclick="event.stopPropagation();window.selectPhotogWithdrawalType(this,'advance')"><i data-lucide="hand-coins"></i> سلفة على الحساب</button></div><input data-withdraw-amount type="number" min="1" step="0.01" placeholder="قيمة الخصم (ج.م)" aria-label="قيمة الخصم"><div class="form-actions"><button type="button" class="save" onclick="event.stopPropagation();window.submitPhotogCardWithdrawal('${safeName}',this)"><i data-lucide="check"></i> اعتماد الخصم</button><button type="button" class="cancel" aria-label="إغلاق" onclick="event.stopPropagation();window.cancelPhotogCardWithdrawal(this)"><i data-lucide="x"></i></button></div></div>`;
+      card.appendChild(panel);
+    });
+    window.lucide?.createIcons();
+  }
+  const oldRender=window.renderPhotographers;
+  if(oldRender)window.renderPhotographers=function(){const r=oldRender.apply(this,arguments);setTimeout(renderEmbeddedPayroll,0);return r;};
+  const oldRefresh=window.refreshAllViews;
+  if(oldRefresh)window.refreshAllViews=function(){const r=oldRefresh.apply(this,arguments);setTimeout(renderEmbeddedPayroll,20);return r;};
+  document.addEventListener('DOMContentLoaded',()=>setTimeout(renderEmbeddedPayroll,80));
+})();
+</script>
+
+
+<style id="responsive-compact-controls-final">
+  /* Consistent, compact controls across forms and screen sizes */
+  :root{--control-border:rgba(148,163,184,.22);--control-radius:.72rem}
+  #tab-halls .halls-and-assignment-grid{display:flex!important;flex-direction:column!important;gap:clamp(.75rem,1.5vw,1.25rem)!important;width:100%;min-width:0}
+  #tab-halls .assignment-form-card{order:1!important;width:100%!important;max-width:none!important}
+  #tab-halls .halls-and-assignment-grid>.glass:first-child{order:2!important;width:100%!important;max-width:none!important}
+  #tab-halls .assignment-form-card,#tab-halls .halls-and-assignment-grid>.glass:first-child{border-color:var(--control-border)!important;border-radius:1rem!important}
+  #tab-halls .work-fields-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important;gap:clamp(.55rem,1vw,.9rem)!important;width:100%!important}
+  #tab-halls .work-field{min-width:0;width:100%;border-color:var(--control-border)!important;border-radius:var(--control-radius)!important}
+  #tab-halls .work-field-booking,#tab-halls .work-field-note{grid-column:1/-1}
+  #tab-halls .work-field input,#tab-halls .work-field select,#tab-halls .work-field textarea,#tab-halls .work-place-inputs>*{width:100%;min-width:0;max-width:100%;border-radius:.65rem!important}
+  #tab-halls button,#tab-halls input,#tab-halls select,#tab-halls textarea{border-radius:.65rem}
+  #reportPhotographers{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;gap:clamp(.55rem,1vw,.8rem)!important}
+  #reportPhotographers>div{min-width:0;padding:.68rem!important;border:1px solid var(--control-border)!important;border-right:2px solid #60a5fa!important;border-radius:.85rem!important}
+  #reportPhotographers .photographer-payroll-panel{min-width:0;padding:.55rem!important;border:1px solid var(--control-border)!important;border-radius:.7rem!important}
+  .photographer-withdraw-choices,.personal-withdraw-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;min-width:0}
+  .photographer-withdraw-choices button,.personal-withdraw-choices button{display:flex;align-items:center;justify-content:center;gap:.3rem;min-width:0;min-height:32px;padding:.35rem .4rem;border:1px solid var(--control-border);border-radius:.58rem;background:rgba(255,255,255,.04);color:#cbd5e1;font-size:.58rem;font-weight:800;line-height:1.3;transition:.18s}
+  .photographer-withdraw-choices button svg,.personal-withdraw-choices button svg{width:.75rem;height:.75rem;flex:none}
+  .photographer-withdraw-choices button.is-selected,.personal-withdraw-choices button.is-selected{border-color:rgba(248,113,113,.48);background:rgba(239,68,68,.14);color:#fecaca}
+  .personal-withdraw-choices{width:min(100%,19rem);flex:0 1 19rem}
+  .personal-withdraw-choices button{min-height:36px;font-size:.62rem}
+  .photographer-payroll-action,.photographer-card-withdraw-form button{border:1px solid var(--control-border)!important;border-radius:.58rem!important}
+  @media(max-width:640px){#tab-halls .work-fields-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important}#tab-halls .work-field-booking,#tab-halls .work-field-note{grid-column:1/-1}.personal-withdraw-choices{width:100%;flex:1 1 100%}.photographer-withdraw-choices button,.personal-withdraw-choices button{font-size:.55rem;padding:.32rem .25rem}}
+  @media(max-width:380px){.personal-withdraw-choices{grid-template-columns:1fr 1fr}.personal-withdraw-choices button{font-size:.51rem}}
+</style>
+<script id="personal-withdraw-choice-runtime">
+window.selectPersonalWithdrawalType=function(button,type){
+  const select=document.getElementById('withdrawType');if(!select)return;select.value=type;
+  document.querySelectorAll('[data-personal-withdraw]').forEach(item=>item.classList.toggle('is-selected',item===button));
+};
+</script>
+
+
+<style id="assignment-and-hall-management-redesign">
+  /* نموذج التكليف: هرمية أوضح ومساحات متوازنة */
+  #tab-halls .assignment-form-card{position:relative;padding:clamp(1rem,2.2vw,1.8rem)!important;border:1px solid rgba(96,165,250,.22)!important;border-radius:1.35rem!important;background:radial-gradient(ellipse at 100% 0,rgba(59,130,246,.13),transparent 40%),linear-gradient(145deg,rgba(15,23,42,.92),rgba(8,10,16,.96))!important;box-shadow:0 18px 48px rgba(0,0,0,.25)!important}
+  #tab-halls .assignment-form-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#60a5fa,#818cf8,transparent);opacity:.75}
+  #tab-halls .assignment-form-card .work-section-heading{display:grid;grid-template-columns:auto minmax(180px,1fr) minmax(220px,.8fr);align-items:center;gap:1rem;padding:0 0 1.1rem;border-bottom:1px solid rgba(148,163,184,.14)}
+  #tab-halls .assignment-form-card .work-section-icon{width:3rem;height:3rem;border-radius:1rem;background:linear-gradient(145deg,rgba(59,130,246,.2),rgba(99,102,241,.12));box-shadow:inset 0 0 0 1px rgba(147,197,253,.1)}
+  #tab-halls .assignment-title-copy h4{font-size:1.05rem;letter-spacing:-.02em}
+  #tab-halls .assignment-title-copy p{max-width:36rem;line-height:1.7}
+  #tab-halls .assignment-header-search{width:100%}
+  #tab-halls .assignment-data-step{margin-top:1rem!important;padding:clamp(.75rem,1.5vw,1.15rem)!important;border:1px solid rgba(148,163,184,.13)!important;border-radius:1rem!important;background:rgba(2,6,23,.28)!important}
+  #tab-halls .work-fields-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.8rem!important}
+  #tab-halls .work-field{padding:.8rem!important;border:1px solid rgba(148,163,184,.16)!important;border-radius:.9rem!important;background:linear-gradient(145deg,rgba(30,41,59,.35),rgba(15,23,42,.2))!important;transition:border-color .2s,background .2s,transform .2s}
+  #tab-halls .work-field:focus-within{border-color:rgba(96,165,250,.48)!important;background:rgba(30,41,59,.4)!important}
+  #tab-halls .work-field>label{font-size:.72rem!important;color:#cbd5e1!important;margin-bottom:.55rem!important}
+  #tab-halls .work-field>label svg{color:#7dd3fc!important}
+  #tab-halls .work-field input,#tab-halls .work-field select{min-height:44px!important;padding:.65rem .75rem!important;border:1px solid rgba(148,163,184,.2)!important;background:rgba(2,6,23,.58)!important;font-size:.76rem!important}
+  /* Date, hall selector, and custom place share one clean row on desktop. */
+  #tab-halls .work-field-booking{grid-column:1/-1!important}
+  #tab-halls .work-field:not(.work-field-booking):not(.work-field-place):not(.work-field-note){grid-column:span 1!important}
+  #tab-halls .work-field-place{grid-column:span 2!important}
+  #tab-halls .work-field-place .work-place-inputs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.6rem!important}
+  #tab-halls .assignment-save-row{margin-top:1rem!important;padding: .8rem .9rem;border:1px solid rgba(148,163,184,.13);border-radius:.9rem;background:rgba(2,6,23,.25)}
+  #tab-halls .assignment-save-button{min-height:2.75rem!important;border:1px solid rgba(147,197,253,.3)!important;border-radius:.72rem!important;padding:.65rem 1.2rem!important}
+  /* Hall management: calmer header, tidy form controls, consistent cards. */
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child{padding:clamp(1rem,2vw,1.65rem)!important;border:1px solid rgba(34,211,238,.2)!important;border-radius:1.25rem!important;background:radial-gradient(ellipse at 100% 0,rgba(6,182,212,.09),transparent 42%),linear-gradient(145deg,rgba(15,23,42,.72),rgba(9,9,11,.92))!important}
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child>div:first-child{padding-bottom:.85rem;margin-bottom:.9rem!important;border-bottom:1px solid rgba(148,163,184,.13)}
+  #tab-halls #hallForm{padding:clamp(.8rem,1.5vw,1.15rem)!important;border:1px solid rgba(34,211,238,.2)!important;border-radius:1rem!important;background:rgba(2,6,23,.38)!important}
+  #tab-halls #hallForm .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;gap:.7rem!important}
+  #tab-halls #hallForm input{width:100%;min-width:0;min-height:44px;padding:.65rem .75rem!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:.7rem!important;background:rgba(15,23,42,.72)!important;font-size:.75rem!important}
+  #tab-halls #hallForm input[type=color]{padding:.3rem!important;min-height:44px}
+  #tab-halls #hallForm>div:last-child{display:flex;flex-wrap:wrap;gap:.55rem!important}
+  #tab-halls #hallForm button,#tab-halls>.halls-and-assignment-grid>.glass:first-child button{min-height:38px;padding:.55rem .85rem!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:.68rem!important;font-size:.68rem!important;font-weight:800;transition:transform .18s,border-color .18s,filter .18s}
+  #tab-halls #hallForm button:hover,#tab-halls>.halls-and-assignment-grid>.glass:first-child button:hover{transform:translateY(-1px);filter:brightness(1.1)}
+  #tab-halls #hallsGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;gap:.75rem!important}
+  #tab-halls #hallsGrid>*{min-width:0;max-width:100%;border:1px solid rgba(148,163,184,.17)!important;border-radius:.95rem!important;overflow:hidden}
+  @media(max-width:900px){#tab-halls .assignment-form-card .work-section-heading{grid-template-columns:auto minmax(0,1fr)}#tab-halls .assignment-header-search{grid-column:1/-1}#tab-halls .work-fields-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tab-halls .work-field-place{grid-column:1/-1!important}}
+  @media(max-width:620px){#tab-halls .assignment-form-card .work-section-heading{grid-template-columns:auto minmax(0,1fr);gap:.65rem}#tab-halls .assignment-form-card .work-section-icon{width:2.55rem;height:2.55rem}#tab-halls .work-fields-grid{grid-template-columns:1fr!important}#tab-halls .work-field-booking,#tab-halls .work-field-place,#tab-halls .work-field-note{grid-column:1!important}#tab-halls .work-field-place .work-place-inputs{grid-template-columns:1fr!important}#tab-halls .assignment-save-row{align-items:stretch}#tab-halls .assignment-save-row>p,#tab-halls .assignment-save-button{width:100%;min-width:0}#tab-halls #hallForm>div:last-child button{flex:1 1 130px}}
+</style>
+
+
+<style id="photographer-dashboard-fullwidth-and-three-card-grid">
+  /* Three equal photographer statistics cards per row on roomy screens. */
+  #reportPhotographers{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(.65rem,1.1vw,1rem)!important;align-items:stretch!important}
+  #reportPhotographers>div{min-width:0!important;width:100%!important;height:100%!important;border:1px solid rgba(148,163,184,.2)!important;border-right:2px solid rgba(96,165,250,.72)!important;border-radius:.95rem!important;overflow:hidden}
+  @media(max-width:1050px){#reportPhotographers{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+  @media(max-width:640px){#reportPhotographers{grid-template-columns:minmax(0,1fr)!important;gap:.7rem!important}}
+  #photographerTrackingView{width:100%;max-width:none!important;padding-inline:clamp(.65rem,2.2vw,2rem)!important}
+  #photographerTrackingView>.max-w-5xl{width:100%;max-width:none!important;margin-inline:auto!important}
+  #photogTrackingDashboard{min-width:0}
+  #photogTrackingDashboard{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:clamp(.85rem,1.5vw,1.25rem)!important;width:100%!important}
+  #photogTrackingDashboard>div{width:100%;min-width:0}
+  #photogTrackingDashboard>div:first-child{display:contents}
+  #photogTrackingDashboard .photog-hall-calendar{order:1;width:100%;max-width:none;margin-bottom:0!important;padding:clamp(.75rem,1.5vw,1.2rem)!important;border:1px solid rgba(34,211,238,.2)!important;border-radius:1.15rem!important;background:radial-gradient(ellipse at 100% 0,rgba(6,182,212,.09),transparent 42%),linear-gradient(145deg,rgba(15,23,42,.78),rgba(9,9,11,.9))!important;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+  #photogTrackingDashboard>div:first-child>h3{order:2;margin:0!important;padding:.15rem .15rem 0;color:#e2e8f0;font-size:.95rem!important}
+  #photogTrackingDashboard #trackPhotogUpcoming{order:3}
+  #photogTrackingDashboard>div:nth-child(2){order:4!important}
+  #photogTrackingDashboard .photog-hall-calendar>div:first-child{padding-bottom:.75rem;border-bottom:1px solid rgba(148,163,184,.13)}
+  #photogTrackingDashboard #photogHallCalendar{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:clamp(.28rem,.65vw,.6rem)!important;width:100%;padding:clamp(.35rem,.8vw,.65rem)!important;border:1px solid rgba(148,163,184,.16)!important;border-radius:.95rem!important;background:rgba(2,6,23,.34)!important}
+  #photogTrackingDashboard .photog-hall-calendar>div.grid.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:clamp(.28rem,.65vw,.6rem)!important;padding:0 clamp(.35rem,.8vw,.65rem)}
+  #photogTrackingDashboard .photog-hall-day-cell{min-width:0!important;min-height:clamp(76px,8.3vw,112px)!important;margin:0!important;padding:clamp(.35rem,.7vw,.65rem)!important;border:1px solid rgba(148,163,184,.13)!important;border-radius:.78rem!important;background:linear-gradient(145deg,rgba(15,23,42,.68),rgba(2,6,23,.48))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.025);transition:background .18s,border-color .18s,transform .18s}
+  #photogTrackingDashboard .photog-hall-day-cell.has-events{border-color:rgba(34,211,238,.3)!important;background:linear-gradient(145deg,rgba(8,47,73,.38),rgba(15,23,42,.62))!important}
+  #photogTrackingDashboard .photog-hall-day-cell.is-today{outline:1px solid rgba(129,140,248,.56);outline-offset:-2px}
+  #photogTrackingDashboard .photog-hall-day-cell:hover{border-color:rgba(103,232,249,.48)!important;transform:translateY(-1px)}
+  #photogTrackingDashboard #trackPhotogUpcoming{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:.75rem;width:100%;padding:.85rem;border:1px solid rgba(148,163,184,.15);border-radius:1rem;background:rgba(2,6,23,.24)}
+  #photogTrackingDashboard #trackPhotogUpcoming>*{min-width:0;width:100%;margin:0!important;border:1px solid rgba(148,163,184,.14)!important;border-radius:.85rem!important}
+  #photogTrackingDashboard>div:nth-child(2){order:3;width:100%;margin-top:.1rem}
+  #photogTrackingDashboard>div:nth-child(2)>.glass{border:1px solid rgba(148,163,184,.16)!important;border-radius:1.15rem!important}
+  #trackPhotogTotalWithdrawals{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:plaintext}
+  @media(max-width:700px){#photogTrackingDashboard .photog-hall-day-cell{min-height:clamp(62px,13vw,82px)!important;padding:.3rem!important;border-radius:.6rem!important}#photogTrackingDashboard #trackPhotogUpcoming{grid-template-columns:1fr;padding:.55rem;gap:.55rem}#photogTrackingDashboard .photog-hall-calendar{padding:.65rem!important}}
+  @media(max-width:420px){#photogTrackingDashboard #photogHallCalendar{gap:.18rem!important;padding:.22rem!important}#photogTrackingDashboard .photog-hall-day-cell{min-height:58px!important;padding:.22rem!important}#photogTrackingDashboard .photog-hall-day-number{font-size:.56rem!important}#photogTrackingDashboard .photog-hall-event{font-size:.41rem!important;padding:.12rem .15rem!important}}
+</style>
+
+
+<style id="premium-hall-management-refresh">
+  /* A cohesive, polished hall administration workspace */
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child{position:relative;overflow:hidden;padding:clamp(1rem,2.1vw,1.75rem)!important;border:1px solid rgba(34,211,238,.2)!important;border-radius:1.35rem!important;background:radial-gradient(ellipse at 100% 0,rgba(6,182,212,.105),transparent 42%),linear-gradient(145deg,rgba(15,23,42,.84),rgba(7,10,17,.96))!important;box-shadow:0 16px 44px rgba(0,0,0,.24)!important}
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.72),rgba(59,130,246,.38),transparent)}
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child>div:first-child{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 0 1rem;margin:0 0 1rem!important;border-bottom:1px solid rgba(148,163,184,.14)}
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child>div:first-child h3{font-size:1.1rem!important;letter-spacing:-.02em}
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child>div:first-child p{color:#94a3b8!important;line-height:1.6}
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child>div:first-child>div:last-child{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.55rem!important}
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child>div:first-child>div:last-child button{min-height:40px;padding:.55rem .85rem!important;border:1px solid rgba(148,163,184,.18)!important;border-radius:.7rem!important;font-size:.67rem!important;font-weight:800;box-shadow:0 5px 14px rgba(0,0,0,.16);transition:transform .18s,filter .18s}
+  #tab-halls>.halls-and-assignment-grid>.glass:first-child>div:first-child>div:last-child button:hover{transform:translateY(-1px);filter:brightness(1.12)}
+  #tab-halls #hallForm{padding:clamp(.85rem,1.5vw,1.25rem)!important;margin-bottom:1rem!important;border:1px solid rgba(34,211,238,.2)!important;border-radius:1rem!important;background:linear-gradient(145deg,rgba(8,47,73,.16),rgba(2,6,23,.42))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+  #tab-halls #hallForm .grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;gap:.7rem!important}
+  #tab-halls #hallForm input{width:100%!important;min-width:0;min-height:46px;padding:.7rem .8rem!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:.72rem!important;background:rgba(2,6,23,.52)!important;color:#f1f5f9!important;font-size:.74rem!important;transition:border-color .18s,box-shadow .18s,background .18s}
+  #tab-halls #hallForm input:focus{border-color:rgba(34,211,238,.55)!important;box-shadow:0 0 0 3px rgba(6,182,212,.1)!important;background:rgba(2,6,23,.72)!important}
+  #tab-halls #hallForm input[type=color]{padding:.3rem!important;cursor:pointer}
+  #tab-halls #hallForm>div:last-child{display:flex;flex-wrap:wrap;gap:.55rem!important}
+  #tab-halls #hallForm>div:last-child button{min-height:40px;flex:0 1 auto;padding:.55rem .95rem!important;border:1px solid rgba(148,163,184,.19)!important;border-radius:.68rem!important;font-size:.68rem!important;font-weight:800}
+  #tab-halls #hallForm>div:last-child button:first-child{border-color:rgba(103,232,249,.3)!important;box-shadow:0 6px 18px rgba(6,182,212,.12)}
+  #tab-halls #hallsGrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important;gap:clamp(.7rem,1.2vw,1rem)!important;align-items:stretch;margin-top:.3rem}
+  #tab-halls #hallsGrid>.hall-admin-card{--hall-accent:var(--hall-card-color,#22d3ee);position:relative;display:flex!important;flex-direction:column;gap:.85rem;min-width:0;min-height:100%;padding:clamp(.85rem,1.3vw,1.15rem)!important;border:1px solid rgba(148,163,184,.17)!important;border-inline-start:3px solid var(--hall-accent)!important;border-radius:1rem!important;background:radial-gradient(ellipse at 100% 0,rgba(34,211,238,.055),transparent 45%),linear-gradient(150deg,rgba(23,37,61,.82),rgba(7,12,22,.96))!important;box-shadow:0 12px 30px rgba(0,0,0,.2)!important;transition:transform .2s,border-color .2s,box-shadow .2s}
+  #tab-halls #hallsGrid>.hall-admin-card:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.34)!important;box-shadow:0 17px 36px rgba(0,0,0,.28)!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-card-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-width:0;padding:0 0 .75rem!important;border-bottom:1px solid rgba(148,163,184,.13)!important;background:transparent!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-card-head>div{min-width:0;flex:1}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-card-head h4{display:flex;align-items:center;gap:.55rem;font-size:.9rem!important;line-height:1.4;color:#f8fafc!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-card-head p{margin-top:.32rem!important;color:#94a3b8!important;font-size:.63rem!important;line-height:1.5}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-card-head>span{flex:none;padding:.33rem .55rem!important;border:1px solid rgba(52,211,153,.15);border-radius:999px;font-size:.54rem!important;font-weight:800;white-space:nowrap}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-confirmed-button{position:relative;display:flex!important;align-items:center;justify-content:space-between;gap:.6rem;width:100%;min-width:0;min-height:60px;margin:0!important;padding:.7rem .8rem!important;border:1px solid rgba(96,165,250,.22)!important;border-radius:.8rem!important;background:linear-gradient(120deg,rgba(59,130,246,.13),rgba(255,255,255,.025))!important;text-align:right;transition:border-color .18s,background .18s}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-confirmed-button:hover{border-color:rgba(96,165,250,.43)!important;background:rgba(59,130,246,.12)!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-confirmed-button p{color:#a5b4fc!important;font-size:.58rem!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-confirmed-button b{color:#f8fafc!important;font-size:1rem!important;font-variant-numeric:tabular-nums}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-actions{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))!important;grid-auto-rows:minmax(40px,auto);gap:.45rem!important;min-width:0;margin-top:auto!important;padding-top:.1rem}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-actions>div{display:contents!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-actions button,#tab-halls #hallsGrid>.hall-admin-card .hall-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.38rem;width:100%;min-width:0;min-height:40px;padding:.48rem .5rem!important;border:1px solid rgba(148,163,184,.16)!important;border-radius:.65rem!important;font-size:.59rem!important;font-weight:800;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:anywhere;transition:transform .16s,border-color .16s,filter .16s,background .16s}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-actions button:hover,#tab-halls #hallsGrid>.hall-admin-card .hall-actions a:hover{transform:translateY(-1px);filter:brightness(1.12)}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-actions svg{width:.85rem;height:.85rem;flex:none}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-actions .hall-archive-button{grid-column:1/-1!important}
+  #tab-halls #hallRequestsPanel>div>div:last-child{display:flex;flex-wrap:wrap;gap:.4rem!important}
+  #tab-halls #hallRequestsPanel button,#tab-halls #hallRequestsPanel a{min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding:.45rem .7rem!important;border:1px solid rgba(148,163,184,.18);border-radius:.62rem!important;font-size:.62rem!important;font-weight:800}
+  @media(max-width:760px){#tab-halls>.halls-and-assignment-grid>.glass:first-child>div:first-child{align-items:flex-start;flex-direction:column}#tab-halls>.halls-and-assignment-grid>.glass:first-child>div:first-child>div:last-child{justify-content:flex-start;width:100%}#tab-halls #hallsGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important}}
+  @media(max-width:520px){#tab-halls>.halls-and-assignment-grid>.glass:first-child{padding:.8rem!important}#tab-halls #hallsGrid{grid-template-columns:1fr!important;gap:.65rem!important}#tab-halls #hallsGrid>.hall-admin-card{padding:.8rem!important}#tab-halls #hallForm .grid{grid-template-columns:1fr!important}#tab-halls #hallForm>div:last-child button{flex:1 1 120px}#tab-halls #hallsGrid>.hall-admin-card .hall-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+  @media(max-width:360px){#tab-halls #hallsGrid>.hall-admin-card .hall-actions{grid-template-columns:1fr!important}#tab-halls #hallsGrid>.hall-admin-card .hall-card-head{align-items:flex-start}}
+</style>
+
+
+<style id="final-calendar-report-and-hall-card-layout">
+  /* Full-width monthly calendar, followed by a spacious responsive booking report. */
+  #photographerTrackingView{box-sizing:border-box;width:100%;max-width:none!important;padding-inline:clamp(.55rem,2vw,2rem)!important}
+  #photographerTrackingView>.max-w-5xl{width:100%!important;max-width:none!important;margin-inline:auto!important}
+  #photogTrackingDashboard{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:clamp(.8rem,1.45vw,1.25rem)!important;width:100%!important;min-width:0}
+  #photogTrackingDashboard>div:first-child{display:contents!important}
+  #photogTrackingDashboard .photog-hall-calendar{order:1!important;width:100%!important;max-width:none!important;margin:0!important;padding:clamp(.75rem,1.5vw,1.25rem)!important;border:1px solid rgba(34,211,238,.22)!important;border-radius:1.2rem!important;background:radial-gradient(ellipse at 100% 0,rgba(6,182,212,.095),transparent 44%),linear-gradient(145deg,rgba(15,23,42,.8),rgba(7,10,17,.96))!important;box-shadow:0 14px 38px rgba(0,0,0,.22)!important}
+  #photogTrackingDashboard .photog-hall-calendar>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding-bottom:.8rem;margin-bottom:.75rem;border-bottom:1px solid rgba(148,163,184,.16)}
+  #photogTrackingDashboard .photog-hall-calendar>div:first-child h3{font-size:1rem!important;letter-spacing:-.02em}
+  #photogTrackingDashboard .photog-hall-calendar>div:first-child button{width:2.15rem;height:2.15rem;display:grid;place-items:center;border:1px solid rgba(148,163,184,.18);border-radius:.7rem!important;background:rgba(255,255,255,.045);color:#dbeafe;transition:.18s}
+  #photogTrackingDashboard .photog-hall-calendar>div:first-child button:hover{border-color:rgba(34,211,238,.42);background:rgba(6,182,212,.1)}
+  #photogTrackingDashboard .photog-hall-calendar>div.grid.grid-cols-7{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:clamp(.25rem,.6vw,.6rem)!important;padding:0 clamp(.2rem,.45vw,.45rem);color:#94a3b8!important;font-weight:800;letter-spacing:.02em}
+  #photogTrackingDashboard #photogHallCalendar{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:clamp(.25rem,.6vw,.6rem)!important;width:100%;padding:clamp(.35rem,.75vw,.65rem)!important;border:1px solid rgba(148,163,184,.16)!important;border-radius:1rem!important;background:rgba(2,6,23,.38)!important}
+  #photogTrackingDashboard .photog-hall-day-cell{display:flex!important;flex-direction:column;align-items:stretch;min-width:0!important;min-height:clamp(82px,8.5vw,118px)!important;margin:0!important;padding:clamp(.35rem,.75vw,.7rem)!important;border:1px solid rgba(148,163,184,.14)!important;border-radius:.82rem!important;background:linear-gradient(145deg,rgba(15,23,42,.76),rgba(2,6,23,.52))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.025);transition:border-color .18s,background .18s,transform .18s}
+  #photogTrackingDashboard .photog-hall-day-cell.has-events{border-color:rgba(34,211,238,.32)!important;background:linear-gradient(145deg,rgba(8,47,73,.35),rgba(15,23,42,.68))!important}
+  #photogTrackingDashboard .photog-hall-day-cell.is-today{outline:1px solid rgba(129,140,248,.62);outline-offset:-2px}
+  #photogTrackingDashboard .photog-hall-day-cell:hover{border-color:rgba(103,232,249,.5)!important;background:rgba(6,182,212,.08)!important;transform:translateY(-1px)}
+  #photogTrackingDashboard .photog-hall-day-number{font-size:clamp(.6rem,.75vw,.76rem)!important;color:#e2e8f0}
+  #photogTrackingDashboard .photog-hall-event{max-width:100%;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(148,163,184,.08);border-radius:.38rem!important;background:rgba(255,255,255,.045)!important;padding:.2rem .28rem!important;font-size:clamp(.45rem,.54vw,.56rem)!important}
+  #photogTrackingDashboard .photog-calendar-legend{padding:.65rem .2rem 0;color:#94a3b8!important}
+  #photogTrackingDashboard>div:first-child>h3{order:2!important;margin:.15rem 0 0!important;padding:.2rem .2rem 0;font-size:1rem!important;color:#f1f5f9}
+  #photogTrackingDashboard #trackPhotogUpcoming{order:3!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important;align-items:stretch;gap:.75rem!important;width:100%;padding:clamp(.55rem,1.1vw,.9rem)!important;border:1px solid rgba(148,163,184,.16)!important;border-radius:1rem!important;background:linear-gradient(145deg,rgba(15,23,42,.42),rgba(2,6,23,.3))!important}
+  #photogTrackingDashboard #trackPhotogUpcoming>*{width:100%;min-width:0;margin:0!important;border:1px solid rgba(148,163,184,.15)!important;border-radius:.88rem!important}
+  #photogTrackingDashboard>div:nth-child(2){order:4!important;width:100%;min-width:0}
+  #photogTrackingDashboard>div:nth-child(2)>.glass{border:1px solid rgba(148,163,184,.17)!important;border-radius:1.15rem!important}
+  /* Final responsive hall management cards and internal actions. */
+  #tab-halls #hallsGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr))!important;align-items:stretch;gap:clamp(.65rem,1.15vw,1rem)!important}
+  #tab-halls #hallsGrid>.hall-admin-card{display:flex!important;flex-direction:column;gap:.8rem!important;min-width:0;height:100%;padding:clamp(.8rem,1.25vw,1.1rem)!important;border:1px solid rgba(148,163,184,.19)!important;border-inline-start:3px solid rgba(34,211,238,.58)!important;border-radius:1rem!important;background:radial-gradient(ellipse at 100% 0,rgba(34,211,238,.065),transparent 46%),linear-gradient(150deg,rgba(23,37,61,.86),rgba(7,12,22,.97))!important;box-shadow:0 12px 30px rgba(0,0,0,.2)!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-card-head{gap:.7rem!important;min-width:0;padding-bottom:.75rem!important;border-bottom:1px solid rgba(148,163,184,.15)!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-confirmed-button{border:1px solid rgba(96,165,250,.23)!important;border-radius:.82rem!important;background:linear-gradient(120deg,rgba(59,130,246,.13),rgba(255,255,255,.025))!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(40px,auto);gap:.48rem!important;margin-top:auto!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-actions>div{display:contents!important}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-actions button,#tab-halls #hallsGrid>.hall-admin-card .hall-actions a{display:flex;align-items:center;justify-content:center;gap:.38rem;min-width:0;min-height:40px;padding:.48rem .5rem!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:.66rem!important;font-size:.6rem!important;font-weight:800;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:anywhere;transition:transform .16s,border-color .16s,filter .16s}
+  #tab-halls #hallsGrid>.hall-admin-card .hall-actions .hall-archive-button{grid-column:1/-1!important}
+  @media(max-width:760px){#photogTrackingDashboard .photog-hall-day-cell{min-height:clamp(66px,11vw,88px)!important}#photogTrackingDashboard #trackPhotogUpcoming{grid-template-columns:1fr!important}#tab-halls #hallsGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))!important}}
+  @media(max-width:520px){#photogTrackingDashboard .photog-hall-calendar{padding:.65rem!important}#photogTrackingDashboard #photogHallCalendar{gap:.18rem!important;padding:.22rem!important}#photogTrackingDashboard .photog-hall-day-cell{min-height:56px!important;padding:.2rem!important;border-radius:.58rem!important}#photogTrackingDashboard .photog-hall-day-number{font-size:.56rem!important}#photogTrackingDashboard .photog-hall-event{font-size:.4rem!important;padding:.1rem .12rem!important}#photogTrackingDashboard .photog-hall-event-kind{display:none!important}#tab-halls #hallsGrid{grid-template-columns:1fr!important}#tab-halls #hallsGrid>.hall-admin-card .hall-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
+
+
+<script id="sidebar-active-state">
+(() => {
+  const nav = document.querySelector('#mainContent > nav > div:nth-child(2)');
+  if (!nav) return;
+  const buttons = [...nav.querySelectorAll('button')];
+  const setActive = (button) => buttons.forEach(item => item.classList.toggle('is-active', item === button));
+  buttons.forEach(button => button.addEventListener('click', () => setActive(button)));
+  const originalShowTab = window.showTab;
+  if (typeof originalShowTab === 'function') {
+    window.showTab = function(id) {
+      const button = buttons.find(item => item.getAttribute('onclick')?.includes(`'${id}'`));
+      if (button) setActive(button);
+      return originalShowTab.apply(this, arguments);
+    };
+  }
+})();
+</script>
+
+
+<style id="ultimate-layout-override">
+  #mainContent .dashboard-calendar-report-grid{display:block!important;grid-template-columns:none!important;width:100%!important;min-width:0!important}
+  #mainContent .dashboard-calendar-report-grid>.glass{display:block!important;grid-column:auto!important;width:100%!important;max-width:none!important;min-width:0!important}
+  #mainContent .dashboard-calendar-report-grid #dashboardCalendar{display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+  #mainContent .dashboard-calendar-report-grid #monthlyReport{display:block!important;width:100%!important;max-width:none!important;min-width:0!important}
+  #mainContent .container{width:100%!important;max-width:none!important}
+  #mainContent .grid>* ,#mainContent .flex>*{min-width:0;max-width:100%}
+  #mainContent input,#mainContent select,#mainContent textarea{max-width:100%;min-width:0;box-sizing:border-box}
+  #tab-bookings #bookingFormContainer>div.grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important}
+  #tab-bookings #bookingFormContainer>div:last-child{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(150px,1fr)!important;align-items:end!important;gap:.75rem!important}
+  #tab-bookings #bookingsTable{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important;align-items:stretch!important}
+  #tab-inventory #inventoryLayout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:1.25rem!important}
+  #tab-halls>.halls-and-assignment-grid{display:flex!important;flex-direction:column!important;gap:1.25rem!important}
+  #tab-halls .assignment-form-card{display:block!important;overflow:visible!important}
+  #tab-halls .assignment-form-card .work-fields-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.8rem!important}
+  #tab-halls #hallsGrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important;gap:1rem!important}
+  #tab-reports #reportPhotographers{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important;gap:.9rem!important}
+  @media(max-width:900px){#tab-bookings #bookingFormContainer>div.grid{grid-template-columns:1fr!important}#tab-bookings #bookingFormContainer>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tab-bookings #btnSaveBooking{grid-column:1/-1!important}#tab-halls .assignment-form-card .work-fields-grid{grid-template-columns:1fr!important}}
+  @media(max-width:640px){#tab-bookings #bookingFormContainer>div:last-child{grid-template-columns:1fr 1fr!important}#tab-bookings #btnSaveBooking{grid-column:1/-1!important}#tab-reports #reportPhotographers{grid-template-columns:1fr!important}}
+  @media(max-width:400px){#tab-bookings #bookingFormContainer>div:last-child{grid-template-columns:1fr!important}#tab-bookings #bookingFormContainer>div:last-child>*{grid-column:1!important}}
+</style>
+
+
+<script id="runtime-layout-guard">
+(() => {
+  const normalize = () => {
+    const wrap = document.querySelector('#mainContent .dashboard-calendar-report-grid');
+    if (!wrap) return;
+    wrap.style.setProperty('display','block','important');
+    wrap.style.setProperty('grid-template-columns','none','important');
+    wrap.style.setProperty('width','100%','important');
+    wrap.querySelectorAll(':scope > .glass').forEach(card => {
+      card.style.setProperty('display','block','important');
+      card.style.setProperty('width','100%','important');
+      card.style.setProperty('grid-column','auto','important');
+    });
+    const calendar = wrap.querySelector('#dashboardCalendar');
+    if (calendar) calendar.style.setProperty('width','100%','important');
+  };
+  window.addEventListener('load', normalize);
+  document.addEventListener('DOMContentLoaded', normalize);
+  new MutationObserver(normalize).observe(document.body, {childList:true, subtree:true});
+})();
+</script>
+
+
+<script id="collapsible-sidebar-runtime">(() => {})();</script>
+
+<style id="collapsible-sidebar-and-filter-redesign-final">
+  :root{--sidebar-transition:transform .32s cubic-bezier(.22,.61,.36,1),opacity .25s ease;--sidebar-width:286px}
+  #mainContent>nav{transition:var(--sidebar-transition)!important;will-change:transform;}
+  #mainContent.sidebar-collapsed{padding-right:0!important}
+  #mainContent.sidebar-collapsed>nav{transform:translateX(105%);opacity:0;pointer-events:none}
+  #sidebarToggle{position:fixed;right:0;top:50%;z-index:1200;display:grid;place-items:center;width:38px;height:76px;transform:translateY(-50%);border:1px solid rgba(225,29,72,.4);border-right:0;border-radius:1rem 0 0 1rem;background:linear-gradient(180deg,#e11d48,#9f1239);color:#fff;box-shadow:-8px 8px 28px rgba(0,0,0,.3);cursor:pointer;transition:right .32s ease,transform .2s ease,background .2s ease}
+  #sidebarToggle:hover{background:linear-gradient(180deg,#fb7185,#be123c);transform:translateY(-50%) translateX(-3px)}
+  #sidebarToggle svg{width:20px;height:20px;transition:transform .3s ease}
+  #sidebarToggle.is-open{right:var(--sidebar-width);border-right:1px solid rgba(225,29,72,.45);border-left:0;border-radius:0 1rem 1rem 0;background:rgba(20,23,34,.9);color:#fda4af}
+  #sidebarToggle.is-open svg{transform:rotate(180deg)}
+  #mainContent>nav>div:nth-child(3){gap:.6rem!important}
+  #mainContent>nav .global-month-filter-shell{display:grid!important;grid-template-columns:auto 28px minmax(0,1fr) 28px auto;align-items:center;gap:.35rem!important;width:100%!important;padding:.55rem!important;border:1px solid rgba(96,165,250,.2)!important;border-radius:1rem!important;background:linear-gradient(145deg,rgba(30,41,59,.55),rgba(15,23,42,.4))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+  #mainContent>nav .global-month-filter-icon{width:15px!important;height:15px!important;color:#93c5fd}
+  #mainContent>nav .global-month-filter-shell input{width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;padding:.35rem .4rem!important;border:1px solid rgba(148,163,184,.16)!important;border-radius:.6rem!important;background:rgba(2,6,23,.48)!important;text-align:center;font-size:.68rem!important;color:#e0f2fe!important}
+  #mainContent>nav .global-month-nav{display:grid!important;place-items:center;width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;border:1px solid rgba(147,197,253,.18)!important;border-radius:.55rem!important;background:rgba(59,130,246,.1)!important;color:#bfdbfe!important}
+  #mainContent>nav .global-month-nav svg{width:13px!important;height:13px!important}
+  #mainContent>nav .global-month-current,#mainContent>nav .global-month-all{height:29px!important;min-height:29px!important;padding:.25rem .5rem!important;border-radius:.55rem!important;font-size:.58rem!important;font-weight:800!important;white-space:nowrap}
+  #mainContent>nav .global-month-current{border:1px solid rgba(16,185,129,.24)!important;background:rgba(16,185,129,.1)!important;color:#a7f3d0!important}
+  #mainContent>nav .global-month-all{border:1px solid rgba(148,163,184,.18)!important;background:rgba(255,255,255,.05)!important;color:#cbd5e1!important}
+  #mainContent>nav>div:nth-child(3)>button:last-child{display:flex!important;align-items:center;justify-content:center;gap:.45rem;width:100%!important;min-height:40px!important;padding:.55rem .75rem!important;border:1px solid rgba(248,113,113,.18)!important;border-radius:.75rem!important;background:rgba(244,63,94,.07)!important;color:#fda4af!important;font-size:.68rem!important;font-weight:800!important}
+  #mainContent>nav>div:nth-child(3)>button:last-child:hover{background:rgba(244,63,94,.16)!important;border-color:rgba(248,113,113,.38)!important}
+  #mainContent>nav>div:nth-child(3)>button:last-child span{display:inline!important}
+  @media(max-width:760px){
+    :root{--sidebar-width:100vw}
+    #mainContent>nav{position:fixed!important;inset:0 0 0 auto!important;width:min(88vw,340px)!important;height:100vh!important;transform:translateX(0);padding:1rem!important;border-radius:0!important;border-left:1px solid rgba(148,163,184,.18)!important;border-bottom:0!important;box-shadow:-18px 0 48px rgba(0,0,0,.42)!important}
+    #mainContent>nav>div:nth-child(2){flex-direction:column!important;overflow:visible!important}
+    #mainContent>nav>div:nth-child(3){margin-top:auto!important;flex-direction:column!important}
+    #mainContent.sidebar-collapsed>nav{transform:translateX(105%)}
+    #sidebarToggle{top:50%;width:34px;height:68px}
+    #sidebarToggle.is-open{right:min(88vw,340px)}
+    #mainContent>nav .global-month-filter-shell{grid-template-columns:auto 26px minmax(0,1fr) 26px;}
+    #mainContent>nav .global-month-current,#mainContent>nav .global-month-all{grid-column:span 2;width:100%!important}
+    #mainContent>nav>div:nth-child(3)>button:last-child{margin-top:.1rem}
+  }
+</style>
+
+<style id="top-navigation-final-layout">
+  /* القائمة الرئيسية العلوية: صف واحد واضح ومتجاوب */
+  :root{--sidebar-width:0px}
+  #mainContent{padding-right:0!important;min-height:100vh}
+  #mainContent>nav{
+    position:sticky!important;top:0!important;right:auto!important;bottom:auto!important;left:auto!important;
+    z-index:1000;width:100%!important;height:auto!important;min-height:74px;margin:0!important;
+    padding:.75rem clamp(.8rem,2vw,2rem)!important;border:0!important;border-bottom:1px solid rgba(148,163,184,.16)!important;
+    border-radius:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+    gap:clamp(.7rem,1.5vw,1.5rem)!important;background:linear-gradient(180deg,rgba(16,19,29,.98),rgba(7,9,15,.96))!important;
+    box-shadow:0 10px 30px rgba(0,0,0,.22)!important;backdrop-filter:blur(22px)
+  }
+  #mainContent>nav:before{height:2px!important}
+  #mainContent>nav>div:first-child{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:0 0 auto;width:auto!important;padding:.2rem .85rem .2rem 0!important;border:0!important;white-space:nowrap}
+  #mainContent>nav>div:first-child h2{display:block!important;font-size:clamp(.78rem,1.25vw,1rem)!important}
+  #mainContent>nav>div:first-child i{width:28px!important;height:28px!important}
+  #mainContent>nav>div:nth-child(2){display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 auto;width:auto!important;min-width:0;margin:0!important;gap:.35rem!important;overflow:visible!important}
+  #mainContent>nav>div:nth-child(2) button{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.42rem!important;
+    flex:0 1 auto!important;width:auto!important;min-width:max-content!important;min-height:42px!important;padding:.58rem .7rem!important;
+    border:1px solid transparent;border-radius:.7rem!important;color:#a1a1aa;font-size:clamp(.62rem,.78vw,.75rem)!important;font-weight:800;white-space:nowrap!important;
+    transition:background .2s,border-color .2s,color .2s,transform .2s
+  }
+  #mainContent>nav>div:nth-child(2) button:hover{color:#fff;background:rgba(225,29,72,.1);border-color:rgba(225,29,72,.25);transform:translateY(-1px)}
+  #mainContent>nav>div:nth-child(2) button.is-active{color:#fff!important;background:linear-gradient(100deg,rgba(225,29,72,.22),rgba(225,29,72,.06))!important;border-color:rgba(225,29,72,.35)!important;box-shadow:inset 0 -2px #e11d48!important}
+  #mainContent>nav>div:nth-child(2) button:first-child:not(.is-active){background:transparent!important;box-shadow:none!important;color:#a1a1aa!important}
+  #mainContent>nav>div:nth-child(2) button i{width:16px!important;height:16px!important;flex:none}
+  #mainContent>nav>div:nth-child(3){display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 1 auto;width:auto!important;min-width:0;margin:0!important;gap:.5rem!important}
+  #mainContent>nav .global-month-filter-shell{width:auto!important;min-width:270px;display:grid!important;grid-template-columns:auto 25px minmax(76px,1fr) 25px auto auto!important;align-items:center;gap:.28rem!important;padding:.35rem!important;border-radius:.75rem!important}
+  #mainContent>nav .global-month-filter-shell input{height:30px!important;min-height:30px!important;font-size:.63rem!important}
+  #mainContent>nav .global-month-nav{width:25px!important;height:25px!important;min-height:25px!important}
+  #mainContent>nav .global-month-current,#mainContent>nav .global-month-all{height:27px!important;min-height:27px!important;padding:.2rem .4rem!important;font-size:.55rem!important}
+  #mainContent>nav>div:nth-child(3)>button:last-child{width:auto!important;min-height:38px!important;padding:.45rem .6rem!important;white-space:nowrap!important}
+  #sidebarToggle{display:none!important}
+  #mainContent.sidebar-collapsed{padding-right:0!important}
+  #mainContent.sidebar-collapsed>nav{transform:none!important;opacity:1!important;pointer-events:auto!important}
+  @media(max-width:1180px){
+    #mainContent>nav{gap:.55rem!important;padding-inline:.7rem!important}
+    #mainContent>nav>div:first-child h2{display:none!important}
+    #mainContent>nav>div:nth-child(2) button{padding-inline:.5rem!important}
+    #mainContent>nav .global-month-filter-shell{min-width:230px}
+  }
+  @media(max-width:900px){
+    #mainContent>nav{align-items:center!important;flex-wrap:wrap!important;min-height:0}
+    #mainContent>nav>div:first-child{order:1}
+    #mainContent>nav>div:nth-child(3){order:2;flex:1 1 auto}
+    #mainContent>nav>div:nth-child(2){order:3;flex-basis:100%;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;padding-bottom:.1rem;scrollbar-width:none}
+    #mainContent>nav>div:nth-child(2)::-webkit-scrollbar{display:none}
+    #mainContent>nav>div:nth-child(2) button{min-height:38px!important}
+  }
+  @media(max-width:560px){
+    #mainContent>nav>div:nth-child(3){flex:1 1 auto}
+    #mainContent>nav .global-month-filter-shell{min-width:0;width:100%!important;grid-template-columns:auto 23px minmax(62px,1fr) 23px auto auto!important}
+    #mainContent>nav>div:nth-child(3)>button:last-child{font-size:0!important;width:38px!important;padding:0!important}
+    #mainContent>nav>div:nth-child(3)>button:last-child svg{margin:0!important}
+  }
+</style>
+
+
+<style id="single-horizontal-navigation-row">
+  /* شريط واحد أفقي دائمًا — لا التفاف إلى سطر ثانٍ */
+  #mainContent>nav{
+    flex-wrap:nowrap!important;overflow:hidden!important;white-space:nowrap!important;
+    align-items:center!important;min-height:64px!important;height:64px!important;padding-block:.55rem!important;
+  }
+  #mainContent>nav>div:first-child{flex:0 0 auto!important;width:auto!important;min-width:max-content!important;padding-inline-end:.55rem!important}
+  #mainContent>nav>div:nth-child(2){
+    flex:1 1 auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important;min-width:0!important;
+    width:auto!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:none!important;
+  }
+  #mainContent>nav>div:nth-child(2)::-webkit-scrollbar{display:none!important}
+  #mainContent>nav>div:nth-child(2) button{flex:0 0 auto!important;white-space:nowrap!important}
+  #mainContent>nav>div:nth-child(3){flex:0 0 auto!important;width:auto!important;min-width:0!important;white-space:nowrap!important}
+  #mainContent>nav .global-month-filter-shell{flex:0 0 auto!important;min-width:250px!important;width:250px!important}
+  @media(max-width:1180px){
+    #mainContent>nav{gap:.35rem!important;padding-inline:.5rem!important}
+    #mainContent>nav .global-month-filter-shell{min-width:220px!important;width:220px!important}
+    #mainContent>nav>div:nth-child(2) button{padding-inline:.45rem!important}
+  }
+  @media(max-width:700px){
+    #mainContent>nav{height:58px!important;min-height:58px!important;padding-inline:.35rem!important;gap:.25rem!important}
+    #mainContent>nav>div:first-child{padding-inline-end:.25rem!important}
+    #mainContent>nav>div:first-child i{width:22px!important;height:22px!important}
+    #mainContent>nav>div:first-child h2{display:none!important}
+    #mainContent>nav>div:nth-child(2){flex:1 1 0!important;gap:.15rem!important}
+    #mainContent>nav>div:nth-child(2) button{min-height:34px!important;padding:.38rem .48rem!important;font-size:.58rem!important;gap:.25rem!important}
+    #mainContent>nav>div:nth-child(2) button i{width:13px!important;height:13px!important}
+    #mainContent>nav>div:nth-child(3){flex:0 0 auto!important}
+    #mainContent>nav .global-month-filter-shell{min-width:180px!important;width:180px!important;grid-template-columns:auto 20px minmax(44px,1fr) 20px!important;padding:.25rem!important}
+    #mainContent>nav .global-month-current,#mainContent>nav .global-month-all{display:none!important}
+    #mainContent>nav>div:nth-child(3)>button:last-child{width:30px!important;min-height:32px!important;height:32px!important;padding:0!important;font-size:0!important}
+  }
+  @media(max-width:440px){
+    #mainContent>nav .global-month-filter-shell{min-width:146px!important;width:146px!important;grid-template-columns:auto 18px minmax(34px,1fr) 18px!important}
+    #mainContent>nav .global-month-filter-icon{width:12px!important;height:12px!important}
+    #mainContent>nav .global-month-nav{width:18px!important;height:22px!important;min-height:22px!important}
+    #mainContent>nav .global-month-filter-shell input{font-size:.52rem!important}
+  }
+</style>
+
+
+<style id="navigation-conflict-final-fix">
+  #mainContent{padding:0!important;margin:0!important;}
+  #mainContent>nav{
+    position:sticky!important;inset:0 0 auto 0!important;
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    width:100%!important;height:64px!important;min-height:64px!important;margin:0!important;
+    padding:.55rem 1rem!important;gap:1rem!important;overflow:hidden!important;
+    box-sizing:border-box!important;align-items:center!important;justify-content:space-between!important;
+  }
+  #mainContent>nav>div:first-child{
+    display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;
+    width:auto!important;min-width:max-content!important;margin:0!important;padding:0!important;border:0!important;
+  }
+  #mainContent>nav>div:first-child h2{display:block!important}
+  #mainContent>nav>div:nth-child(2){
+    display:flex!important;flex:1 1 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;
+    margin:0!important;padding:0!important;gap:.35rem!important;overflow-x:auto!important;overflow-y:hidden!important;
+    white-space:nowrap!important;scrollbar-width:none!important;
+  }
+  #mainContent>nav>div:nth-child(2)::-webkit-scrollbar{display:none!important}
+  #mainContent>nav>div:nth-child(2) button{display:inline-flex!important;flex:0 0 auto!important;flex-direction:row!important;white-space:nowrap!important;min-width:max-content!important;min-height:40px!important;width:auto!important;padding:.5rem .65rem!important}
+  #mainContent>nav>div:nth-child(3){
+    display:flex!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
+    justify-content:flex-end!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important;gap:.45rem!important;
+  }
+  #mainContent>nav .global-month-filter-shell{display:grid!important;flex:0 0 auto!important;width:250px!important;min-width:250px!important}
+  #mainContent>nav>div:nth-child(3)>button:last-child{display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:max-content!important}
+  #sidebarToggle{display:none!important}
+  @media(max-width:1180px){#mainContent>nav{padding-inline:.65rem!important;gap:.45rem!important}#mainContent>nav>div:first-child h2{display:none!important}#mainContent>nav>div:nth-child(2){justify-content:flex-start!important}#mainContent>nav .global-month-filter-shell{width:220px!important;min-width:220px!important}}
+  @media(max-width:700px){#mainContent>nav{height:58px!important;min-height:58px!important;padding:.35rem!important;gap:.25rem!important}#mainContent>nav>div:first-child i{width:22px!important;height:22px!important}#mainContent>nav>div:nth-child(2) button{min-height:34px!important;padding:.35rem .45rem!important;font-size:.58rem!important}#mainContent>nav .global-month-filter-shell{width:180px!important;min-width:180px!important}#mainContent>nav>div:nth-child(3)>button:last-child{width:30px!important;min-width:30px!important;height:32px!important;min-height:32px!important;padding:0!important;font-size:0!important}}
+  @media(max-width:440px){#mainContent>nav .global-month-filter-shell{width:146px!important;min-width:146px!important}#mainContent>nav .global-month-filter-icon{width:12px!important;height:12px!important}#mainContent>nav .global-month-nav{width:18px!important;height:22px!important;min-height:22px!important}}
+</style>
+
+
+<style id="centered-content-final-layout">
+  /* الحاوية الرئيسية في منتصف الشاشة بعرض مريح ومحاذاة عربية */
+  #mainContent{padding:0!important;margin:0!important;width:100%!important;direction:rtl!important}
+  #mainContent>.container{
+    width:100%!important;max-width:1380px!important;margin-inline:auto!important;
+    padding:clamp(1rem,2.4vw,2.4rem) clamp(1rem,2.8vw,2.8rem) 4rem!important;
+    direction:rtl!important;text-align:right!important;
+  }
+  #mainContent>.container>div[id^="tab-"]{width:100%!important;max-width:100%!important;margin-inline:auto!important;direction:rtl!important;text-align:right!important}
+  #mainContent .glass,#mainContent section,#mainContent article{direction:rtl;text-align:right}
+  #mainContent input,#mainContent select,#mainContent textarea{text-align:right;direction:rtl}
+  #mainContent input[type="tel"],#mainContent input[type="number"],#mainContent input[type="date"],#mainContent input[type="month"]{direction:ltr;text-align:left}
+  #mainContent button,#mainContent a{direction:rtl}
+  #tab-dashboard .dashboard-calendar-report-grid,#tab-dashboard>div:first-child,#tab-bookings,#tab-inventory,#tab-halls,#tab-reports{width:100%!important;margin-inline:auto!important}
+  #tab-dashboard .dashboard-calendar-report-grid{max-width:100%!important}
+  #tab-dashboard .dashboard-calendar-report-grid>.glass{width:100%!important}
+  #tab-dashboard>div:nth-child(2){width:100%!important;margin-inline:auto!important}
+  #tab-bookings>*,#tab-inventory>*,#tab-halls>*,#tab-reports>*{margin-inline:auto!important}
+  #tab-reports .flex,#tab-halls .flex,#tab-inventory .flex,#tab-bookings .flex{min-width:0}
+  @media(max-width:700px){#mainContent>.container{padding-inline:.7rem!important;padding-top:1rem!important}#mainContent>.container>div[id^="tab-"]{width:100%!important}}
+</style>
+
+
+<style id="responsive-navigation-overlap-fix">
+  /* شريط مرن: الهوية + أزرار قابلة للتمرير + أدوات مستقلة */
+  #mainContent>nav{
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
+    width:100%!important;height:64px!important;min-height:64px!important;padding:.55rem 1rem!important;
+    gap:.75rem!important;overflow:hidden!important;box-sizing:border-box!important;
+  }
+  #mainContent>nav>div:first-child{display:flex!important;flex:0 0 auto!important;align-items:center!important;width:auto!important;min-width:max-content!important;white-space:nowrap!important}
+  #mainContent>nav>div:first-child h2{white-space:nowrap!important;overflow:visible!important}
+  #mainContent>nav>div:nth-child(2){
+    display:flex!important;flex:1 1 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
+    justify-content:flex-start!important;min-width:0!important;width:auto!important;height:44px!important;margin:0!important;padding:0 .15rem!important;
+    gap:.3rem!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:none!important;
+  }
+  #mainContent>nav>div:nth-child(2)::-webkit-scrollbar{display:none!important}
+  #mainContent>nav>div:nth-child(2) button{
+    position:relative!important;display:inline-flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+    width:auto!important;min-width:max-content!important;height:38px!important;min-height:38px!important;max-height:38px!important;
+    padding:.45rem .65rem!important;margin:0!important;line-height:1.2!important;white-space:nowrap!important;overflow:visible!important;
+    writing-mode:horizontal-tb!important;text-orientation:mixed!important;word-break:keep-all!important;overflow-wrap:normal!important;
+  }
+  #mainContent>nav>div:nth-child(2) button i,#mainContent>nav>div:nth-child(2) button svg{flex:0 0 auto!important}
+  #mainContent>nav>div:nth-child(2) button span{display:inline-block!important;white-space:nowrap!important;line-height:1.2!important}
+  #mainContent>nav>div:nth-child(3){
+    display:flex!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
+    justify-content:flex-end!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important;gap:.4rem!important;white-space:nowrap!important;
+  }
+  #mainContent>nav .global-month-filter-shell{
+    display:grid!important;flex:0 0 auto!important;width:250px!important;min-width:250px!important;height:41px!important;min-height:41px!important;
+    grid-template-columns:15px 25px minmax(70px,1fr) 25px auto auto!important;align-items:center!important;gap:.25rem!important;
+    overflow:hidden!important;white-space:nowrap!important;
+  }
+  #mainContent>nav .global-month-filter-shell>*{min-width:0!important}
+  #mainContent>nav .global-month-filter-shell input{width:100%!important;min-width:0!important;height:30px!important;min-height:30px!important;line-height:1!important;text-overflow:ellipsis!important}
+  #mainContent>nav .global-month-nav{flex:0 0 25px!important;width:25px!important;height:25px!important;min-height:25px!important;padding:0!important}
+  #mainContent>nav .global-month-current,#mainContent>nav .global-month-all{flex:0 0 auto!important;width:auto!important;min-width:max-content!important;height:27px!important;min-height:27px!important;white-space:nowrap!important}
+  #mainContent>nav>div:nth-child(3)>button:last-child{flex:0 0 auto!important;width:auto!important;min-width:max-content!important;white-space:nowrap!important}
+  @media(max-width:1100px){
+    #mainContent>nav{gap:.45rem!important;padding-inline:.65rem!important}
+    #mainContent>nav>div:first-child h2{display:none!important}
+    #mainContent>nav .global-month-filter-shell{width:220px!important;min-width:220px!important;grid-template-columns:14px 23px minmax(55px,1fr) 23px auto auto!important}
+    #mainContent>nav>div:nth-child(2) button{padding-inline:.52rem!important}
+  }
+  @media(max-width:700px){
+    #mainContent>nav{height:58px!important;min-height:58px!important;padding:.35rem!important;gap:.25rem!important}
+    #mainContent>nav>div:first-child{width:24px!important;min-width:24px!important}
+    #mainContent>nav>div:first-child i,#mainContent>nav>div:first-child svg{width:22px!important;height:22px!important}
+    #mainContent>nav>div:nth-child(2){height:38px!important;flex:1 1 auto!important;gap:.15rem!important}
+    #mainContent>nav>div:nth-child(2) button{height:34px!important;min-height:34px!important;max-height:34px!important;padding:.35rem .48rem!important;font-size:.58rem!important;gap:.25rem!important}
+    #mainContent>nav>div:nth-child(2) button i,#mainContent>nav>div:nth-child(2) button svg{width:13px!important;height:13px!important}
+    #mainContent>nav .global-month-filter-shell{width:180px!important;min-width:180px!important;grid-template-columns:12px 20px minmax(42px,1fr) 20px!important;padding:.25rem!important}
+    #mainContent>nav .global-month-current,#mainContent>nav .global-month-all{display:none!important}
+    #mainContent>nav>div:nth-child(3)>button:last-child{width:30px!important;min-width:30px!important;height:32px!important;min-height:32px!important;padding:0!important;font-size:0!important}
+  }
+  @media(max-width:440px){
+    #mainContent>nav .global-month-filter-shell{width:148px!important;min-width:148px!important;grid-template-columns:11px 18px minmax(32px,1fr) 18px!important}
+    #mainContent>nav .global-month-filter-icon{width:11px!important;height:11px!important}
+    #mainContent>nav .global-month-nav{flex-basis:18px!important;width:18px!important;height:22px!important;min-height:22px!important}
+    #mainContent>nav .global-month-filter-shell input{font-size:.5rem!important}
+  }
+</style>
+
+
+<style id="brand-filter-logout-responsive-final">
+  /* هوية سينمائية موحّدة لفلتر الشهور وزر الخروج */
+  #mainContent>nav .global-month-filter-shell{
+    border:1px solid rgba(225,29,72,.28)!important;
+    background:linear-gradient(135deg,rgba(225,29,72,.12),rgba(59,130,246,.1) 55%,rgba(15,23,42,.72))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.16)!important;
+  }
+  #mainContent>nav .global-month-filter-icon{color:#fb7185!important;filter:drop-shadow(0 0 7px rgba(251,113,133,.35))}
+  #mainContent>nav .global-month-nav{
+    border-color:rgba(251,113,133,.28)!important;background:rgba(225,29,72,.13)!important;color:#fecdd3!important;
+  }
+  #mainContent>nav .global-month-nav:hover{background:#e11d48!important;color:#fff!important;border-color:#fb7185!important}
+  #mainContent>nav .global-month-filter-shell input{
+    border-color:rgba(147,197,253,.24)!important;background:rgba(2,6,23,.62)!important;color:#f8fafc!important;
+  }
+  #mainContent>nav .global-month-current{
+    border-color:rgba(52,211,153,.32)!important;background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(6,95,70,.2))!important;color:#a7f3d0!important;
+  }
+  #mainContent>nav .global-month-all{
+    border-color:rgba(147,197,253,.22)!important;background:rgba(59,130,246,.12)!important;color:#bfdbfe!important;
+  }
+  #mainContent>nav .global-month-current:hover,#mainContent>nav .global-month-all:hover{filter:brightness(1.18);transform:translateY(-1px)}
+  #mainContent>nav>div:nth-child(3)>button:last-child{
+    border:1px solid rgba(251,113,133,.32)!important;
+    background:linear-gradient(135deg,rgba(225,29,72,.16),rgba(127,29,29,.22))!important;
+    color:#fecdd3!important;box-shadow:0 7px 18px rgba(225,29,72,.1)!important;
+  }
+  #mainContent>nav>div:nth-child(3)>button:last-child:hover{background:linear-gradient(135deg,rgba(225,29,72,.3),rgba(159,18,57,.32))!important;color:#fff!important;border-color:#fb7185!important;transform:translateY(-1px)}
+
+  /* عند ضغط المتصفح: الأدوات في صف والقائمة تنتقل تحته بدل تداخلها */
+  @media(max-width:900px){
+    #mainContent>nav{
+      height:auto!important;min-height:64px!important;flex-wrap:wrap!important;align-content:center!important;
+      row-gap:.35rem!important;padding-block:.5rem!important;overflow:visible!important;
+    }
+    #mainContent>nav>div:first-child{order:1!important;flex:0 0 auto!important}
+    #mainContent>nav>div:nth-child(3){order:2!important;flex:1 1 auto!important;justify-content:flex-end!important;min-width:0!important}
+    #mainContent>nav>div:nth-child(2){
+      order:3!important;flex:0 0 100%!important;width:100%!important;max-width:100%!important;
+      height:42px!important;min-height:42px!important;padding:.05rem 0!important;justify-content:flex-start!important;
+      border-top:1px solid rgba(148,163,184,.1);border-bottom:1px solid rgba(148,163,184,.1);
+    }
+    #mainContent>nav>div:nth-child(2) button{height:36px!important;min-height:36px!important;max-height:36px!important}
+  }
+  @media(max-width:600px){
+    #mainContent>nav{padding:.4rem!important;row-gap:.28rem!important}
+    #mainContent>nav>div:first-child{width:24px!important;min-width:24px!important}
+    #mainContent>nav>div:nth-child(3){flex:1 1 calc(100% - 30px)!important}
+    #mainContent>nav>div:nth-child(2){height:40px!important;min-height:40px!important}
+    #mainContent>nav .global-month-filter-shell{width:calc(100% - 36px)!important;min-width:0!important;max-width:230px!important}
+    #mainContent>nav>div:nth-child(3)>button:last-child{width:30px!important;min-width:30px!important;height:32px!important;min-height:32px!important;padding:0!important;font-size:0!important}
+  }
+</style>
+
+<style id="month-filter-stretch-previous-layout">
+  /* العودة للتنسيق السابق مع تمديد فلتر الشهور داخل مساحة الأدوات */
+  #mainContent>nav>div:nth-child(3){
+    flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:.55rem!important;
+  }
+  #mainContent>nav .global-month-filter-shell{
+    flex:1 1 auto!important;width:auto!important;min-width:250px!important;max-width:none!important;
+  }
+  #mainContent>nav>div:nth-child(3)>button:last-child{flex:0 0 auto!important}
+  @media(max-width:1100px){
+    #mainContent>nav .global-month-filter-shell{min-width:220px!important}
+  }
+  @media(max-width:900px){
+    #mainContent>nav>div:nth-child(3){flex:1 1 auto!important;width:auto!important;min-width:0!important}
+    #mainContent>nav .global-month-filter-shell{flex:1 1 auto!important;min-width:0!important;width:auto!important}
+  }
+  @media(max-width:600px){
+    #mainContent>nav>div:nth-child(3){width:100%!important;flex-basis:100%!important;justify-content:stretch!important}
+    #mainContent>nav .global-month-filter-shell{width:100%!important;min-width:0!important;max-width:none!important}
+  }
+</style>
+
+
+<style id="month-filter-only-stretch-fix">
+  /* لا يتمدد زر إخفاء المبالغ؛ التمدد مخصص لفلتر الشهور فقط */
+  #mainContent>nav>div:nth-child(3)>.financial-visibility-toggle{
+    flex:0 0 auto!important;width:max-content!important;min-width:max-content!important;max-width:max-content!important;
+    padding-inline:.75rem!important;white-space:nowrap!important;
+  }
+  #mainContent>nav>div:nth-child(3)>.global-month-filter-shell{
+    flex:1 1 420px!important;width:auto!important;min-width:0!important;max-width:none!important;
+  }
+  @media(max-width:900px){
+    #mainContent>nav>div:nth-child(3)>.global-month-filter-shell{flex:1 1 auto!important;min-width:0!important}
+    #mainContent>nav>div:nth-child(3)>.financial-visibility-toggle{flex:0 0 auto!important;width:max-content!important;min-width:max-content!important}
+  }
+  @media(max-width:600px){
+    #mainContent>nav>div:nth-child(3)>.global-month-filter-shell{flex:1 1 100%!important;width:100%!important}
+    #mainContent>nav>div:nth-child(3)>.financial-visibility-toggle{flex:0 0 auto!important}
+  }
+</style>
+
 </body>
 </html>
-
-<style></style>
-<script></script>
