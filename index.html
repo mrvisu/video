@@ -1075,11 +1075,12 @@
                             <h3 class="text-2xl font-bold text-indigo-400" id="trackPhotogEquipmentRental">0 ج.م</h3>
                         </div>
 
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-                            <div onclick="window.showPhotogStatLog('earnings')" class="cursor-pointer hover:bg-blue-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-blue-500/10 p-3 rounded-xl border border-blue-500/20 text-center"><p class="text-[9px] text-blue-200/70 mb-1">أجور اليومية (الشهر)</p><h3 class="text-sm font-bold text-blue-400" id="trackPhotogEarnings">0 ج.م</h3></div>
-                            <div onclick="window.showPhotogStatLog('withdrawals')" class="cursor-pointer hover:bg-red-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-red-500/10 p-3 rounded-xl border border-red-500/20 text-center"><p class="text-[9px] text-red-200/70 mb-1">إجمالي المسحوبات والسلف (بالسالب)</p><h3 class="text-sm font-bold text-red-400" id="trackPhotogTotalWithdrawals">−0 ج.م</h3></div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 mb-6">
+                            <div onclick="window.showPhotogStatLog('earnings')" class="cursor-pointer hover:bg-blue-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-blue-500/10 p-3 rounded-xl border border-blue-500/20 text-center"><p class="text-[9px] text-blue-200/70 mb-1">إجمالي اليوميات (الشهر)</p><h3 class="text-sm font-bold text-blue-400" id="trackPhotogEarnings">0 ج.م</h3><p class="text-[9px] text-blue-100/60 mt-1" id="trackPhotogEarningsDays">0 يوم عمل</p></div>
+                            <div onclick="window.showPhotogStatLog('withdrawals')" class="cursor-pointer hover:bg-red-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-red-500/10 p-3 rounded-xl border border-red-500/20 text-center"><p class="text-[9px] text-red-200/70 mb-1">المسحوبات والسلف المخصومة</p><h3 class="text-sm font-bold text-red-400" id="trackPhotogTotalWithdrawals">−0 ج.م</h3></div>
+                            <div onclick="window.showPhotogStatLog('jobs')" class="cursor-pointer hover:bg-zinc-800/80 transition hover:-translate-y-1 hover:shadow-lg bg-zinc-800/50 p-3 rounded-xl border border-white/10 text-center" title="أيام العمل الفعلية في الشهر المحدد"><p class="text-[9px] text-zinc-400 mb-1">إجمالي أيام العمل</p><h3 class="text-sm font-bold text-white" id="trackPhotogTotalDays">0 يوم</h3></div>
+                            <div onclick="window.showPhotogStatLog('settled')" class="cursor-pointer hover:bg-emerald-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/20 text-center"><p class="text-[9px] text-emerald-200/70 mb-1">أيام قبض الأجر</p><h3 class="text-sm font-bold text-emerald-300" id="trackPhotogPaidDays">0 يوم</h3><p class="text-[9px] text-emerald-100/60 mt-1" id="trackPhotogPaidAmount">0 ج.م مدفوع</p></div>
                             <div onclick="window.showPhotogStatLog('bonuses')" class="cursor-pointer hover:bg-purple-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-purple-500/10 p-3 rounded-xl border border-purple-500/20 text-center"><p class="text-[9px] text-purple-200/70 mb-1">مكافآت (الشهر)</p><h3 class="text-sm font-bold text-purple-400" id="trackPhotogTotalBonuses">0 ج.م</h3></div>
-                            <div onclick="window.showPhotogStatLog('jobs')" class="cursor-pointer hover:bg-zinc-800/80 transition hover:-translate-y-1 hover:shadow-lg bg-zinc-800/50 p-3 rounded-xl border border-white/10 text-center" title="أيام عمل تمت إضافتها في الشهر المحدد"><p class="text-[9px] text-zinc-400 mb-1">أماكن/أيام (الشهر)</p><h3 class="text-sm font-bold text-white" id="trackPhotogJobs">0</h3></div>
                         </div>
                         
                         <div onclick="window.showPhotogStatLog('unsettled')" class="cursor-pointer hover:bg-yellow-500/20 transition hover:-translate-y-1 hover:shadow-lg bg-yellow-500/10 p-3 rounded-xl border border-yellow-500/20 text-center mb-6">
@@ -1175,7 +1176,7 @@
                 <div class="grid grid-cols-1 gap-6 mb-2">
                     <div class="glass p-4 sm:p-5">
                         <div class="dashboard-calendar-toolbar"><h3 class="font-bold flex items-center gap-2 text-sm"><i data-lucide="calendar" class="cinema-red w-4 h-4"></i> التقويم الشهري</h3>
-                            <div class="dashboard-month-controls"><button type="button" onclick="window.changeMonth(-1)" class="dashboard-month-nav" aria-label="الشهر السابق" title="الشهر السابق"><i data-lucide="chevron-right" class="w-4 h-4"></i></button><span id="currentMonthYear" class="dashboard-month-title" aria-live="polite"></span><button type="button" onclick="window.changeMonth(1)" class="dashboard-month-nav" aria-label="الشهر التالي" title="الشهر التالي"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button type="button" onclick="window.goToCurrentMonth?.()" class="dashboard-month-today" title="الانتقال إلى الشهر الحالي">اليوم</button></div><div class="monthly-calendar-actions" role="group" aria-label="إجراءات التقويم"><button type="button" class="monthly-calendar-action monthly-calendar-action-income" onclick="window.showTab('inventory');window.toggleDailyEntryForm(true)" title="تسجيل دخل أو يومية"><i data-lucide="trending-up"></i><span>تسجيل الدخل</span></button><button type="button" class="monthly-calendar-action monthly-calendar-action-booking" onclick="window.showTab('bookings');window.toggleBookingForm(true)" title="إضافة حجز جديد"><i data-lucide="calendar-plus"></i><span>حجز جديد</span></button></div>
+                            <div class="dashboard-month-controls"><button type="button" onclick="window.changeMonth(-1)" class="dashboard-month-nav" aria-label="الشهر السابق" title="الشهر السابق"><i data-lucide="chevron-right" class="w-4 h-4"></i></button><span id="currentMonthYear" class="dashboard-month-title" aria-live="polite"></span><button type="button" onclick="window.changeMonth(1)" class="dashboard-month-nav" aria-label="الشهر التالي" title="الشهر التالي"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button type="button" onclick="window.goToCurrentMonth?.()" class="dashboard-month-today" title="الانتقال إلى الشهر الحالي">اليوم</button></div><div class="monthly-calendar-actions" role="group" aria-label="إجراءات التقويم"><button type="button" class="monthly-calendar-action monthly-calendar-action-income" onclick="window.showTab('inventory');window.toggleDailyEntryForm(true)" title="تسجيل دخل أو يومية"><i data-lucide="trending-up"></i><span>تسجيل الدخل</span></button><button type="button" class="monthly-calendar-action monthly-calendar-action-booking" onclick="window.showTab('bookings');window.toggleBookingForm(true)" title="إضافة حجز جديد"><i data-lucide="calendar-plus"></i><span>حجز جديد</span></button><button type="button" class="monthly-calendar-action monthly-calendar-action-expense" onclick="window.openStudioExpensePicker()" title="تسجيل مصروف"><i data-lucide="wallet-cards"></i><span>مصروفات</span></button></div>
                         </div>
                         <div class="dashboard-weekdays grid grid-cols-7 gap-1 text-center text-[9px] text-zinc-500 mb-1"><div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div><div>سبت</div></div>
                         <div id="dashboardCalendar" class="grid grid-cols-7 gap-1 text-xs font-bold" aria-label="أيام الشهر"></div>
@@ -1616,7 +1617,7 @@
                 if (type === 'all' ? !String(b.date || '').startsWith(logMonthKey) : !window.isCurrentMonth(b.date)) return;
                 if (b.status === 'completed' && b.photographers?.some(px => px.name === pName)) {
                     let pObj = b.photographers.find(px => px.name === pName);
-                    if (type === 'all' || type === 'earnings' || type === 'jobs' || type === 'net') addJob(b.date, `حجز: ${b.name}`, pObj.fee, pObj.isSettled, b.id);
+                    if (type === 'all' || type === 'earnings' || type === 'jobs' || type === 'net' || (type === 'settled' && pObj.isSettled)) addJob(b.date, `حجز: ${b.name}`, pObj.fee, pObj.isSettled, b.id);
                     if (type === 'unsettled' && !pObj.isSettled) addJob(b.date, `حجز: ${b.name}`, pObj.fee, false, b.id);
                 }
             });
@@ -1631,9 +1632,12 @@
                         if (type === 'all' || type === 'withdrawals' || type === 'net') addWithdrawal(dDate, d.isAdvance || pObj.isAdvance ? `سلفة نقدية` : `سحب من المستحق`, Math.abs(pObj.totalFee), d.id);
                     } else if (d.type === 'bonus') {
                         if (type === 'all' || type === 'bonuses' || type === 'net') addBonus(dDate, `مكافأة: ${d.note || 'عامة'}`, pObj.totalFee, d.id);
+                    } else if (d.type === 'manual-adjustment') {
+                        if (type === 'all' || type === 'earnings' || type === 'jobs' || type === 'net') addJob(dDate, `تعديل مستحق يدوي: ${d.note||''}`, pObj.totalFee, false, d.id);
+                        if (type === 'unsettled' && Number(pObj.totalFee||0)>0) addJob(dDate, `تعديل مستحق يدوي: ${d.note||''}`, pObj.totalFee, false, d.id);
                     } else if (d.type === 'entry' || !d.type) {
                         let loc = d.hall ? ` - قاعة: ${d.hall}` : '';
-                        if (type === 'all' || type === 'earnings' || type === 'jobs' || type === 'net') addJob(dDate, `عمل: ${d.note}${loc}`, pObj.totalFee, pObj.isSettled, d.id);
+                        if (type === 'all' || type === 'earnings' || type === 'jobs' || type === 'net' || (type === 'settled' && (pObj.isSettled || pObj.isPaidImmediately))) addJob(dDate, `عمل: ${d.note}${loc}`, pObj.totalFee, (pObj.isSettled || pObj.isPaidImmediately), d.id);
                         if (type === 'unsettled' && !pObj.isSettled && !pObj.isPaidImmediately) addJob(dDate, `عمل: ${d.note}${loc}`, pObj.totalFee, false, d.id);
                         
                         if (pObj.isPaidImmediately && (type === 'all' || type === 'withdrawals' || type === 'net')) {
@@ -1690,6 +1694,7 @@
             if (type === 'bonuses') title = 'سجل المكافآت';
             if (type === 'jobs') title = 'سجل أماكن وأيام العمل';
             if (type === 'unsettled') title = 'سجل الأعمال المستحقة الدفع';
+            if (type === 'settled') title = 'سجل أيام قبض الأجر';
             if (type === 'equipment') title = 'سجل إيجار المعدات';
             if (type === 'unsettled') title = 'سجل الأعمال والمعدات المستحقة الدفع';
 
@@ -1846,16 +1851,16 @@
             (state.bookings || []).forEach(b => { if (!window.isCurrentMonth(b.date)) return; income += b.status === 'completed' ? (b.total || 0) : (b.deposit || 0); if (b.status === 'completed') earnedWages += (b.photographers || []).reduce((sum,p)=>sum+(p.fee||0),0); });
             (state.dailyEntries || []).forEach(d => {
                 if (!window.isCurrentMonth(d.date || d.id)) return;
-                income += d.income || 0;
+                if (!/^باقي حساب حجز\s*:/.test(String(d.note||''))) income += d.income || 0;
                 if (d.type === 'expense') operatingCosts += d.totalExpenses || 0;
                 if (d.type === 'bonus') bonuses += d.totalExpenses || 0;
-                if (d.type === 'entry') {
+                if (d.type === 'entry' || d.type === 'manual-adjustment') {
                     operatingCosts += d.gear?.amount || 0;
                     earnedWages += (d.photographers || []).reduce((sum,p)=>sum+(p.totalFee||0),0);
                 }
             });
             const actualNet = income - operatingCosts - earnedWages - bonuses;
-            document.querySelectorAll('.net-profit-display').forEach(e => e.innerText = income + " ج.م");
+            document.querySelectorAll('.net-profit-display').forEach(e => e.innerText = actualNet + " ج.م");
             document.querySelectorAll('.actual-net-profit-display').forEach(e => { e.innerText = actualNet + " ج.م"; e.classList.toggle('text-red-400', actualNet < 0); e.classList.toggle('text-emerald-400', actualNet >= 0); });
         };
 
@@ -2030,7 +2035,7 @@
             }); 
             (state.dailyEntries || []).forEach(d => { 
                 if(!window.isCurrentMonth(d.date || d.id)) return;
-                r += (d.income || 0); 
+                if (!/^باقي حساب حجز\s*:/.test(String(d.note||''))) r += (d.income || 0); 
                 if (d.type === 'withdrawal' || d.type === 'bonus') {
                     pw += (d.totalExpenses || 0);
                 } else if (d.type === 'expense') {
@@ -2053,6 +2058,10 @@
             if(sE) sE.innerText = (e + pw) + " ج.م"; 
             if(sPW) sPW.innerText = totalPending + " ج.م";
             if(sP) sP.innerText = (r - e - pw - totalPending) + " ج.م";
+            [[sR, r], [sE, e + pw], [sPW, totalPending], [sP, r - e - pw - totalPending]].forEach(([value, amount]) => {
+                const card = value?.closest('.glass');
+                if (card) card.classList.toggle('hidden', Math.abs(Number(amount) || 0) < 0.005);
+            });
 
             // إضافة قسم المواعيد القادمة في الرئيسية
             const todayStr = new Date().toISOString().split('T')[0];
@@ -2189,6 +2198,8 @@
                 const isSelEntry = cE_Entry && cE_Entry.photographers?.some(x => x.name === p.name) ? 'checked' : '';
                 const feeValEntry = (cE_Entry && cE_Entry.photographers?.find(x=>x.name === p.name)) ? cE_Entry.photographers.find(x=>x.name === p.name).totalFee : p.fee;
 
+                const hasFinancialActivity = (state.dailyEntries || []).some(d => window.isCurrentMonth(d.date || d.id) && d.photographers?.some(x => x.name === p.name) && ['withdrawal','bonus','entry','manual-adjustment'].includes(d.type));
+                const hasAccountActivity = cC > 0 || uC > 0 || currentMonthEquipmentRental !== 0 || currentMonthPendingEquipment !== 0 || hasFinancialActivity;
                 const cB = `<span class="flex gap-1 mt-1"><span class="bg-blue-500/20 text-blue-400 px-1.5 py-0.5 rounded text-[9px] font-bold" title="أيام عمل غير مصفاة">أيام مستحقة: ${unsettledDaysSet.size}</span><span class="bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded text-[9px] font-bold" title="أعمال الشهر الحالي">مهام (الشهر): ${cC}</span><span class="bg-yellow-500/20 text-yellow-400 px-1.5 py-0.5 rounded text-[9px] font-bold">قادم: ${uC}</span></span>`;
                 const oB = p.isOnline ? `<span class="relative flex h-2 w-2 mr-1"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span><span class="text-[9px] text-emerald-400 mr-1">متصل</span>` : `<span class="h-2 w-2 rounded-full bg-zinc-600 mr-1"></span><span class="text-[9px] text-zinc-500 mr-1">غير متصل</span>`;
 
@@ -2200,10 +2211,10 @@
                 
                 if(mL) mL.innerHTML += `<div class="flex flex-col gap-2 bg-black/30 p-3 rounded-lg border border-white/5 mb-2"><div class="flex gap-2 items-center"><input type="text" value="${p.name}" onchange="state.photographers[${i}].name=this.value;window.saveState();window.renderPhotographers();" class="flex-grow p-2 text-xs font-bold bg-white/5 border border-white/10 focus:border-blue-500 rounded-lg outline-none transition"><input type="number" value="${p.fee}" onchange="state.photographers[${i}].fee=parseFloat(this.value);window.saveState();window.renderPhotographers();" class="w-20 p-2 text-xs text-center font-bold bg-white/5 border border-white/10 focus:border-blue-500 rounded-lg outline-none transition" placeholder="الأجر"><button onclick="window.deletePhotographer(${i})" class="text-red-400 hover:text-white bg-red-500/10 hover:bg-red-500 transition p-2 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div><div class="flex gap-2 items-center"><input type="tel" value="${p.phone || ''}" dir="ltr" placeholder="رقم واتساب المصور" onchange="state.photographers[${i}].phone=this.value.trim();window.saveState();window.renderPhotographers();" class="flex-grow p-2 text-xs bg-white/5 border border-white/10 focus:border-green-500 rounded-lg outline-none transition"><button onclick="event.stopPropagation();window.sendPhotogWhatsApp('${p.name.replace(/'/g, "\\'")}')" class="bg-green-500/10 text-green-400 hover:bg-green-500 hover:text-white border border-green-500/30 p-2 rounded-lg transition" title="إرسال تفاصيل للمصور عبر واتساب"><i data-lucide="message-circle" class="w-4 h-4"></i></button></div></div>`;
                 
-                rH += `<div onclick="window.showPhotogDetails('${p.name}')" class="cursor-pointer glass p-4 rounded-xl border-r-4 border-blue-500 hover:bg-white/5 transition flex items-center justify-between"><div><div class="flex items-center gap-2 mb-1"><h5 class="font-bold text-white text-sm">${p.name}</h5><span class="text-[9px] px-2 py-0.5 rounded-full ${p.isAvailable===false?'bg-red-500/10 text-red-300':'bg-emerald-500/10 text-emerald-300'}">${p.isAvailable===false?'غير متاح':'متاح للعمل'}</span><div class="flex items-center mr-2">${oB}</div><button onclick="event.stopPropagation(); window.copyPhotogLink('${p.name}')" class="text-zinc-500 hover:text-blue-400 transition mr-2" title="نسخ رابط لوحة المصور"><i data-lucide="link" class="w-3 h-3"></i></button><button onclick="event.stopPropagation(); window.sendPhotogWhatsApp('${p.name.replace(/'/g, "\\'")}')" class="text-green-400 hover:text-white transition mr-1" title="إرسال تفاصيل عبر واتساب"><i data-lucide="message-circle" class="w-4 h-4"></i></button></div><div class="flex gap-2 mt-2 mb-1.5"><span class="text-[10px] text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-lg font-bold" title="أيام مستحقة غير مصفاة">أيام مستحقة: ${unsettledDaysSet.size}</span><span class="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-lg font-bold">مهام (الشهر): ${cC}</span><span class="text-[10px] text-yellow-400 bg-yellow-500/10 border border-yellow-500/20 px-2 py-0.5 rounded-lg font-bold">قادم: ${uC}</span></div></div><div class="flex flex-col items-end gap-2"><div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-center w-full"><span class="text-[9px] text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-1 rounded-lg">إجمالي يوميات المصور: ${currentMonthAllWages} ج.م</span><span class="text-[9px] text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2 py-1 rounded-lg">إيجار المعدات: ${currentMonthEquipmentRental} ج.م</span><span class="text-[9px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-lg font-bold">الإجمالي المستحق: ${currentMonthPendingFee + currentMonthPendingEquipment} ج.م</span></div><button onclick="event.stopPropagation();window.showPhotogDetails('${p.name.replace(/'/g, "\'")}')" class="text-[10px] text-blue-300 hover:text-white underline">فتح كشف الحساب</button><div class="flex flex-wrap gap-2 mt-2 justify-end">${p.deviceLockToken ? `<button onclick="event.stopPropagation(); window.unlockPhotogDevice(${i})" class="text-[9px] bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500 hover:text-white px-2 py-1 rounded transition border border-yellow-500/30"><i data-lucide="unlock" class="w-3 h-3 inline"></i> إعادة فتح</button>` : `<span class="text-[9px] text-zinc-500 bg-black/30 px-2 py-1 rounded border border-white/5"><i data-lucide="unlock" class="w-3 h-3 inline"></i> متاح للربط</span>`}${p.token ? `<button onclick="event.stopPropagation(); window.resetPhotogDevice(${i})" class="text-[9px] bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white px-2 py-1 rounded transition border border-red-500/30"><i data-lucide="refresh-cw" class="w-3 h-3 inline"></i> إبطال الرابط</button>` : ''}</div></div></div>`;
+                if (hasAccountActivity) rH += `<div onclick="window.showPhotogDetails('${p.name}')" class="cursor-pointer glass p-4 rounded-xl border-r-4 border-blue-500 hover:bg-white/5 transition flex items-center justify-between"><div><div class="flex items-center gap-2 mb-1"><h5 class="font-bold text-white text-sm">${p.name}</h5><span class="text-[9px] px-2 py-0.5 rounded-full ${p.isAvailable===false?'bg-red-500/10 text-red-300':'bg-emerald-500/10 text-emerald-300'}">${p.isAvailable===false?'غير متاح':'متاح للعمل'}</span><div class="flex items-center mr-2">${oB}</div><button onclick="event.stopPropagation(); window.copyPhotogLink('${p.name}')" class="text-zinc-500 hover:text-blue-400 transition mr-2" title="نسخ رابط لوحة المصور"><i data-lucide="link" class="w-3 h-3"></i></button><button onclick="event.stopPropagation(); window.sendPhotogWhatsApp('${p.name.replace(/'/g, "\\'")}')" class="text-green-400 hover:text-white transition mr-1" title="إرسال تفاصيل عبر واتساب"><i data-lucide="message-circle" class="w-4 h-4"></i></button></div><div class="flex gap-2 mt-2 mb-1.5">${unsettledDaysSet.size?`<span class="text-[10px] text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-lg font-bold" title="أيام مستحقة غير مصفاة">أيام مستحقة: ${unsettledDaysSet.size}</span>`:''}${cC?`<span class="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-lg font-bold">مهام (الشهر): ${cC}</span>`:''}${uC?`<span class="text-[10px] text-yellow-400 bg-yellow-500/10 border border-yellow-500/20 px-2 py-0.5 rounded-lg font-bold">قادم: ${uC}</span>`:''}</div></div><div class="flex flex-col items-end gap-2"><div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-center w-full">${currentMonthAllWages?`<span class="text-[9px] text-blue-300 bg-blue-500/10 border border-blue-500/20 px-2 py-1 rounded-lg">إجمالي يوميات المصور: ${currentMonthAllWages} ج.م</span>`:''}${currentMonthEquipmentRental?`<span class="text-[9px] text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2 py-1 rounded-lg">إيجار المعدات: ${currentMonthEquipmentRental} ج.م</span>`:''}${currentMonthPendingFee+currentMonthPendingEquipment?`<span class="text-[9px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-lg font-bold">الإجمالي المستحق: ${currentMonthPendingFee + currentMonthPendingEquipment} ج.م</span>`:''}</div><button onclick="event.stopPropagation();window.showPhotogDetails('${p.name.replace(/'/g, "\'")}')" class="text-[10px] text-blue-300 hover:text-white underline">فتح كشف الحساب</button><div class="flex flex-wrap gap-2 mt-2 justify-end">${p.deviceLockToken ? `<button onclick="event.stopPropagation(); window.unlockPhotogDevice(${i})" class="text-[9px] bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500 hover:text-white px-2 py-1 rounded transition border border-yellow-500/30"><i data-lucide="unlock" class="w-3 h-3 inline"></i> إعادة فتح</button>` : `<span class="text-[9px] text-zinc-500 bg-black/30 px-2 py-1 rounded border border-white/5"><i data-lucide="unlock" class="w-3 h-3 inline"></i> متاح للربط</span>`}${p.token ? `<button onclick="event.stopPropagation(); window.resetPhotogDevice(${i})" class="text-[9px] bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white px-2 py-1 rounded transition border border-red-500/30"><i data-lucide="refresh-cw" class="w-3 h-3 inline"></i> إبطال الرابط</button>` : ''}</div></div></div>`;
             });
             
-            if(rL) { rL.innerHTML = rH; const rW = el('reportTotalWages'); if(rW) rW.innerText = tW + " ج.م"; }
+            if(rL) { rL.innerHTML = rH || '<p class="col-span-full text-center text-zinc-500 py-6">لا توجد حسابات مصورين بها حركة أو مستحقات في هذا الشهر.</p>'; const rW = el('reportTotalWages'); if(rW) rW.innerText = tW + " ج.م"; }
             if(window.lucide) lucide.createIcons(); window.updateFiltersUI();
         };
 
@@ -2408,19 +2419,20 @@
                 }
 
                 let fH = '';
-                if (e.type === 'withdrawal') fH = `<div class="flex flex-col items-end"><span class="bg-red-500/10 border border-red-500/30 text-red-400 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm flex items-center gap-1.5"><i data-lucide="wallet" class="w-3.5 h-3.5"></i> سحب: ${cashOut} ج.م</span></div>`;
+                if (e.type === 'withdrawal') fH = `<div class="flex flex-col items-end"><span class="bg-red-500/10 border border-red-500/30 text-red-400 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm flex items-center gap-1.5"><i data-lucide="wallet" class="w-3.5 h-3.5"></i> ${e.isAdvance || e.photographers?.[0]?.isAdvance ? 'سلفة' : 'سحب'}: ${cashOut} ج.م</span></div>`;
                 else if (e.type === 'bonus') fH = `<div class="flex flex-col items-end"><span class="bg-purple-500/10 border border-purple-500/30 text-purple-400 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm flex items-center gap-1.5"><i data-lucide="gift" class="w-3.5 h-3.5"></i> مكافأة: ${cashOut} ج.م</span></div>`;
                 else if (e.type === 'expense') fH = `<div class="flex flex-col items-end"><span class="bg-orange-500/10 border border-orange-500/30 text-orange-400 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm flex items-center gap-1.5"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> مصروف${e.hall ? ' ('+e.hall+')' : ''}: ${cashOut} ج.م</span></div>`;
+                else if (e.type === 'manual-adjustment') {const delta=Number(e.photographers?.[0]?.totalFee||0),days=Number(e.photographers?.[0]?.manualDueDays||0);fH=`<div class="flex flex-col items-end"><span class="bg-cyan-500/10 border border-cyan-400/25 text-cyan-200 px-3 py-1.5 rounded-lg text-xs font-bold">تعديل مستحق: ${delta>0?'+':''}${delta} ج.م · ${days>0?'+':''}${days} يوم</span></div>`;}
                 else fH = `<div class="flex flex-col gap-1.5 items-end"><div class="flex gap-1.5">${e.income > 0 ? `<span class="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">إيراد: +${e.income}</span>` : ''}${cashOut > 0 ? `<span class="text-[10px] text-red-400 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/20">أجور وتكاليف: -${cashOut}</span>` : ''}</div><span class="text-xs text-white font-bold bg-white/10 px-3 py-1 rounded-lg border border-white/20 mt-0.5">صافي المعاملة: ${(e.income || 0) - cashOut} ج.م</span></div>`;
 
-                let cC = eC[e.id] || 1, tBT = e.type === 'bonus' ? 'مكافأة' : (e.type === 'withdrawal' ? 'سحب نقدي' : (e.type === 'expense' ? (e.hall ? 'مصروف قاعة' : 'مصروف عام') : `يومية عمل (${cC})`));
+                let cC = eC[e.id] || 1, tBT = e.type === 'manual-adjustment' ? 'تعديل مستحق يدوي' : (e.type === 'bonus' ? 'مكافأة' : (e.type === 'withdrawal' ? (e.isAdvance || e.photographers?.[0]?.isAdvance ? 'سلفة مصور' : 'سحب مصور') : (e.type === 'expense' ? (e.expenseCategory ? (e.hall ? 'شراء / مصروف قاعة' : 'شراء / مصروف عام') : (e.hall ? 'مصروف قاعة' : 'مصروف عام')) : `يومية عمل (${cC})`)));
                 let borderCls = e.type === 'withdrawal' ? 'border-red-500' : (e.type === 'bonus' ? 'border-purple-500' : (e.type === 'expense' ? 'border-orange-500' : 'border-emerald-500'));
                 let bgCls = e.type === 'withdrawal' ? 'bg-red-500/20' : (e.type === 'bonus' ? 'bg-purple-500/20' : (e.type === 'expense' ? 'bg-orange-500/20' : 'bg-emerald-500/20'));
                 let iconName = e.type === 'bonus' ? 'gift' : (e.type === 'withdrawal' ? 'wallet' : (e.type === 'expense' ? 'shopping-cart' : 'map-pin'));
                 let iconCol = e.type === 'withdrawal' ? 'text-red-400' : (e.type === 'bonus' ? 'text-purple-400' : (e.type === 'expense' ? 'text-orange-400' : 'text-emerald-400'));
                 let labelCls = e.type === 'bonus' ? 'bg-purple-500/20 text-purple-300 border-purple-500/30' : (e.type === 'withdrawal' ? 'bg-red-500/20 text-red-300 border-red-500/30' : (e.type === 'expense' ? 'bg-orange-500/20 text-orange-300 border-orange-500/30' : 'bg-blue-500/20 text-blue-300 border-blue-500/30'));
 
-                let editBtn = e.type === 'entry' ? `<button onclick="event.stopPropagation(); window.editEntry(${e.id})" class="text-blue-400 hover:text-white bg-blue-500/10 hover:bg-blue-500 p-1.5 rounded-lg transition mr-2 flex-shrink-0"><i data-lucide="edit-2" class="w-3 h-3"></i></button>` : '';
+                let editBtn = e.type === 'entry' ? `<button onclick="event.stopPropagation(); window.editEntry(${e.id})" title="تعديل اليومية" class="text-blue-400 hover:text-white bg-blue-500/10 hover:bg-blue-500 p-1.5 rounded-lg transition mr-2 flex-shrink-0"><i data-lucide="edit-2" class="w-3 h-3"></i></button>` : (e.type === 'withdrawal' && e.photographers?.length ? `<button onclick="event.stopPropagation(); window.editPhotographerExpense(${e.id})" title="تعديل مصروف المصور" class="text-amber-300 hover:text-white bg-amber-500/10 hover:bg-amber-500 p-1.5 rounded-lg transition mr-2 flex-shrink-0"><i data-lucide="edit-2" class="w-3 h-3"></i></button>` : '');
 
                 return `<div onclick="window.showEntryDetails(${e.id})" class="glass p-4 rounded-xl border-r-4 ${borderCls} cursor-pointer hover:bg-white/5 transition hover:-translate-y-1 duration-300 flex flex-col gap-3 shadow-lg"><div class="flex justify-between items-start"><div class="flex flex-col gap-1.5"><div class="flex items-center gap-2"><div class="${bgCls} p-1.5 rounded-full"><i data-lucide="${iconName}" class="w-4 h-4 ${iconCol}"></i></div><h4 class="font-bold text-sm text-white">${e.note}</h4><span class="${labelCls} border px-2 py-0.5 rounded text-[9px] font-bold whitespace-nowrap">${tBT}</span></div><div class="flex items-center gap-1 text-[10px] text-zinc-400 w-fit"><i data-lucide="calendar" class="w-3 h-3"></i><span>${new Date(e.date||e.id).toLocaleDateString('ar-EG')}</span></div></div>${fH}</div><div class="flex justify-between items-center pt-2 border-t border-white/5"><div class="flex flex-wrap items-center gap-1.5">${e.photographers?.map(p=>`<span class="flex items-center gap-1 bg-blue-500/10 border border-blue-500/20 text-blue-200 px-1.5 py-0.5 rounded text-[9px]"><i data-lucide="${e.type === 'withdrawal' ? 'user' : 'camera'}" class="w-3 h-3 text-blue-400"></i> ${p.name} <span class="text-yellow-400 font-bold">${p.isPaidImmediately ? '(دفع فوري)' : (p.isSettled ? '(مصفى)' : 'مستحق: '+p.totalFee)}</span></span>`).join('')||''}${e.gear?`<span class="flex items-center gap-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-200 px-1.5 py-0.5 rounded text-[9px]"><i data-lucide="video" class="w-3 h-3 text-indigo-400"></i> ${e.gear.note} <span class="text-red-400 font-bold">${e.gear.assignedTo !== 'external' ? '(من '+e.gear.assignedTo+')' : ''} -${e.gear.amount}</span></span>`:''}${(!e.photographers?.length && !e.gear) ? '<span class="text-[9px] text-zinc-500">لا يوجد</span>' : ''}</div><div class="flex items-center">${editBtn}<button onclick="event.stopPropagation(); window.deleteEntry(${e.id})" class="text-red-400 hover:text-white bg-red-500/10 hover:bg-red-500 p-1.5 rounded-lg transition flex-shrink-0"><i data-lucide="trash-2" class="w-3 h-3"></i></button></div></div></div>`;
             }).join('') || '<p class="text-zinc-500 col-span-full text-center py-4 text-sm">لا توجد سجلات في الفترة المحددة</p>'; if(window.lucide) lucide.createIcons();
@@ -2438,6 +2450,7 @@
             
             (state.dailyEntries || []).forEach(e => {
                 if(!window.isCurrentMonth(e.date || e.id)) return;
+                if (/^باقي حساب حجز\s*:/.test(String(e.note||''))) return;
 
                 if (e.type === 'bonus') { 
                     totalExpenses += (e.totalExpenses || 0); 
@@ -2498,9 +2511,9 @@
             if(nL) nL.innerText = actualNetProfit + " ج.م";
             
             if(hR) {
-                hR.innerHTML = Object.keys(hS).map(n => {
+                hR.innerHTML = Object.keys(hS).filter(n => hS[n].jobs || hS[n].income || hS[n].expenses || hS[n].wages || hS[n].gear).map(n => {
                     const net = hS[n].income - hS[n].expenses;
-                    return `<div onclick="window.showHallDetails('${n}')" class="glass p-4 rounded-xl border-r-4 border-emerald-500 hover:bg-white/5 transition cursor-pointer mb-3"><div class="flex justify-between items-start mb-3"><div class="flex items-center gap-2"><div class="bg-emerald-500/20 p-2 rounded-full"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i></div><h5 class="font-bold text-white text-sm">${n}</h5></div><div class="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-[10px] font-bold border border-emerald-500/30">${hS[n].jobs} سجلات</div></div><div class="flex justify-between items-center pt-2 border-t border-white/5"><div class="flex flex-col"><span class="text-[10px] text-zinc-400">إيراد: <span class="text-emerald-400">${hS[n].income}</span></span><span class="text-[10px] text-blue-300">أجور مصورين: <span>${hS[n].wages}</span></span><span class="text-[10px] text-indigo-300">إيجار معدات: <span>${hS[n].gear}</span></span></div><div class="text-left"><span class="text-xs text-zinc-300 block">صاف الربح:</span><span class="font-bold text-sm ${net>=0?'text-emerald-400':'text-red-400'}">${net} ج.م</span></div></div></div>`;
+                    return `<div onclick="window.showHallDetails('${n}')" class="glass p-4 rounded-xl border-r-4 border-emerald-500 hover:bg-white/5 transition cursor-pointer mb-3"><div class="flex justify-between items-start mb-3"><div class="flex items-center gap-2"><div class="bg-emerald-500/20 p-2 rounded-full"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i></div><h5 class="font-bold text-white text-sm">${n}</h5></div><div class="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-[10px] font-bold border border-emerald-500/30">${hS[n].jobs} سجلات</div></div><div class="flex justify-between items-center pt-2 border-t border-white/5"><div class="flex flex-col">${hS[n].income?`<span class="text-[10px] text-zinc-400">إيراد: <span class="text-emerald-400">${hS[n].income}</span></span>`:''}${hS[n].wages?`<span class="text-[10px] text-blue-300">أجور مصورين: <span>${hS[n].wages}</span></span>`:''}${hS[n].gear?`<span class="text-[10px] text-indigo-300">إيجار معدات: <span>${hS[n].gear}</span></span>`:''}</div><div class="text-left"><span class="text-xs text-zinc-300 block">صاف الربح:</span><span class="font-bold text-sm ${net>=0?'text-emerald-400':'text-red-400'}">${net} ج.م</span></div></div></div>`;
                 }).join('') || '<p class="text-center text-zinc-500 py-4 text-sm">لا توجد بيانات متاحة لعرضها في هذا الشهر.</p>';
             }
             if(window.lucide) lucide.createIcons();
@@ -2777,9 +2790,11 @@
 
         window.showPhotogDetails = function(name) {
             if (!el('photographerTrackingView').classList.contains('hidden') && window.currentTrackingPhotog !== name) return window.showToast("لا يمكن عرض تفاصيل مصور آخر لضمان الخصوصية", "error");
-            let tE = 0, tGear = 0, jC = 0, uC = 0, tB = 0, tW = 0, items = [];
+            const canManagePhotogAccount=el('photographerTrackingView').classList.contains('hidden');
+            let tE = 0, tGear = 0, jC = 0, uC = 0, tB = 0, tW = 0, manualDueDays=0, paidDayAmount=0, items = [];
             let uniqueDaysSet = new Set();
             let unsettledDaysSet = new Set();
+            let settledDaysSet = new Set();
             let hallsStats = {};
             
             (state.bookings || []).forEach(b => { 
@@ -2790,7 +2805,8 @@
                         const fee = pObj.fee || 0; 
                         tE += fee; 
                         uniqueDaysSet.add(b.date);
-                        if (!pObj.isSettled) unsettledDaysSet.add(b.date);
+                        if (pObj.isSettled) { settledDaysSet.add(b.date); paidDayAmount += fee; }
+                        else unsettledDaysSet.add(b.date);
 
                         let hName = 'حجوزات الاستوديو';
                         if(!hallsStats[hName]) hallsStats[hName] = { days: new Set(), fee: 0 };
@@ -2816,7 +2832,10 @@
                     const fee = feeObj.totalFee || 0;
                     const dDate = d.date || new Date(d.id).toISOString().split('T')[0];
 
-                    if (d.type === 'withdrawal') {
+                    if (d.type === 'manual-adjustment') {
+                        tE += fee;manualDueDays += Number(feeObj.manualDueDays||0);
+                        items.push({date:dDate,text:d.note||'تعديل مستحق يدوي',val:fee,type:'adjustment',id:d.id,manualDueDays:Number(feeObj.manualDueDays||0)});
+                    } else if (d.type === 'withdrawal') {
                         tW += Math.abs(fee);
                         items.push({ date: d.date || d.id, text: d.isAdvance || feeObj.isAdvance ? `سلفة نقدية` : `سحب من المستحق`, val: Math.abs(fee), type: 'withdrawal', id: d.id });
                     } else if (d.type === 'bonus') {
@@ -2826,7 +2845,8 @@
                     } else { 
                         tE += fee;
                         uniqueDaysSet.add(dDate);
-                        if (!feeObj.isSettled && !feeObj.isPaidImmediately) unsettledDaysSet.add(dDate);
+                        if (feeObj.isSettled || feeObj.isPaidImmediately) { settledDaysSet.add(dDate); paidDayAmount += fee; }
+                        else unsettledDaysSet.add(dDate);
 
                         let hName = d.hall || d.note || 'عام';
                         if(!hallsStats[hName]) hallsStats[hName] = { days: new Set(), fee: 0 };
@@ -2863,14 +2883,15 @@
             if(Object.keys(hallsStats).length === 0) hallsHtml = '';
 
             items.sort((a,b) => new Date(b.date) - new Date(a.date)); let nB = tE + tGear - tW, tD = jC + uC;
-            let sH = `<div class="glass p-5 rounded-xl mb-6 border border-blue-500/20 shadow-lg"><div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5 text-center"><div class="bg-blue-500/10 p-3 rounded-lg border border-blue-500/20"><p class="text-[10px] text-blue-300 mb-1" title="أيام عمل فريدة">أيام العمل</p><p class="font-bold text-blue-400 text-lg">${jC}</p><p class="text-[8px] text-blue-300/70 mt-1 font-bold">${jC} فعلي | ${uC} قادم</p></div><div class="bg-emerald-500/10 p-3 rounded-lg border border-emerald-500/20"><p class="text-[10px] text-emerald-300 mb-1">أجور اليومية</p><p class="font-bold text-emerald-400 text-lg">${tE}</p></div><div class="bg-indigo-500/10 p-3 rounded-lg border border-indigo-500/20"><p class="text-[10px] text-indigo-300 mb-1">إيجار المعدات</p><p class="font-bold text-indigo-400 text-lg">${tGear}</p></div><div class="bg-purple-500/10 p-3 rounded-lg border border-purple-500/20"><p class="text-[10px] text-purple-300 mb-1">المكافآت</p><p class="font-bold text-purple-400 text-lg">${tB}</p></div><div class="bg-red-500/10 p-3 rounded-lg border border-red-500/20"><p class="text-[10px] text-red-300 mb-1">المسحوبات</p><p class="font-bold text-red-400 text-lg">${tW}</p></div></div><div class="bg-black/30 p-3.5 rounded-lg border border-white/10 flex justify-between items-center"><span class="text-sm font-bold text-zinc-300">الرصيد المتاح (بعد السحب):</span><span class="text-xl font-bold ${nB>=0?'text-emerald-400':'text-red-400'}">${nB} ج.م</span></div>${hallsHtml}</div><h4 class="font-bold text-white text-sm mb-3 border-b border-white/10 pb-2">سجل الحركات:</h4>`;
+            let sH = `<div class="glass p-5 rounded-xl mb-6 border border-blue-500/20 shadow-lg"><div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 mb-5 text-center"><div style="${jC ? '' : 'display:none'}" class="bg-blue-500/10 p-3 rounded-lg border border-blue-500/20"><p class="text-[10px] text-blue-300 mb-1" title="يشمل الأيام المصححة يدويًا">أيام العمل / المستحق</p><p class="font-bold text-blue-400 text-lg">${jC}</p><p class="text-[8px] text-blue-300/70 mt-1 font-bold">${uniqueDaysSet.size} فعلي + ${manualDueDays} يدوي | ${uC} قادم</p></div><div style="${tE ? '' : 'display:none'}" class="bg-emerald-500/10 p-3 rounded-lg border border-emerald-500/20"><p class="text-[10px] text-emerald-300 mb-1">أجور اليومية</p><p class="font-bold text-emerald-400 text-lg">${tE}</p></div><div style="${tGear ? '' : 'display:none'}" class="bg-indigo-500/10 p-3 rounded-lg border border-indigo-500/20"><p class="text-[10px] text-indigo-300 mb-1">إيجار المعدات</p><p class="font-bold text-indigo-400 text-lg">${tGear}</p></div><div style="${tB ? '' : 'display:none'}" class="bg-purple-500/10 p-3 rounded-lg border border-purple-500/20"><p class="text-[10px] text-purple-300 mb-1">المكافآت</p><p class="font-bold text-purple-400 text-lg">${tB}</p></div><div style="${tW ? '' : 'display:none'}" class="bg-red-500/10 p-3 rounded-lg border border-red-500/20"><p class="text-[10px] text-red-300 mb-1">المسحوبات والسلف المخصومة</p><p class="font-bold text-red-400 text-lg">${tW}</p></div><div style="${settledDaysSet.size || paidDayAmount ? '' : 'display:none'}" class="bg-emerald-500/10 p-3 rounded-lg border border-emerald-500/20"><p class="text-[10px] text-emerald-300 mb-1">أيام قبض الأجر</p><p class="font-bold text-emerald-300 text-lg">${settledDaysSet.size} يوم</p><p class="text-[9px] text-emerald-100/60 mt-1">${paidDayAmount} ج.م مدفوع</p></div></div><div class="bg-black/30 p-3.5 rounded-lg border border-white/10 flex justify-between items-center"><span class="text-sm font-bold text-zinc-300">الرصيد المتاح (بعد السحب):</span><span class="text-xl font-bold ${nB>=0?'text-emerald-400':'text-red-400'}">${nB} ج.م</span></div>${canManagePhotogAccount?`<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3"><button type="button" onclick="window.openPhotogManualDueAdjustment(decodeURIComponent('${encodeURIComponent(name)}'))" class="px-3 py-2.5 rounded-xl bg-blue-500/10 border border-blue-400/20 text-blue-200 hover:bg-blue-500/20 text-xs font-bold flex items-center justify-center gap-2"><i data-lucide="list-checks" class="w-4 h-4"></i>تعديل الأيام والمستحقات</button><button type="button" onclick="window.openManualPhotogWithdrawal(decodeURIComponent('${encodeURIComponent(name)}'))" class="px-3 py-2.5 rounded-xl bg-red-500/10 border border-red-400/20 text-red-200 hover:bg-red-500/20 text-xs font-bold flex items-center justify-center gap-2"><i data-lucide="wallet" class="w-4 h-4"></i>إضافة سحب / سلفة يدويًا</button></div>`:''}${hallsHtml}</div><h4 class="font-bold text-white text-sm mb-3 border-b border-white/10 pb-2">سجل الحركات:</h4>`;
             const hH = items.map(i => { 
                 let ic = 'check-circle', cC = 'text-emerald-400', bC = 'bg-emerald-500/20', s = '+'; 
                 if(i.type === 'withdrawal') { ic = 'wallet'; cC = 'text-red-400'; bC = 'bg-red-500/20'; s = '-'; } 
+                else if(i.type === 'adjustment') { ic = 'sliders-horizontal'; cC = 'text-cyan-300'; bC = 'bg-cyan-500/20'; s = i.val < 0 ? '-' : '+'; }
                 else if(i.type === 'bonus') { ic = 'gift'; cC = 'text-purple-400'; bC = 'bg-purple-500/20'; s = '+'; } 
                 else if(i.type === 'gear-rental') { ic = 'video'; cC = 'text-indigo-400'; bC = 'bg-indigo-500/20'; s = '+'; }
                 else if(i.type === 'job' || i.type === 'job-paid') { ic = 'camera'; cC = 'text-blue-400'; bC = 'bg-blue-500/20'; s = '+'; } 
-                return `<div class="flex justify-between p-3.5 bg-white/5 rounded-xl border border-white/10 mb-2 transition hover:bg-white/10"><div class="flex items-center gap-3"><div class="${bC} p-2 rounded-full"><i data-lucide="${ic}" class="w-4 h-4 ${cC}"></i></div><div><p class="text-white text-xs font-bold mb-0.5">${i.text}</p><p class="text-[10px] text-zinc-500"><i data-lucide="calendar" class="w-3 h-3 inline mr-0.5"></i> ${new Date(i.date).toLocaleDateString('ar-EG')}</p></div></div><span class="text-sm font-bold ${cC}">${s}${i.val} ج.م</span></div>`; 
+                return `<div class="flex justify-between gap-2 p-3.5 bg-white/5 rounded-xl border border-white/10 mb-2 transition hover:bg-white/10"><div class="flex items-center gap-3 min-w-0"><div class="${bC} p-2 rounded-full shrink-0"><i data-lucide="${ic}" class="w-4 h-4 ${cC}"></i></div><div class="min-w-0"><p class="text-white text-xs font-bold mb-0.5">${i.text}</p><p class="text-[10px] text-zinc-500"><i data-lucide="calendar" class="w-3 h-3 inline mr-0.5"></i> ${new Date(i.date).toLocaleDateString('ar-EG')}${i.type==='adjustment'?` · ${i.manualDueDays} يوم` : ''}</p></div></div><div class="flex items-center gap-2 shrink-0"><span class="text-sm font-bold ${cC}">${s}${Math.abs(i.val)} ج.م</span>${i.type==='adjustment'&&canManagePhotogAccount?`<button type="button" title="تعديل هذا التعديل" onclick="window.editPhotogManualDueAdjustment(${i.id},decodeURIComponent('${encodeURIComponent(name)}'))" class="p-1.5 rounded-lg text-blue-300 bg-blue-500/10 hover:bg-blue-500/30"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>`:''}</div></div>`; 
             }).join('') || '<p class="text-zinc-500 text-center py-6 glass rounded-xl border border-white/5">لا توجد حركات مسجلة</p>';
             window.showStatsModal(`كشف حساب: ${name} ${state.activeMonth !== 'all' ? '(للشهر المحدد)' : ''}`, sH + hH);
         };
@@ -2927,10 +2948,12 @@
             // const mf = el('photogMonthFilter');
             // if(mf) mf.value = state.activeMonth !== 'all' ? state.activeMonth : '';
 
-            let uB = [], tE = 0, tGear = 0, tW = 0, jC = 0, tB = 0;
+            let uB = [], tE = 0, tGear = 0, tW = 0, jC = 0, tB = 0, manualDueDays=0;
             const assignedUpcoming = (state.upcomingJobs || []).filter(j => j.photographers?.includes(p.name) && j.date >= new Date().toISOString().slice(0,10));
             let uniqueDaysSet = new Set();
             let unsettledDaysSet = new Set();
+            let settledDaysSet = new Set();
+            let paidWageAmount = 0;
             let items = [];
 
             (state.bookings || []).forEach(b => {
@@ -2940,7 +2963,8 @@
                             let pObj = b.photographers.find(px=>px.name===p.name);
                             tE += (pObj.fee || 0);
                             uniqueDaysSet.add(b.date);
-                            if (!pObj.isSettled) unsettledDaysSet.add(b.date);
+                            if (pObj.isSettled) { settledDaysSet.add(b.date); paidWageAmount += Number(pObj.fee || 0); }
+                            else unsettledDaysSet.add(b.date);
                             
                             let existingJob = items.find(i => i.date === b.date && i.type === 'job');
                             if (existingJob) {
@@ -2964,7 +2988,10 @@
                     const fee = feeObj.totalFee || 0;
                     const dDate = d.date || new Date(d.id).toISOString().split('T')[0];
 
-                    if (d.type === 'withdrawal') {
+                    if (d.type === 'manual-adjustment') {
+                        tE += fee;manualDueDays += Number(feeObj.manualDueDays||0);
+                        items.push({date:dDate,text:d.note||'تعديل مستحق يدوي',val:fee,type:'adjustment',id:d.id,manualDueDays:Number(feeObj.manualDueDays||0)});
+                    } else if (d.type === 'withdrawal') {
                         tW += Math.abs(fee);
                         items.push({ date: dDate, text: d.isAdvance || feeObj.isAdvance ? `سلفة نقدية` : `سحب من المستحق`, val: Math.abs(fee), type: 'withdrawal', id: d.id });
                     } else if (d.type === 'bonus') {
@@ -2974,7 +3001,8 @@
                     } else {
                         tE += fee;
                         uniqueDaysSet.add(dDate);
-                        if (!feeObj.isSettled && !feeObj.isPaidImmediately) unsettledDaysSet.add(dDate);
+                        if (feeObj.isSettled || feeObj.isPaidImmediately) { settledDaysSet.add(dDate); paidWageAmount += Number(fee || 0); }
+                        else unsettledDaysSet.add(dDate);
 
                         let existingJob = items.find(i => i.date === dDate && i.type === 'job');
                         if (existingJob) {
@@ -2997,7 +3025,7 @@
                 }
             });
 
-            jC = uniqueDaysSet.size;
+            jC = Math.max(0,uniqueDaysSet.size+manualDueDays);
             window.currentPhotogItems = items;
             window.currentPhotogDays = Array.from(uniqueDaysSet).sort((a,b) => new Date(b) - new Date(a));
 
@@ -3024,14 +3052,33 @@
             }
 
             el('trackPhotogEarnings').innerText = `${tE} ج.م`;
+            const earningsDaysEl = el('trackPhotogEarningsDays');
+            if (earningsDaysEl) earningsDaysEl.innerText = `${uniqueDaysSet.size} يوم عمل`;
+            const totalDaysEl = el('trackPhotogTotalDays');
+            if (totalDaysEl) totalDaysEl.innerText = `${jC} يوم`;
+            const paidDaysEl = el('trackPhotogPaidDays');
+            if (paidDaysEl) paidDaysEl.innerText = `${settledDaysSet.size} يوم`;
+            const paidAmountEl = el('trackPhotogPaidAmount');
+            if (paidAmountEl) paidAmountEl.innerText = `${paidWageAmount} ج.م مدفوع`;
             const equipmentEl = el('trackPhotogEquipmentRental');
             if (equipmentEl) equipmentEl.innerText = `${tGear} ج.م`;
             el('trackPhotogTotalWithdrawals').innerText = `−${Math.abs(tW)} ج.م`;
             el('trackPhotogTotalBonuses').innerText = `${tB} ج.م`;
-            el('trackPhotogJobs').innerText = unsettledDaysSet.size;
+            el('trackPhotogJobs').innerText = Math.max(0,unsettledDaysSet.size+manualDueDays);
             
             const netAvailable = tE + tGear - tW;
+            const setPhotogMetricVisible = (node, show, selector) => {
+                const card = node?.closest(selector);
+                if (card) card.classList.toggle('hidden', !show);
+            };
+            setPhotogMetricVisible(el('trackPhotogEarnings'), Math.abs(tE) > 0.004 || uniqueDaysSet.size > 0, '[onclick*="showPhotogStatLog"]');
+            setPhotogMetricVisible(el('trackPhotogTotalWithdrawals'), Math.abs(tW) > 0.004, '[onclick*="showPhotogStatLog"]');
+            setPhotogMetricVisible(el('trackPhotogTotalDays'), jC > 0, '[onclick*="showPhotogStatLog"]');
+            setPhotogMetricVisible(el('trackPhotogPaidDays'), settledDaysSet.size > 0 || Math.abs(paidWageAmount) > 0.004, '[onclick*="showPhotogStatLog"]');
+            setPhotogMetricVisible(el('trackPhotogTotalBonuses'), Math.abs(tB) > 0.004, '[onclick*="showPhotogStatLog"]');
+            setPhotogMetricVisible(el('trackPhotogEquipmentRental'), Math.abs(tGear) > 0.004, '[onclick*="showPhotogStatLog"]');
             const netAvailableEl = el('trackPhotogNetAvailable');
+            setPhotogMetricVisible(netAvailableEl, Math.abs(netAvailable) > 0.004, '[onclick*="showPhotogStatLog"]');
             if (netAvailableEl) {
                 netAvailableEl.innerText = `${netAvailable} ج.م`;
                 if (netAvailable < 0) netAvailableEl.classList.replace('text-emerald-400', 'text-red-400');
@@ -3040,7 +3087,7 @@
             
             const unsettledMonthEl = el('trackPhotogUnsettledAllTime');
             if (unsettledMonthEl) {
-                let monthUnsettledAmount = 0;
+                let monthUnsettledAmount = 0, monthManualDueDays=0;
                 let monthUnsettledSet = new Set();
                 (state.bookings || []).forEach(b => { 
                     if (window.isCurrentMonth(b.date) && b.status === 'completed' && b.photographers?.some(px=>px.name===p.name)) {
@@ -3052,7 +3099,9 @@
                     }
                 });
                 (state.dailyEntries || []).forEach(d => {
-                    if (window.isCurrentMonth(d.date || d.id) && d.type !== 'withdrawal' && d.type !== 'bonus' && d.type !== 'expense' && d.photographers?.some(px=>px.name===p.name)) {
+                    if (window.isCurrentMonth(d.date || d.id) && d.type === 'manual-adjustment' && d.photographers?.some(px=>px.name===p.name)) {
+                        const pObj=d.photographers.find(x=>x.name===p.name);monthUnsettledAmount+=(pObj.totalFee||0);monthManualDueDays+=Number(pObj.manualDueDays||0);
+                    } else if (window.isCurrentMonth(d.date || d.id) && d.type !== 'withdrawal' && d.type !== 'bonus' && d.type !== 'expense' && d.photographers?.some(px=>px.name===p.name)) {
                         let pObj = d.photographers.find(x=>x.name===p.name);
                         if (!pObj.isSettled && !pObj.isPaidImmediately) {
                             monthUnsettledSet.add(d.date || d.id);
@@ -3063,7 +3112,9 @@
                         monthUnsettledAmount += (d.gear.amount || 0);
                     }
                 });
-                unsettledMonthEl.innerText = `${monthUnsettledSet.size} يوم (بقيمة ${monthUnsettledAmount} ج.م)`;
+                unsettledMonthEl.innerText = `${Math.max(0,monthUnsettledSet.size+monthManualDueDays)} يوم (بقيمة ${monthUnsettledAmount} ج.م)`;
+                const unsettledCard = unsettledMonthEl.closest('[onclick*="showPhotogStatLog"]');
+                if (unsettledCard) unsettledCard.classList.toggle('hidden', Math.max(0,monthUnsettledSet.size+monthManualDueDays) === 0 && Math.abs(monthUnsettledAmount) < 0.005);
             }
 
             if(window.lucide) lucide.createIcons();
@@ -6352,6 +6403,77 @@ window.selectPersonalWithdrawalType=function(button,type){
   .calendar-assignment-focus{animation:assignment-form-focus 1.8s ease;border-color:rgba(96,165,250,.7)!important;box-shadow:0 0 0 3px rgba(59,130,246,.18),0 18px 42px rgba(0,0,0,.3)!important}
   @keyframes assignment-form-focus{0%,100%{transform:translateY(0)}25%{transform:translateY(-3px)}50%{transform:translateY(0)}}
 </style>
+
+<style id="studio-expense-workflow-style">
+.monthly-calendar-action-expense{background:rgba(249,115,22,.12);border-color:rgba(251,146,60,.27);color:#fed7aa}.monthly-calendar-action-expense:hover{background:rgba(249,115,22,.22);border-color:rgba(251,146,60,.5)}
+#studioExpenseModal{position:fixed;inset:0;z-index:650;display:grid;place-items:center;padding:1rem;background:rgba(2,6,14,.8);backdrop-filter:blur(12px)}#studioExpenseModal.hidden{display:none}
+#studioExpenseModal .expense-wizard-card{width:min(100%,40rem);max-height:min(90dvh,48rem);overflow:auto;border:1px solid rgba(249,115,22,.24);border-radius:1.5rem;background:radial-gradient(circle at 100% 0,rgba(249,115,22,.12),transparent 34%),linear-gradient(150deg,rgba(19,26,40,.99),rgba(7,9,15,.99));box-shadow:0 30px 100px rgba(0,0,0,.66);padding:1.4rem}
+#studioExpenseModal .expense-choice{display:flex;align-items:center;gap:1rem;width:100%;padding:1rem;text-align:right;border:1px solid rgba(255,255,255,.1);border-radius:1rem;background:rgba(255,255,255,.035);color:#f4f4f5;transition:.18s}#studioExpenseModal .expense-choice:hover{transform:translateY(-2px);border-color:rgba(251,146,60,.5);background:rgba(249,115,22,.08)}#studioExpenseModal .expense-choice-icon{display:grid;place-items:center;width:3rem;height:3rem;flex:none;border-radius:1rem;background:rgba(249,115,22,.12);color:#fdba74}
+#studioExpenseModal .expense-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}#studioExpenseModal .expense-form-grid .full{grid-column:1/-1}#studioExpenseModal input,#studioExpenseModal select,#studioExpenseModal textarea{width:100%;min-width:0;padding:.8rem;border:1px solid rgba(255,255,255,.12);border-radius:.8rem;background:rgba(2,6,23,.62);color:#f4f4f5}#studioExpenseModal textarea{min-height:5.5rem;resize:vertical}#studioExpenseModal label{display:block;margin-bottom:.35rem;color:#a1a1aa;font-size:.72rem;font-weight:700}
+@media(max-width:640px){#studioExpenseModal{align-items:end;padding:.4rem}#studioExpenseModal .expense-wizard-card{width:100%;max-height:87dvh;padding:1rem;border-radius:1.3rem 1.3rem .8rem .8rem}#studioExpenseModal .expense-form-grid{grid-template-columns:1fr}#studioExpenseModal .expense-form-grid .full{grid-column:auto}}
+</style>
+<script id="studio-expense-workflow">
+(() => {
+  const state=()=>window.state||{};
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today=()=>new Date().toISOString().slice(0,10);
+  const halls=()=>[...new Set([...(state().halls||[]).filter(x=>x.active!==false).map(x=>x.name),...(state().templates||[]).map(x=>x.name),...(state().dailyEntries||[]).map(x=>x.hall),...(state().hallRequests||[]).map(x=>x.hallName)].map(x=>String(x||'').trim()).filter(Boolean))];
+  const getModal=()=>document.getElementById('studioExpenseModal');
+  function ensureModal(){let modal=getModal();if(!modal){modal=document.createElement('div');modal.id='studioExpenseModal';modal.className='hidden';document.body.appendChild(modal);modal.addEventListener('click',ev=>{if(ev.target===modal)window.closeStudioExpenseModal();});}return modal;}
+  function head(title,subtitle){return `<header class="flex justify-between items-start gap-3 mb-5 border-b border-white/10 pb-4"><div><span class="inline-flex items-center gap-2 text-[10px] font-bold text-orange-200 bg-orange-400/10 border border-orange-300/15 px-3 py-1.5 rounded-full"><i data-lucide="wallet-cards" class="w-3.5 h-3.5"></i> إدارة المصروفات</span><h2 id="studioExpenseTitle" class="text-xl font-black text-white mt-3">${title}</h2><p class="text-xs text-zinc-400 mt-1">${subtitle}</p></div><button type="button" onclick="window.closeStudioExpenseModal()" aria-label="إغلاق" class="grid place-items-center w-9 h-9 rounded-xl bg-white/5 text-zinc-300 hover:bg-white/10"><i data-lucide="x" class="w-4 h-4"></i></button></header>`;}
+  function showPicker(){const m=ensureModal();m.dataset.editId='';m.innerHTML=`<section class="expense-wizard-card" role="dialog" aria-modal="true" aria-labelledby="studioExpenseTitle">${head('ما نوع المصروف؟','اختر الفئة لربط العملية بحساب المصور أو حساب القاعة.')}
+    <div class="grid grid-cols-1 gap-2" id="studioExpenseChoices">
+      <button type="button" class="expense-choice" data-kind="withdrawal"><span class="expense-choice-icon"><i data-lucide="wallet-minimal" class="w-6 h-6"></i></span><span class="flex-1"><b class="block text-sm">سحب من مستحقات مصور</b><small class="block text-[10px] text-zinc-400 mt-1">يُخصم من رصيد المصور ويرتبط بحسابه.</small></span><i data-lucide="chevron-left" class="w-4 h-4 text-zinc-500"></i></button>
+      <button type="button" class="expense-choice" data-kind="advance"><span class="expense-choice-icon"><i data-lucide="hand-coins" class="w-6 h-6"></i></span><span class="flex-1"><b class="block text-sm">سلفة لمصور</b><small class="block text-[10px] text-zinc-400 mt-1">تُسجل على حساب المصور كرصيد سلفة.</small></span><i data-lucide="chevron-left" class="w-4 h-4 text-zinc-500"></i></button>
+      <button type="button" class="expense-choice" data-kind="purchase"><span class="expense-choice-icon"><i data-lucide="shopping-basket" class="w-6 h-6"></i></span><span class="flex-1"><b class="block text-sm">شراء بند أو مصروف آخر</b><small class="block text-[10px] text-zinc-400 mt-1">مثل شراء مستلزمات أو صيانة، مع ربطه بحساب قاعة أو الحساب العام.</small></span><i data-lucide="chevron-left" class="w-4 h-4 text-zinc-500"></i></button>
+    </div></section>`;
+    m.querySelectorAll('[data-kind]').forEach(btn=>btn.addEventListener('click',()=>renderForm(btn.dataset.kind,null)));m.classList.remove('hidden');window.lucide?.createIcons();
+  }
+  function renderForm(kind,record){const m=ensureModal(),isPhotog=kind==='withdrawal'||kind==='advance',editing=!!record;m.dataset.kind=kind;m.dataset.editId=record?String(record.id):'';
+    const photogs=(state().photographers||[]).map(p=>p.name);if(record?.photographers?.[0]?.name&&!photogs.includes(record.photographers[0].name))photogs.push(record.photographers[0].name);
+    const selectedName=record?.photographers?.[0]?.name||'';const accountOptions=['<option value="">الحساب العام (بدون قاعة)</option>',...halls().map(h=>`<option value="${esc(h)}" ${record?.hall===h?'selected':''}>${esc(h)}</option>`)].join('');
+    const title=editing?'تعديل مصروف المصور':(kind==='withdrawal'?'سحب من مستحق مصور':kind==='advance'?'تسجيل سلفة لمصور':'شراء بند أو مصروف آخر');
+    m.innerHTML=`<section class="expense-wizard-card" role="dialog" aria-modal="true" aria-labelledby="studioExpenseTitle">${head(title,isPhotog?'سيتم تسجيل العملية مباشرة ضمن حساب المصور.':'اختر الحساب الذي يتحمل المصروف ثم احفظ العملية.')}
+      <form id="studioExpenseForm" onsubmit="event.preventDefault();window.saveStudioExpense()"><div class="expense-form-grid">
+      ${isPhotog?`<div class="full"><label for="studioExpensePhotographer">المصور المرتبط بالحساب</label><select id="studioExpensePhotographer" required onchange="window.refreshStudioExpenseBalance()"><option value="">اختر المصور</option>${photogs.map(n=>`<option value="${esc(n)}" ${n===selectedName?'selected':''}>${esc(n)}</option>`).join('')}</select><p id="studioExpenseBalance" class="text-[10px] text-emerald-300 mt-2">اختر مصورًا لعرض رصيده الحالي.</p></div>`:`<div><label for="studioExpenseCategory">تصنيف المصروف</label><select id="studioExpenseCategory"><option value="purchase" ${record?.expenseCategory==='purchase'?'selected':''}>شراء مستلزمات / بند</option><option value="other" ${record?.expenseCategory==='other'?'selected':''}>مصروف آخر</option></select></div><div><label for="studioExpenseAccount">ربط المصروف بالحساب</label><select id="studioExpenseAccount">${accountOptions}</select></div>`}
+      <div class="full"><label for="studioExpenseDescription">بيان العملية</label><input id="studioExpenseDescription" type="text" required placeholder="مثال: سلفة، شراء بطاريات، صيانة..." value="${esc(record?.expenseDescription||'')}"></div>
+      <div><label for="studioExpenseAmount">المبلغ (ج.م)</label><input id="studioExpenseAmount" type="number" min="0.01" step="0.01" required placeholder="0.00" value="${record?(record.totalExpenses||Math.abs(record.photographers?.[0]?.totalFee||0)):''}"></div>
+      <div><label for="studioExpenseDate">التاريخ</label><input id="studioExpenseDate" type="date" required value="${esc(record?.date||today())}"></div>
+      <div class="full flex flex-wrap gap-2 pt-2"><button type="submit" class="flex-1 min-w-[150px] p-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold inline-flex items-center justify-center gap-2"><i data-lucide="save" class="w-4 h-4"></i>${editing?'حفظ التعديل':'تسجيل المصروف'}</button>${editing?'':`<button type="button" onclick="window.showStudioExpensePicker()" class="p-3 rounded-xl bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10">رجوع للأنواع</button>`}</div>
+      </div></form></section>`;
+    m.classList.remove('hidden');window.lucide?.createIcons();window.refreshStudioExpenseBalance?.();
+  }
+  window.openStudioExpensePicker=showPicker;
+  window.showStudioExpensePicker=showPicker;
+  window.closeStudioExpenseModal=function(){const m=getModal();if(m){m.classList.add('hidden');m.dataset.editId='';}};
+  window.refreshStudioExpenseBalance=function(){const name=String(document.getElementById('studioExpensePhotographer')?.value||''),out=document.getElementById('studioExpenseBalance'),m=getModal(),edit=(state().dailyEntries||[]).find(x=>String(x.id)===String(m?.dataset.editId||''));if(!out)return;const amount=name?(window.getPhotogFinances?.(name,true)?.availableBalance||0):0;const old=edit&&edit.photographers?.[0]?.name===name?Math.abs(edit.photographers[0].totalFee||0):0;out.textContent=name?`الرصيد المتاح بالحساب: ${amount+old} ج.م`:'اختر مصورًا لعرض رصيده الحالي.';};
+  window.openManualPhotogWithdrawal=function(name){renderForm('withdrawal',null);const select=document.getElementById('studioExpensePhotographer'),photogName=String(name||'');if(select){let option=Array.from(select.options).find(x=>x.value===photogName);if(!option){option=document.createElement('option');option.value=photogName;option.textContent=photogName;select.appendChild(option);}select.value=photogName;}window.refreshStudioExpenseBalance?.();};
+    window.editPhotographerExpense=function(id){const rec=(state().dailyEntries||[]).find(x=>String(x.id)===String(id));if(!rec||rec.type!=='withdrawal'||!rec.photographers?.length)return window.showToast?.('تعذر العثور على مصروف المصور','error');renderForm(rec.isAdvance||rec.photographers[0].isAdvance?'advance':'withdrawal',rec);};
+  window.saveStudioExpense=function(){const m=getModal(),kind=m?.dataset.kind||'',editId=m?.dataset.editId||'',description=String(document.getElementById('studioExpenseDescription')?.value||'').trim(),amount=Number(document.getElementById('studioExpenseAmount')?.value),date=document.getElementById('studioExpenseDate')?.value||today();if(!description||!Number.isFinite(amount)||amount<=0)return window.showToast?.('أدخل بيانًا ومبلغًا صحيحًا','error');
+    const editing=editId?(state().dailyEntries||[]).find(x=>String(x.id)===editId):null;if(editId&&!editing)return window.showToast?.('تعذر العثور على العملية للتعديل','error');
+    if(kind==='withdrawal'||kind==='advance'){const name=String(document.getElementById('studioExpensePhotographer')?.value||'');if(!name)return window.showToast?.('اختر المصور المرتبط بالعملية','error');const oldAmount=editing&&editing.type==='withdrawal'&&editing.photographers?.[0]?.name===name?Math.abs(editing.photographers[0].totalFee||0):0;const finance=window.getPhotogFinances?.(name,true)||{availableBalance:0};const available=(finance.availableBalance||0)+oldAmount;if(kind==='withdrawal'&&amount>available)return window.showToast?.(`المبلغ أكبر من رصيد ${name} المتاح (${available} ج.م). اختر تسجيله كسلفة إذا كان صرفًا مقدمًا.`,'error');
+      const advance=kind==='advance',entry={...(editing||{}),id:editing?editing.id:Date.now(),note:`${advance?'سلفة للمصور':'سحب من مستحق المصور'}: ${name}${description?` — ${description}`:''}`,expenseDescription:description,income:0,date,photographers:[{name,totalFee:-amount,isWithdrawal:true,isAdvance:advance}],gear:null,hall:'',totalExpenses:amount,time:new Date().toLocaleTimeString('ar-EG'),type:'withdrawal',isAdvance:advance,withdrawalType:advance?'advance':'withdrawal',adminExpense:true};
+      if(editing){Object.assign(editing,entry);}else{if(!state().dailyEntries)state().dailyEntries=[];state().dailyEntries.push(entry);}window.saveState?.();window.refreshAllViews?.();window.closeStudioExpenseModal();window.showToast?.(editing?'تم تعديل العملية وتحديث حساب المصور':'تم تسجيل العملية وربطها بحساب المصور');return true;
+    }
+    const hall=String(document.getElementById('studioExpenseAccount')?.value||''),category=String(document.getElementById('studioExpenseCategory')?.value||'purchase'),entry={id:Date.now(),note:description,expenseDescription:description,expenseCategory:category,income:0,date,photographers:[],gear:null,hall,totalExpenses:amount,time:new Date().toLocaleTimeString('ar-EG'),type:'expense',accountType:hall?'hall':'general',expenseAccount:hall||'studio',adminExpense:true};if(!state().dailyEntries)state().dailyEntries=[];state().dailyEntries.push(entry);window.saveState?.();window.refreshAllViews?.();window.closeStudioExpenseModal();window.showToast?.(hall?`تم تسجيل المصروف وربطه بحساب ${hall}`:'تم تسجيل المصروف وربطه بالحساب العام');return true;
+  };
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')window.closeStudioExpenseModal?.();});
+})();
+</script>
+
+<style id="photographer-manual-adjustment-style">
+#photogManualDueModal{position:fixed;inset:0;z-index:700;display:grid;place-items:center;padding:1rem;background:rgba(2,6,14,.82);backdrop-filter:blur(12px)}#photogManualDueModal.hidden{display:none}#photogManualDueModal .manual-due-card{width:min(100%,40rem);max-height:88dvh;overflow:auto;border:1px solid rgba(34,211,238,.22);border-radius:1.4rem;padding:1.25rem;background:linear-gradient(150deg,rgba(19,26,40,.99),rgba(7,9,15,.99));box-shadow:0 28px 90px rgba(0,0,0,.65)}#photogManualDueModal input,#photogManualDueModal select{width:100%;padding:.75rem;border-radius:.75rem;background:rgba(2,6,23,.7);border:1px solid rgba(255,255,255,.12);color:white}#photogManualDueModal label{display:block;color:#a1a1aa;font-size:.72rem;font-weight:700;margin-bottom:.35rem}@media(max-width:640px){#photogManualDueModal{align-items:end;padding:.4rem}#photogManualDueModal .manual-due-card{width:100%;max-height:86dvh;padding:1rem;border-radius:1.3rem 1.3rem .8rem .8rem}}
+</style>
+<script id="photographer-manual-due-workflow">
+(() => {
+ const S=()=>window.state||{},esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),today=()=>new Date().toISOString().slice(0,10);
+ function modal(){let m=document.getElementById('photogManualDueModal');if(!m){m=document.createElement('div');m.id='photogManualDueModal';m.className='hidden';m.addEventListener('click',e=>{if(e.target===m)m.classList.add('hidden')});document.body.appendChild(m);}return m;}
+ window.openPhotogManualDueAdjustment=function(name,id){const m=modal(),rec=id?(S().dailyEntries||[]).find(x=>String(x.id)===String(id)):null,person=rec?.photographers?.[0],delta=Number(person?.totalFee||0),days=Number(person?.manualDueDays||0);m.dataset.editId=rec?String(rec.id):'';m.dataset.photographer=String(name||person?.name||'');m.innerHTML=`<section class="manual-due-card" role="dialog" aria-modal="true" aria-labelledby="manualDueTitle"><header class="flex items-start justify-between gap-3 border-b border-white/10 pb-4 mb-4"><div><span class="text-[10px] font-bold text-cyan-200 bg-cyan-500/10 border border-cyan-400/20 px-3 py-1.5 rounded-full">إدارة حساب المصور</span><h2 id="manualDueTitle" class="text-lg font-black text-white mt-3">${rec?'تعديل حركة المستحق اليدوية':'تعديل الأيام والمستحقات يدويًا'}</h2><p class="text-xs text-zinc-400 mt-1">المصور: ${esc(m.dataset.photographer)}. ستُحفظ الحركة ضمن كشف حسابه.</p></div><button type="button" onclick="document.getElementById('photogManualDueModal').classList.add('hidden')" class="p-2 rounded-lg bg-white/5 text-zinc-300" aria-label="إغلاق">×</button></header><form id="manualDueForm" onsubmit="event.preventDefault();window.savePhotogManualDueAdjustment()"><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label for="manualDueDirection">نوع التعديل</label><select id="manualDueDirection"><option value="add" ${delta<0?'':'selected'}>إضافة مستحق / أيام</option><option value="reduce" ${delta<0?'selected':''}>خصم من المستحق / الأيام</option></select></div><div><label for="manualDueDate">تاريخ الحركة</label><input id="manualDueDate" type="date" value="${esc(rec?.date||today())}" required></div><div><label for="manualDueAmount">قيمة التعديل (ج.م)</label><input id="manualDueAmount" type="number" min="0" step="0.01" value="${Math.abs(delta)||''}" placeholder="يمكن إدخال 0 لتعديل الأيام فقط"></div><div><label for="manualDueDays">عدد الأيام</label><input id="manualDueDays" type="number" min="0" step="1" value="${Math.abs(days)||''}" placeholder="عدد الأيام المراد إضافتها أو خصمها"></div><div class="sm:col-span-2"><label for="manualDueNote">سبب / بيان التعديل</label><input id="manualDueNote" type="text" required value="${esc(rec?.manualAdjustmentNote||'')}" placeholder="مثال: تصحيح يوم عمل أو استحقاق لم يسجل سابقًا"></div></div><div class="flex flex-wrap gap-2 mt-5"><button type="submit" class="flex-1 min-w-[160px] px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold">${rec?'حفظ التعديل':'حفظ في حساب المصور'}</button><button type="button" onclick="document.getElementById('photogManualDueModal').classList.add('hidden')" class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-zinc-300">إلغاء</button></div></form></section>`;m.classList.remove('hidden');window.lucide?.createIcons();};
+ window.editPhotogManualDueAdjustment=function(id,name){window.openPhotogManualDueAdjustment(name,id);};
+ window.savePhotogManualDueAdjustment=function(){const m=modal(),name=m.dataset.photographer,direction=document.getElementById('manualDueDirection').value,amount=Number(document.getElementById('manualDueAmount').value)||0,days=Number(document.getElementById('manualDueDays').value)||0,date=document.getElementById('manualDueDate').value||today(),note=String(document.getElementById('manualDueNote').value||'').trim(),editId=m.dataset.editId||'';if(!name||!note||(!amount&&!days)||amount<0||days<0)return window.showToast?.('أدخل مبلغًا أو عدد أيام صحيحًا وسببًا للتعديل','error');const sign=direction==='reduce'?-1:1,old=editId?(S().dailyEntries||[]).find(x=>String(x.id)===editId):null;if(editId&&!old)return window.showToast?.('تعذر العثور على التعديل المطلوب','error');const rec={...(old||{}),id:old?old.id:Date.now(),note:`تعديل مستحقات يدوي: ${name} — ${note}`,manualAdjustmentNote:note,income:0,date,photographers:[{name,totalFee:sign*amount,isSettled:false,isPaidImmediately:false,isManualAdjustment:true,manualDueDays:sign*days}],gear:null,totalExpenses:0,time:new Date().toLocaleTimeString('ar-EG'),type:'manual-adjustment',manualAdjustment:true};if(old)Object.assign(old,rec);else{if(!S().dailyEntries)S().dailyEntries=[];S().dailyEntries.push(rec);}window.saveState?.();window.refreshAllViews?.();m.classList.add('hidden');window.showPhotogDetails?.(name);window.showToast?.(old?'تم تحديث التعديل اليدوي ورصيد المصور':'تم تحديث المستحقات والأيام في حساب المصور');return true;};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')modal().classList.add('hidden')});
+})();
+</script>
 
 </body>
 </html>
