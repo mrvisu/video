@@ -864,7 +864,10 @@
             <div class="flex justify-between items-center mb-4 border-b border-white/10 pb-3"><h3 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="calendar-days" class="text-cyan-400"></i><span id="calendarActionDateText"></span></h3><button onclick="document.getElementById('calendarActionModal').classList.add('hidden')" class="text-zinc-400 hover:text-white"><i data-lucide="x"></i></button></div>
             <p class="text-xs text-zinc-400 mb-3">راجع حجوزات اليوم، ثم سجّل يومية مستقلة بجوار كل قاعة عملتم بها.</p>
             <div id="calendarDayAppointments" class="space-y-3 mb-1"></div>
-            <div class="calendar-entry-action-wrap">
+            <div class="calendar-entry-action-wrap calendar-day-actions">
+                <button type="button" class="calendar-assignment-action" onclick="window.openCalendarAssignmentForm()">
+                    <i data-lucide="users-round" aria-hidden="true"></i><span>تكليف مصورين لهذا اليوم</span>
+                </button>
                 <button type="button" class="calendar-entry-action" onclick="window.handleCalendarAction('entry')">
                     <i data-lucide="notebook-pen" aria-hidden="true"></i><span>تسجيل يومية لهذا اليوم</span>
                 </button>
@@ -1161,7 +1164,7 @@
                     <button type="button" class="global-month-current" onclick="window.setGlobalMonth(new Date().toISOString().slice(0,7))" title="الشهر الحالي">اليوم</button>
                     <button type="button" class="global-month-all" onclick="window.setGlobalMonth('all')">كل الشهور</button>
                 </div>
-                <button onclick="window.adminLogout()" class="text-zinc-500 hover:text-red-500 transition flex items-center gap-2 text-xs sm:text-sm font-bold bg-white/5 px-3 py-2 rounded-lg" title="تسجيل الخروج"><span class="hidden sm:block">خروج</span> <i data-lucide="log-out" class="w-4 h-4 sm:w-5 sm:h-5"></i></button>
+                <button onclick="window.adminLogout()" class="text-zinc-500 hover:text-red-500 transition flex items-center gap-2 text-xs sm:text-sm font-bold bg-white/5 px-3 py-2 rounded-lg" title="إغلاق البرنامج والخروج"><span class="hidden sm:block">إغلاق البرنامج</span> <i data-lucide="log-out" class="w-4 h-4 sm:w-5 sm:h-5"></i></button>
             </div>
         </nav>
 
@@ -1186,8 +1189,8 @@
                     <div class="glass p-4 sm:p-5 border-r-4 border-r-blue-500 cursor-pointer hover:bg-white/5 transition" onclick="window.showDashboardDetails('profit')"><p class="text-zinc-400 text-[10px] sm:text-xs">صافي الأرباح</p><h3 class="text-xl sm:text-2xl font-bold mt-1 text-blue-400" id="stat-profit">0</h3></div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div class="glass p-6 flex flex-col max-h-[500px]">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 dashboard-upcoming-shell">
+                    <div class="glass p-6 flex flex-col max-h-[500px] dashboard-upcoming-panel">
                         <h3 class="text-xl font-bold mb-6 flex items-center gap-2 text-yellow-400"><i data-lucide="calendar-clock"></i> الأعمال القادمة والمواعيد</h3>
                         <div id="dashboardUpcomingBookings" class="space-y-3 overflow-y-auto pr-2 flex-grow"></div>
                     </div>
@@ -1245,10 +1248,11 @@
                         <div id="templatesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                         <div id="templateManager" class="hidden p-4 bg-zinc-900/50 rounded-xl border border-dashed border-white/20"><div id="templateEditList" class="space-y-2"></div><button onclick="window.addNewTemplate()" class="mt-2 w-full p-1 text-[9px] border border-white/10 hover:bg-white/5">+ قاعة</button></div>
                         <div id="photogManager" class="hidden p-4 bg-zinc-900/50 rounded-xl border border-dashed border-white/20"><div id="photogEditList" class="space-y-2"></div><button onclick="window.addNewPhotographer()" class="mt-2 w-full p-1 text-[9px] border border-white/10 hover:bg-white/5">+ مصور</button></div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><input type="text" id="incomeNote" placeholder="بيان الدخل" class="p-3 text-sm"><input type="number" id="incomeAmount" placeholder="المبلغ" class="p-3 text-sm"></div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div><input type="date" id="dailyEntryDate" class="w-full p-3 text-sm mb-1"></div>
-                            <div>
+                        <div class="daily-unified-fields">
+                            <input type="text" id="incomeNote" placeholder="بيان الدخل" class="p-3 text-sm">
+                            <input type="number" id="incomeAmount" placeholder="المبلغ" class="p-3 text-sm">
+                            <div class="daily-unified-field"><input type="date" id="dailyEntryDate" class="w-full p-3 text-sm"></div>
+                            <div class="daily-unified-field">
                                 <select id="dailyEntryHall" class="w-full p-3 text-sm bg-black/50 border border-white/10 rounded-xl focus:border-emerald-50 transition"></select>
                                 <p class="text-[9px] text-zinc-500 mt-1">تخصيص المصروفات (إن وجدت) لقاعة محددة</p>
                             </div>
@@ -1280,7 +1284,9 @@
                     <div class="glass p-4 sm:p-6 flex flex-col h-full min-h-[400px]">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-4 border-b border-white/10 gap-3">
                             <div class="flex items-center gap-3 w-full sm:w-auto flex-grow">
-                                <h4 onclick="window.toggleDailyEntryForm()" class="cursor-pointer hover:text-emerald-400 transition flex items-center gap-1.5 font-bold whitespace-nowrap text-sm sm:text-base" title="تسجيل يومية جديدة">سجل اليومية <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-500"></i></h4>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <h4 onclick="window.toggleDailyEntryForm()" class="cursor-pointer hover:text-emerald-400 transition flex items-center gap-1.5 font-bold whitespace-nowrap text-sm sm:text-base" title="تسجيل يومية جديدة">سجل اليومية <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-500"></i></h4>
+                                </div>
                                 <div class="flex gap-2 flex-grow">
                                     <input type="text" id="filterDailyNote" placeholder="البحث..." oninput="window.updateEntryLog()" class="p-1.5 px-3 text-[10px] sm:text-xs glass flex-grow w-full">
                                     <select id="filterDailyPhotog" onchange="window.updateEntryLog()" class="p-1.5 px-1 text-[10px] sm:text-xs glass w-auto min-w-[75px]"><option value="">كل المصورين</option></select>
@@ -1290,11 +1296,7 @@
                                     <select id="filterDailyHall" onchange="window.updateEntryLog()" class="p-1.5 text-[10px] sm:text-xs glass"><option value="">كل الأماكن</option></select>
                                 </div>
                             </div>
-                            <div class="w-full sm:w-auto mt-2 sm:mt-0">
-                                <div class="bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg flex justify-between sm:flex-col items-center sm:justify-center"><span class="block text-[10px] text-emerald-300 sm:mb-0.5">إجمالي الدخل</span><span id="dailyIncomeLabel" class="text-sm font-bold text-emerald-400">+0</span></div>
-                            </div>
                         </div>
-                        <div id="dailyPeriodStats" class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4"></div>
                         <div id="dailyEntryLog" class="space-y-3 overflow-y-auto flex-grow max-h-[600px] pr-1"></div>
                         <section id="dailyRecentTransactions" class="daily-recent-transactions" aria-labelledby="dailyRecentTransactionsTitle">
                             <div class="daily-recent-transactions-heading"><div><h4 id="dailyRecentTransactionsTitle"><i data-lucide="history"></i> آخر المعاملات</h4><p>أحدث الحركات المالية المسجلة خلال الشهر المحدد</p></div><span class="daily-recent-badge">تحديث مباشر</span></div>
@@ -1324,11 +1326,9 @@
                             <div class="work-field"><label for="adminUpcomingDate"><i data-lucide="calendar-days"></i> تاريخ العمل</label><input type="date" id="adminUpcomingDate" class="w-full p-3" onchange="window.syncUpcomingPhotogAvailability()"></div>
                             
                             <div class="work-field work-field-place"><label for="adminUpcomingPlace"><i data-lucide="map-pin"></i> مكان العمل / القاعة</label><div class="work-place-inputs"><select id="adminUpcomingPlace" class="w-full p-3"><option value="">اختر القاعة</option></select><input type="text" id="adminUpcomingCustomPlace" class="w-full p-3" placeholder="أو اكتب مكانًا مخصصًا"></div></div>
-                            
+                            <div class="work-field work-field-note"><label for="adminUpcomingNote"><i data-lucide="notebook-pen"></i> ملاحظات للفريق <span>(اختياري)</span></label><input type="text" id="adminUpcomingNote" class="w-full p-3" placeholder="مثال: التجمع قبل الموعد بنصف ساعة"></div>
                         </div>
                     </div>
-
-                    <div class="work-field work-field-note"><label for="adminUpcomingNote"><i data-lucide="notebook-pen"></i> ملاحظات للفريق <span>(اختياري)</span></label><input type="text" id="adminUpcomingNote" class="w-full p-3" placeholder="مثال: التجمع قبل الموعد بنصف ساعة"></div>
                     <div class="assignment-save-row mt-5"><p><i data-lucide="shield-check" class="w-4 h-4"></i> اختيار المصورين اختياري؛ يمكنك حفظ التكليف وإسناده لاحقًا.</p><button type="button" onclick="window.saveUpcomingAssignment()" class="assignment-save-button"><i data-lucide="user-round-plus" class="w-4 h-4"></i> حفظ التكليف</button></div>
                 </div>
               </div>
@@ -2107,9 +2107,18 @@
             if(window.lucide) lucide.createIcons();
         };
 
+        window.selectDailyHallTemplate = function(index) {
+            const template = (state.templates || [])[Number(index)];
+            if (!template) return;
+            const note = el('incomeNote'), amount = el('incomeAmount'), hall = el('dailyEntryHall');
+            if (note) note.value = template.name || '';
+            if (amount) amount.value = template.price ?? '';
+            if (hall) hall.value = '';
+        };
+
         window.renderTemplates = function() {
             const g = el('templatesGrid'); if(!g) return;
-            g.innerHTML = (state.templates || []).map((t, i) => `<button onclick="document.getElementById('incomeNote').value='${t.name}';document.getElementById('incomeAmount').value='${t.price}';" class="p-3 glass hover:bg-emerald-500/10 text-xs text-right border-r-2 border-r-emerald-500 rounded-xl flex justify-between transition"><span>${t.name}</span><span class="text-emerald-400">${t.price}</span></button>`).join('');
+            g.innerHTML = (state.templates || []).map((t, i) => `<button type="button" onclick="window.selectDailyHallTemplate(${i})" class="p-3 glass hover:bg-emerald-500/10 text-xs text-right border-r-2 border-r-emerald-500 rounded-xl flex justify-between transition"><span>${t.name}</span><span class="text-emerald-400 financial-private-value">${t.price}</span></button>`).join('');
             const e = el('templateEditList'); if(e) e.innerHTML = (state.templates || []).map((t, i) => `<div class="flex gap-2 items-center"><input type="text" value="${t.name}" onchange="state.templates[${i}].name=this.value;window.saveState();window.renderTemplates();" class="flex-grow p-1 text-xs"><input type="number" value="${t.price}" onchange="state.templates[${i}].price=parseFloat(this.value);window.saveState();window.renderTemplates();" class="w-16 p-1 text-xs"><button onclick="window.deleteTemplate(${i})" class="text-red-500 transition hover:bg-white/5 p-1 rounded"><i data-lucide="trash-2" class="w-3 h-3"></i></button></div>`).join('');
             if(window.lucide) lucide.createIcons();
         };
@@ -2387,10 +2396,7 @@
             sE.forEach(e => { if (e.type !== 'bonus' && e.type !== 'withdrawal' && e.type !== 'expense') { cBN[e.note] = (cBN[e.note] || 0) + 1; eC[e.id] = cBN[e.note]; } });
             flt.forEach(e => { r += (e.income || 0); });
             
-            const iL = el('dailyIncomeLabel'), lC = el('dailyEntryLog');
-            if(iL) iL.innerText = `+${r}`;
-            const stats = el('dailyPeriodStats');
-            if (stats) { let income=0, costs=0, jobs=0; flt.forEach(x=>{ income += x.income||0; if(x.type==='entry'){ jobs++; costs += (x.gear?.amount||0) + (x.photographers||[]).reduce((a,p)=>a+(p.totalFee||0),0); } else costs += x.totalExpenses||0; }); stats.innerHTML = [['السجلات',flt.length,'text-white'],['أيام العمل',jobs,'text-blue-300'],['إجمالي الدخل',income+' ج.م','text-emerald-400'],['إجمالي المصروفات',costs+' ج.م','text-red-400'],['الصافي', (income-costs)+' ج.م',income>=costs?'text-emerald-400':'text-red-400']].map(x=>`<div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center"><div class="text-[10px] text-zinc-400">${x[0]}</div><b class="text-sm ${x[2]}">${x[1]}</b></div>`).join(''); }
+            const lC = el('dailyEntryLog');
             if(!lC) return;
             
             lC.innerHTML = flt.slice().reverse().map(e => {
@@ -4859,32 +4865,45 @@ body.financial-values-hidden .financial-private-value{filter:blur(7px);opacity:.
 (function(){
   const storageKey='studio_financial_values_hidden';
   const moneyIds=['stat-revenue','stat-expenses','stat-photog-wages','stat-profit','reportTotalWages','reportNetProfit','reportAvailablePhotogs','dailyIncomeLabel','totalCalc','balanceCalc','totalPendingPayrollDisplay'];
-  const privatePanels=['reportPhotographers','reportHalls','dailyEntryLog','payrollList'];
   const $=id=>document.getElementById(id);
   function addPrivacyClasses(){
     moneyIds.forEach(id=>$(id)?.classList.add('financial-private-value'));
-    privatePanels.forEach(id=>$(id)?.classList.add('financial-private-panel'));
-    document.querySelectorAll('#dashboardUpcomingBookings [class*="text-emerald"],#dashboardUpcomingBookings [class*="text-red"],#recentBookings [class*="text-emerald"],#recentBookings [class*="text-red"]').forEach(el=>el.classList.add('financial-private-value'));
-    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT);let node;while(node=walker.nextNode()){if(node.children.length===0&&/\d[\d,.]*\s*(ج\.م|جنيه|EGP)/i.test(node.textContent||''))node.classList.add('financial-private-value');}
+    // Wrap only monetary numerals in mixed text; labels and surrounding content stay readable.
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    const nodes=[];let node;
+    while(node=walker.nextNode()){
+      const parent=node.parentElement;
+      if(!parent||parent.closest('.financial-private-value')||parent.closest('script,style,textarea,input,button'))continue;
+      const valueText=node.nodeValue||'';
+      const financialContext=/ج\.م|جنيه|EGP|إيراد|الدخل|مصروف|أجور|تكلفة|صافي|ربح|مبلغ|مستحق|إيجار/i.test(parent.textContent||'');
+      if(financialContext&&/\d/.test(valueText))nodes.push(node);
+    }
+    nodes.forEach(textNode=>{
+      const text=textNode.nodeValue,fragment=document.createDocumentFragment();
+      const re=/[-+]?\d[\d,.]*(?:\s*(?:ج\.م|جنيه|EGP))?/gi;let last=0,m;
+      while((m=re.exec(text))){if(m.index>last)fragment.append(document.createTextNode(text.slice(last,m.index)));const span=document.createElement('span');span.className='financial-private-value';span.textContent=m[0];fragment.append(span);last=re.lastIndex;}
+      if(last<text.length)fragment.append(document.createTextNode(text.slice(last)));
+      if(last)textNode.parentNode.replaceChild(fragment,textNode);
+    });
   }
   function setHidden(hidden,save=true){
     document.body.classList.toggle('financial-values-hidden',hidden);
     const b=$('financialVisibilityToggle');if(!b)return;
-    b.classList.toggle('is-hidden',hidden);b.setAttribute('aria-pressed',hidden?'true':'false');b.setAttribute('aria-label',hidden?'إظهار المبالغ والمستحقات':'إخفاء المبالغ والمستحقات');b.title=hidden?'إظهار المبالغ والمستحقات':'إخفاء المبالغ والمستحقات';
-    b.innerHTML=`<i data-lucide="${hidden?'eye-off':'eye'}"></i><span class="visibility-label">${hidden?'إظهار المبالغ':'إخفاء المبالغ'}</span><span class="visibility-dot"></span>`;
+    b.classList.toggle('is-hidden',hidden);b.setAttribute('aria-pressed',hidden?'true':'false');b.setAttribute('aria-label',hidden?'إظهار الأرقام المالية':'إخفاء الأرقام المالية');b.title=hidden?'إظهار الأرقام المالية':'إخفاء الأرقام المالية';
+    b.innerHTML=`<i data-lucide="${hidden?'eye-off':'eye'}"></i><span class="visibility-label">${hidden?'إظهار الأرقام':'إخفاء الأرقام'}</span><span class="visibility-dot"></span>`;
     if(save)localStorage.setItem(storageKey,hidden?'1':'0');
     if(window.lucide)window.lucide.createIcons();
   }
   function injectButton(){
     if($('financialVisibilityToggle'))return;
     const nav=document.querySelector('#mainContent nav');if(!nav)return;
-    const tools=nav.querySelector('.flex.items-center.gap-3.w-full');if(!tools)return;
-    const b=document.createElement('button');b.id='financialVisibilityToggle';b.type='button';b.className='financial-visibility-toggle';b.onclick=()=>setHidden(!document.body.classList.contains('financial-values-hidden'));tools.insertBefore(b,tools.lastElementChild);
+    const brand=nav.children[0],tools=nav.querySelector('.flex.items-center.gap-3.w-full');if(!brand||!tools)return;
+    const b=document.createElement('button');b.id='financialVisibilityToggle';b.type='button';b.className='financial-visibility-toggle';b.onclick=()=>setHidden(!document.body.classList.contains('financial-values-hidden'));brand.appendChild(b);
+    const exit=tools.querySelector('button[onclick*="adminLogout"]');if(exit)brand.appendChild(exit);
     setHidden(localStorage.getItem(storageKey)==='1',false);addPrivacyClasses();
   }
   const observer=new MutationObserver(()=>{addPrivacyClasses();});
   document.addEventListener('DOMContentLoaded',()=>{injectButton();addPrivacyClasses();observer.observe(document.body,{childList:true,subtree:true});});
-  const oldRefresh=window.refreshAllViews;if(oldRefresh)window.refreshAllViews=function(){const r=oldRefresh.apply(this,arguments);setTimeout(addPrivacyClasses,0);return r};
 })();
 </script>
 
@@ -6044,8 +6063,295 @@ window.selectPersonalWithdrawalType=function(button,type){
   @media(max-width:390px){.daily-tool-external-fields{grid-template-columns:minmax(0,1fr) minmax(0,.7fr)}.daily-tool-external-fields button{grid-column:1/-1}.daily-tool-bonus-fields{grid-template-columns:minmax(0,1fr) minmax(0,.7fr)}}
 </style>
 
+
+<style id="responsive-daily-fields-and-main-nav">
+  /* الحقول الأربعة تحت بطاقات القاعات: أربعة أعمدة واسعة، ثم التفاف مرن عند ضيق المساحة */
+  #tab-inventory #dailyEntryFormContainer .daily-unified-fields{
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:.7rem;width:100%;min-width:0
+  }
+  #tab-inventory #dailyEntryFormContainer .daily-unified-fields>*{width:100%;min-width:0;max-width:100%}
+  #tab-inventory #dailyEntryFormContainer .daily-unified-field{min-width:0}
+  #tab-inventory #dailyEntryFormContainer .daily-unified-field input,
+  #tab-inventory #dailyEntryFormContainer .daily-unified-field select{width:100%;min-width:0}
+  #tab-inventory #dailyEntryFormContainer .daily-unified-field p{line-height:1.5;overflow-wrap:anywhere}
+  @media(max-width:900px){
+    #tab-inventory #dailyEntryFormContainer .daily-unified-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.6rem}
+  }
+  @media(max-width:420px){
+    #tab-inventory #dailyEntryFormContainer .daily-unified-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.45rem}
+    #tab-inventory #dailyEntryFormContainer .daily-unified-fields input,
+    #tab-inventory #dailyEntryFormContainer .daily-unified-fields select{padding:.65rem .55rem!important;font-size:.72rem!important}
+  }
+
+  /* قائمة الأقسام تلتف تلقائيًا على صفوف عند تضييق المتصفح بدل إخفاء الأزرار بالتمرير */
+  @media(max-width:760px){
+    #mainContent>nav>div:nth-child(2){
+      display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))!important;
+      align-items:stretch!important;justify-content:stretch!important;gap:.4rem!important;
+      width:100%!important;overflow:visible!important;flex-wrap:wrap!important;padding:0!important
+    }
+    #mainContent>nav>div:nth-child(2)>button{
+      width:100%!important;min-width:0!important;max-width:100%!important;white-space:normal!important;
+      justify-content:flex-start!important;overflow-wrap:anywhere;line-height:1.35
+    }
+    #mainContent>nav>div:nth-child(3){width:100%!important;min-width:0!important;flex-wrap:wrap!important;gap:.5rem!important}
+    #mainContent>nav .global-month-filter-shell{flex:1 1 100%!important;min-width:0!important;max-width:100%!important}
+  }
+  @media(max-width:430px){
+    #mainContent>nav>div:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #mainContent>nav>div:nth-child(2)>button{min-height:42px!important;padding:.52rem .55rem!important;font-size:.64rem!important}
+    #mainContent>nav>div:nth-child(3){flex-direction:row!important;align-items:stretch!important}
+    #mainContent>nav .global-month-filter-shell{flex-basis:100%!important}
+  }
+</style>
+
+
+<style id="fixed-toolbar-money-only-and-upcoming-responsive">
+  /* اسم الاستوديو وأدوات الإغلاق وإخفاء الأرقام تبقى دائمًا في رأس الشريط */
+  #mainContent>nav>div:first-child{position:sticky!important;top:0;z-index:5;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:.55rem!important;padding:.55rem!important;background:linear-gradient(180deg,rgba(18,21,32,.99),rgba(18,21,32,.94));border-radius:.8rem;}
+  #mainContent>nav>div:first-child h2{display:block!important;flex:1 1 120px;min-width:0;white-space:nowrap;}
+  #mainContent>nav>div:first-child #financialVisibilityToggle,
+  #mainContent>nav>div:first-child button[onclick*="adminLogout"]{flex:0 0 auto!important;width:auto!important;max-width:100%;min-height:36px;padding:.4rem .6rem!important;white-space:nowrap;font-size:.62rem!important;}
+  #mainContent>nav>div:nth-child(3){margin-top:0!important;}
+  body.financial-values-hidden .financial-private-value{filter:blur(7px)!important;opacity:.48!important;user-select:none!important;pointer-events:none!important;}
+  body.financial-values-hidden .financial-private-panel{filter:none!important;opacity:1!important;pointer-events:auto!important;}
+  .dashboard-upcoming-shell{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:1rem!important;width:100%;min-width:0;}
+  .dashboard-upcoming-panel{width:100%;min-width:0;max-width:100%;max-height:none!important;overflow:hidden;}
+  #dashboardUpcomingBookings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-content:start;gap:.75rem;min-width:0;width:100%;max-height:min(62vh,720px);overflow-y:auto;padding:.2rem;}
+  #dashboardUpcomingBookings>*{min-width:0;max-width:100%;}
+  @media(max-width:760px){
+    #mainContent>nav{position:sticky!important;top:0!important;}
+    #mainContent>nav>div:first-child{top:0;}
+    #mainContent>nav>div:first-child h2{font-size:.88rem!important;}
+    #mainContent>nav>div:first-child #financialVisibilityToggle .visibility-label,
+    #mainContent>nav>div:first-child button[onclick*="adminLogout"] span{display:inline!important;}
+    #mainContent>nav>div:first-child #financialVisibilityToggle,
+    #mainContent>nav>div:first-child button[onclick*="adminLogout"]{font-size:.58rem!important;padding:.38rem .48rem!important;}
+    .dashboard-upcoming-panel{padding:1rem!important;}
+    #dashboardUpcomingBookings{grid-template-columns:minmax(0,1fr);max-height:none;overflow:visible;}
+  }
+  @media(max-width:420px){
+    #mainContent>nav>div:first-child{gap:.35rem!important;}
+    #mainContent>nav>div:first-child h2{flex:1 1 100%;text-align:center;}
+    #mainContent>nav>div:first-child #financialVisibilityToggle,
+    #mainContent>nav>div:first-child button[onclick*="adminLogout"]{flex:1 1 0!important;justify-content:center!important;}
+  }
+</style>
+
+
+<style id="professional-two-row-main-toolbar">
+  /* رأس علوي موحد: اسم البرنامج وأدواته أولاً، وأزرار الأقسام في صف مستقل */
+  #mainContent{padding-right:0!important;width:min(100%,1540px)!important;margin-inline:auto!important;}
+  #mainContent>nav{
+    position:sticky!important;inset-block-start:0!important;inset-inline:auto!important;z-index:1000!important;
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(250px,auto)!important;
+    grid-template-areas:"brand tools" "sections sections"!important;align-items:center!important;
+    gap:.65rem 1rem!important;width:min(calc(100% - clamp(1rem,2.4vw,2rem)),1480px)!important;max-width:1480px!important;
+    height:auto!important;min-height:0!important;margin:0 auto 1.1rem!important;padding:.8rem clamp(.85rem,2vw,1.4rem)!important;
+    overflow:visible!important;border:1px solid rgba(148,163,184,.16)!important;border-top:0!important;
+    border-radius:0 0 1.2rem 1.2rem!important;background:linear-gradient(135deg,rgba(18,21,32,.98),rgba(8,11,18,.97))!important;
+    box-shadow:0 14px 35px rgba(0,0,0,.32)!important;backdrop-filter:blur(20px)!important;
+  }
+  #mainContent>nav:before{height:2px!important;}
+  #mainContent>nav>div:first-child{
+    grid-area:brand!important;position:static!important;top:auto!important;z-index:auto!important;
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-flow:row wrap!important;
+    gap:.6rem!important;width:auto!important;min-width:0;padding:.2rem!important;margin:0!important;
+    border:0!important;border-radius:0!important;background:transparent!important;
+  }
+  #mainContent>nav>div:first-child>i{width:1.8rem!important;height:1.8rem!important;flex:none!important;}
+  #mainContent>nav>div:first-child h2{display:block!important;flex:1 1 140px!important;min-width:110px!important;margin:0!important;font-size:clamp(.86rem,1.4vw,1.05rem)!important;line-height:1.25!important;white-space:nowrap!important;}
+  #mainContent>nav>div:first-child #financialVisibilityToggle,
+  #mainContent>nav>div:first-child button[onclick*="adminLogout"]{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.42rem!important;
+    flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;min-height:37px!important;
+    padding:.42rem .65rem!important;border-radius:.72rem!important;font-size:.62rem!important;font-weight:800!important;
+    white-space:nowrap!important;box-shadow:0 4px 12px rgba(0,0,0,.14);}
+  #mainContent>nav>div:first-child #financialVisibilityToggle{border-color:rgba(96,165,250,.22)!important;background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(15,23,42,.48))!important;color:#dbeafe!important;}
+  #mainContent>nav>div:first-child button[onclick*="adminLogout"]{border:1px solid rgba(248,113,113,.22)!important;background:linear-gradient(135deg,rgba(244,63,94,.12),rgba(15,23,42,.42))!important;color:#fecdd3!important;}
+  #mainContent>nav>div:first-child #financialVisibilityToggle:hover,
+  #mainContent>nav>div:first-child button[onclick*="adminLogout"]:hover{transform:translateY(-1px);filter:brightness(1.12);}
+  #mainContent>nav>div:nth-child(2){
+    grid-area:sections!important;display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;
+    gap:.42rem!important;width:100%!important;min-width:0!important;margin:0!important;padding:.55rem 0 0!important;
+    overflow:visible!important;border-top:1px solid rgba(148,163,184,.12);}
+  #mainContent>nav>div:nth-child(2)>button{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.48rem!important;
+    flex:0 1 auto!important;width:auto!important;min-width:max-content!important;min-height:39px!important;
+    padding:.48rem .78rem!important;border:1px solid rgba(148,163,184,.11)!important;border-radius:.7rem!important;
+    background:rgba(255,255,255,.025)!important;color:#cbd5e1!important;font-size:.68rem!important;font-weight:750!important;
+    white-space:nowrap!important;transition:background .18s,border-color .18s,color .18s,transform .18s!important;}
+  #mainContent>nav>div:nth-child(2)>button:hover{background:rgba(225,29,72,.1)!important;border-color:rgba(225,29,72,.28)!important;color:#fff!important;transform:translateY(-1px);}
+  #mainContent>nav>div:nth-child(2)>button.is-active{border-color:rgba(225,29,72,.38)!important;background:linear-gradient(110deg,rgba(225,29,72,.2),rgba(225,29,72,.06))!important;color:#fff!important;box-shadow:inset 0 -2px #e11d48!important;}
+  #mainContent>nav>div:last-child{
+    grid-area:tools!important;display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-end!important;
+    gap:.5rem!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important;}
+  #mainContent>nav .global-month-filter-shell{flex:0 1 auto!important;width:auto!important;min-width:240px!important;max-width:100%!important;}
+  @media(max-width:760px){
+    #mainContent>nav{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"brand" "sections" "tools"!important;width:calc(100% - 1rem)!important;margin:0 auto .85rem!important;padding:.65rem .7rem!important;gap:.48rem!important;}
+    #mainContent>nav>div:first-child{gap:.4rem!important;}
+    #mainContent>nav>div:first-child h2{flex:1 1 125px!important;min-width:100px!important;font-size:.85rem!important;}
+    #mainContent>nav>div:first-child #financialVisibilityToggle,
+    #mainContent>nav>div:first-child button[onclick*="adminLogout"]{min-height:35px!important;padding:.36rem .5rem!important;font-size:.58rem!important;}
+    #mainContent>nav>div:nth-child(2){justify-content:flex-start!important;gap:.35rem!important;padding-top:.48rem!important;}
+    #mainContent>nav>div:nth-child(2)>button{flex:1 1 125px!important;min-width:0!important;min-height:38px!important;padding:.45rem .55rem!important;font-size:.64rem!important;}
+    #mainContent>nav>div:last-child{justify-content:stretch!important;width:100%!important;}
+    #mainContent>nav .global-month-filter-shell{flex:1 1 100%!important;width:100%!important;min-width:0!important;}
+  }
+  @media(max-width:420px){
+    #mainContent>nav>div:first-child{display:grid!important;grid-template-columns:auto minmax(0,1fr) repeat(2,minmax(0,auto))!important;gap:.35rem!important;}
+    #mainContent>nav>div:first-child>i{width:1.5rem!important;height:1.5rem!important;}
+    #mainContent>nav>div:first-child h2{grid-column:auto!important;min-width:0!important;font-size:.76rem!important;}
+    #mainContent>nav>div:first-child #financialVisibilityToggle,
+    #mainContent>nav>div:first-child button[onclick*="adminLogout"]{min-height:33px!important;padding:.32rem .42rem!important;font-size:.54rem!important;gap:.28rem!important;}
+    #mainContent>nav>div:first-child #financialVisibilityToggle svg,
+    #mainContent>nav>div:first-child button[onclick*="adminLogout"] svg{width:13px!important;height:13px!important;}
+    #mainContent>nav>div:nth-child(2)>button{flex:1 1 calc(50% - .35rem)!important;}
+  }
+</style>
+
     <link rel="stylesheet" href="./finance-ui.css">
     <script src="./finance-core.js"></script>
     <script src="./finance-ui.js"></script>
+
+<style id="assignment-note-and-calendar-assignment-flow">
+  /* Place and team notes remain aligned on one row on desktop, and wrap cleanly on mobile. */
+  #tab-halls .assignment-form-card .work-fields-grid{display:grid!important;grid-template-columns:minmax(150px,.72fr) minmax(250px,1.28fr) minmax(240px,1fr)!important;gap:.75rem!important;align-items:start!important}
+  #tab-halls .assignment-form-card .work-field-booking{grid-column:1/-1!important}
+  #tab-halls .assignment-form-card .work-field:not(.work-field-booking){grid-column:auto!important;min-width:0}
+  #tab-halls .assignment-form-card .work-field-place .work-place-inputs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.5rem!important}
+  #tab-halls .assignment-form-card .work-field-note{margin:0!important}
+  #tab-halls .assignment-form-card .work-field-note input{width:100%;min-width:0}
+  .calendar-day-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .calendar-assignment-action{display:flex;align-items:center;justify-content:center;gap:.55rem;width:100%;min-height:44px;padding:.7rem 1rem;border:1px solid rgba(96,165,250,.28);border-radius:.8rem;background:linear-gradient(110deg,rgba(59,130,246,.16),rgba(30,64,175,.18));color:#bfdbfe;font-size:.72rem;font-weight:900;transition:filter .18s,transform .18s}
+  .calendar-assignment-action:hover{filter:brightness(1.15);transform:translateY(-1px)}
+  .calendar-assignment-action svg{width:1rem;height:1rem}
+  @media(max-width:1000px){#tab-halls .assignment-form-card .work-fields-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tab-halls .assignment-form-card .work-field-booking,#tab-halls .assignment-form-card .work-field:first-of-type{grid-column:1/-1!important}#tab-halls .assignment-form-card .work-field-place,#tab-halls .assignment-form-card .work-field-note{grid-column:auto!important}}
+  @media(max-width:620px){#tab-halls .assignment-form-card .work-fields-grid{grid-template-columns:minmax(0,1fr)!important}#tab-halls .assignment-form-card .work-field-booking,#tab-halls .assignment-form-card .work-field-place,#tab-halls .assignment-form-card .work-field-note{grid-column:1!important}#tab-halls .assignment-form-card .work-field-place .work-place-inputs{grid-template-columns:minmax(0,1fr)!important}.calendar-day-actions{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script id="calendar-day-assignment-workflow">
+(() => {
+  const byId=id=>document.getElementById(id);
+  const clean=value=>String(value||'').trim().toLocaleLowerCase('ar');
+  const periodKey=value=>{const s=clean(value||'نهاري');if(s.includes('طوال')||s.includes('كامل'))return 'all';if(s.includes('ليل')||s.includes('مساء')||s.includes('عصر'))return 'evening';if(s.includes('نهار')||s.includes('صباح'))return 'day';return s;};
+  const state=()=>window.state||{};
+
+  const oldOpenDay=window.openBookingForDate;
+  if(typeof oldOpenDay==='function')window.openBookingForDate=function(date){window._calendarAssignmentDay=String(date||window.selectedCalendarDate||'');return oldOpenDay.apply(this,arguments);};
+
+  function launchCalendarAssignmentForm(chosenHall){
+    const date=String(window._calendarAssignmentDay||window.selectedCalendarDate||'');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){window.showToast?.('تعذر تحديد تاريخ اليوم من التقويم','error');return;}
+    byId('calendarActionModal')?.classList.add('hidden');
+    window.showTab?.('halls');
+    setTimeout(()=>{
+      window.toggleHallManagementPanel?.(true);
+      window.renderAdminUpcoming?.();
+      const dateInput=byId('adminUpcomingDate'),requestSelect=byId('adminUpcomingHallRequest'),placeSelect=byId('adminUpcomingPlace'),customPlace=byId('adminUpcomingCustomPlace'),shift=byId('adminUpcomingShift'),note=byId('adminUpcomingNote');
+      window._calendarAssignmentEditingId='';
+      if(requestSelect?.value)window.selectUpcomingHallRequest?.('');
+      if(dateInput){dateInput.disabled=false;dateInput.value=date;dateInput.dispatchEvent(new Event('change',{bubbles:true}));}
+      if(placeSelect)placeSelect.value='';if(customPlace)customPlace.value='';if(note)note.value='';
+      const selectedHall=String(chosenHall||window._calendarAssignmentChosenHall||'').trim();window._calendarAssignmentChosenHall='';
+      if(selectedHall&&placeSelect){let option=Array.from(placeSelect.options).find(item=>clean(item.value)===clean(selectedHall));if(!option){option=document.createElement('option');option.value=selectedHall;option.textContent=selectedHall;placeSelect.appendChild(option);}placeSelect.value=option.value;}
+      document.querySelectorAll('.admin-upcoming-photog').forEach(box=>{box.checked=false;box.disabled=false;});
+      const dayJobs=(state().upcomingJobs||[]).filter(job=>String(job.date||'')===date&&(!selectedHall||clean(job.place||job.title)===clean(selectedHall)));
+      if(dayJobs.length===1){
+        const job=dayJobs[0];
+        if(job.hallRequestId){window.selectUpcomingHallRequest?.(String(job.hallRequestId));}
+        else{
+          window._calendarAssignmentEditingId=String(job.id||'');
+          if(placeSelect){const option=Array.from(placeSelect.options).find(item=>clean(item.value)===clean(job.place));if(option)placeSelect.value=option.value;else if(customPlace)customPlace.value=job.place||'';}
+          if(shift){const option=Array.from(shift.options).find(item=>periodKey(item.value)===periodKey(job.shift));if(option)shift.value=option.value;window.syncUpcomingShiftOptions?.();}
+          if(note)note.value=job.note||'';
+          document.querySelectorAll('.admin-upcoming-photog').forEach(box=>box.checked=(job.photographers||[]).map(String).includes(String(box.value)));
+        }
+      }
+      window.syncUpcomingPhotogAvailability?.();
+      const form=document.querySelector('#tab-halls .assignment-form-card');
+      form?.scrollIntoView({behavior:'smooth',block:'start'});
+      form?.classList.add('calendar-assignment-focus');
+      setTimeout(()=>form?.classList.remove('calendar-assignment-focus'),1800);
+    },100);
+  };
+
+  window._launchCalendarAssignmentForm=launchCalendarAssignmentForm;
+
+  const originalAvailabilitySync=window.syncUpcomingPhotogAvailability;
+  if(typeof originalAvailabilitySync==='function')window.syncUpcomingPhotogAvailability=function(){
+    const data=state(),jobs=data.upcomingJobs||[],editId=String(window._calendarAssignmentEditingId||''),date=String(byId('adminUpcomingDate')?.value||''),editJob=jobs.find(job=>String(job.id||'')===editId);
+    if(!editJob||String(editJob.date||'')!==date)return originalAvailabilitySync.apply(this,arguments);
+    data.upcomingJobs=jobs.filter(job=>String(job.id||'')!==editId);
+    try{return originalAvailabilitySync.apply(this,arguments);}finally{data.upcomingJobs=jobs;}
+  };
+
+  // A matching date/place/shift is edited in place, never duplicated.
+  const previousSave=window.saveUpcomingAssignment;
+  if(typeof previousSave==='function')window.saveUpcomingAssignment=function(){
+    const requestId=String(byId('adminUpcomingHallRequest')?.value||'');
+    const date=String(byId('adminUpcomingDate')?.value||'');
+    const place=String(byId('adminUpcomingCustomPlace')?.value||'').trim()||String(byId('adminUpcomingPlace')?.value||'').trim();
+    const shift=String(byId('adminUpcomingShift')?.value||'نهاري');
+    const note=String(byId('adminUpcomingNote')?.value||'').trim();
+    const photographers=Array.from(document.querySelectorAll('.admin-upcoming-photog:checked')).map(box=>String(box.value));
+    if(window._calendarAssignmentDay&&date===window._calendarAssignmentDay&&!photographers.length){window.showToast?.('اختر مصورًا واحدًا على الأقل لهذا التكليف','error');return false;}
+    if(date&&place){
+      const jobs=state().upcomingJobs||[];
+      const existing=jobs.find(job=>String(job.date||'')===date&&clean(job.place||job.title)===clean(place)&&periodKey(job.shift||'نهاري')===periodKey(shift));
+      if(existing){
+        existing.date=date;existing.place=place;existing.shift=shift;existing.note=note;existing.photographers=photographers;
+        if(requestId){const request=(state().hallRequests||[]).find(item=>String(item.id)===requestId);if(request){existing.hallRequestId=requestId;existing.hallId=request.hallId;}}
+        window.saveState?.();window.renderAdminUpcoming?.();window.refreshAllViews?.();window.showToast?.('تم تحديث التكليف الموجود بدلًا من تكراره');
+        setTimeout(()=>byId('adminUpcomingList')?.scrollIntoView({behavior:'smooth',block:'center'}),180);
+        window._calendarAssignmentDay='';window._calendarAssignmentEditingId='';
+        return true;
+      }
+    }
+    const result=previousSave.apply(this,arguments);
+    if(result!==false){setTimeout(()=>byId('adminUpcomingList')?.scrollIntoView({behavior:'smooth',block:'center'}),180);window._calendarAssignmentDay='';window._calendarAssignmentEditingId='';}
+    return result;
+  };
+})();
+</script>
+<style id="calendar-hall-picker-style">
+#calendarHallPicker{position:fixed;inset:0;z-index:520;display:grid;place-items:center;padding:1rem;background:rgba(2,6,14,.78);backdrop-filter:blur(12px)}
+#calendarHallPicker.hidden{display:none}
+#calendarHallPicker .picker-card{width:min(100%,34rem);max-height:min(88dvh,44rem);overflow:auto;border:1px solid rgba(34,211,238,.23);border-radius:1.5rem;background:linear-gradient(150deg,rgba(19,26,40,.98),rgba(7,9,15,.99));box-shadow:0 30px 100px rgba(0,0,0,.65);padding:1.35rem}
+#calendarHallPicker .hall-choice{display:flex;align-items:center;gap:.9rem;text-align:right;width:100%;padding:.9rem;border:1px solid rgba(255,255,255,.09);border-radius:1rem;background:rgba(255,255,255,.035);color:#f4f4f5;transition:.18s}
+#calendarHallPicker .hall-choice:hover{border-color:rgba(34,211,238,.48);background:rgba(34,211,238,.09);transform:translateY(-1px)}
+#calendarHallPicker .hall-choice-icon{display:grid;place-items:center;width:2.75rem;height:2.75rem;flex:none;border-radius:.9rem;background:rgba(34,211,238,.1);color:#67e8f9}
+@media(max-width:640px){#calendarHallPicker{align-items:end;padding:.45rem}#calendarHallPicker .picker-card{width:100%;max-height:85dvh;border-radius:1.35rem 1.35rem .85rem .85rem;padding:1rem}}
+</style>
+<script id="calendar-hall-picker-workflow">
+(() => {
+  const state=()=>window.state||{};
+  const picker=()=>document.getElementById('calendarHallPicker');
+  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function halls(){const s=state(),names=[];(s.halls||[]).filter(h=>h.active!==false).forEach(h=>names.push(h.name));(s.templates||[]).forEach(h=>names.push(h.name));(s.dailyEntries||[]).forEach(x=>names.push(x.hall));(s.hallRequests||[]).forEach(x=>names.push(x.hallName||window.getHallById?.(x.hallId)?.name));(s.upcomingJobs||[]).forEach(x=>names.push(x.place||x.title));return [...new Set(names.map(x=>String(x||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));}
+  function showHallPicker(mode){
+    const date=String(window._calendarAssignmentDay||window.selectedCalendarDate||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){window.showToast?.('تعذر تحديد تاريخ اليوم من التقويم','error');return;}
+    let modal=picker();if(!modal){modal=document.createElement('div');modal.id='calendarHallPicker';modal.className='hidden';document.body.appendChild(modal);}
+    modal.dataset.mode=mode;modal.dataset.date=date;
+    const title=mode==='assignment'?'اختر القاعة للتكليف':'اختر القاعة لتسجيل اليومية';
+    const list=halls();
+    modal.innerHTML=`<section class="picker-card" role="dialog" aria-modal="true" aria-labelledby="calendarHallPickerTitle"><header class="flex items-start justify-between gap-3 mb-5"><div><span class="inline-flex items-center gap-2 text-[10px] font-bold tracking-wide text-cyan-200 bg-cyan-400/10 border border-cyan-300/15 px-3 py-1.5 rounded-full"><i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>${esc(date)}</span><h2 id="calendarHallPickerTitle" class="text-xl font-black text-white mt-3">${title}</h2><p class="text-xs text-zinc-400 mt-1">اختر القاعة، وسنفتح النموذج المناسب لهذا اليوم.</p></div><button type="button" aria-label="إغلاق" onclick="window.closeCalendarHallPicker()" class="grid place-items-center w-9 h-9 rounded-xl bg-white/5 text-zinc-300 hover:text-white hover:bg-white/10"><i data-lucide="x" class="w-4 h-4"></i></button></header><div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="calendarHallPickerChoices">${list.map((name,i)=>`<button type="button" class="hall-choice" data-hall="${esc(name)}"><span class="hall-choice-icon"><i data-lucide="${mode==='assignment'?'users-round':'building-2'}" class="w-5 h-5"></i></span><span class="min-w-0 flex-1"><b class="block text-sm truncate">${esc(name)}</b><small class="block text-[10px] text-zinc-500 mt-1">${mode==='assignment'?'تكليف مصورين':'تسجيل يومية'}</small></span><i data-lucide="chevron-left" class="w-4 h-4 text-zinc-500"></i></button>`).join('')||'<p class="col-span-full text-center text-sm text-zinc-400 p-6 rounded-xl bg-white/5">لا توجد قاعات مسجلة بعد. أضف قاعة من قسم إدارة القاعات أولًا.</p>'}</div></section>`;
+    modal.querySelectorAll('#calendarHallPickerChoices .hall-choice').forEach(button=>button.addEventListener('click',()=>window.chooseCalendarHall(button.dataset.hall)));
+    modal.classList.remove('hidden');if(window.lucide)window.lucide.createIcons();
+  }
+  window.closeCalendarHallPicker=function(){picker()?.classList.add('hidden');};
+  window.chooseCalendarHall=function(name){const modal=picker();if(!modal)return;const hall=String(name||'').trim(),mode=modal.dataset.mode,date=modal.dataset.date;if(!hall)return;window.closeCalendarHallPicker();window._calendarAssignmentDay=date;window.selectedCalendarDate=date;if(mode==='assignment'){window._calendarAssignmentChosenHall=hall;window._launchCalendarAssignmentForm?.(hall);}else window.openHallDailyEntry?.(hall,date);};
+  window._launchCalendarAssignmentForm=window._launchCalendarAssignmentForm||window.openCalendarAssignmentForm;
+  // The original form opener is wrapped to require a hall selection first.
+  if(typeof window._launchCalendarAssignmentForm==='function')window.openCalendarAssignmentForm=function(){showHallPicker('assignment');};
+  const originalCalendarAction=window.handleCalendarAction;
+  if(typeof originalCalendarAction==='function')window.handleCalendarAction=function(action){if(action==='entry'){showHallPicker('entry');return;}return originalCalendarAction.apply(this,arguments);};
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')window.closeCalendarHallPicker();});
+})();
+</script>
+<style id="calendar-assignment-focus-style">
+  .calendar-assignment-focus{animation:assignment-form-focus 1.8s ease;border-color:rgba(96,165,250,.7)!important;box-shadow:0 0 0 3px rgba(59,130,246,.18),0 18px 42px rgba(0,0,0,.3)!important}
+  @keyframes assignment-form-focus{0%,100%{transform:translateY(0)}25%{transform:translateY(-3px)}50%{transform:translateY(0)}}
+</style>
+
 </body>
 </html>
