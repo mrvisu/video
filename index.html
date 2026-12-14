@@ -864,6 +864,11 @@
             <div class="flex justify-between items-center mb-4 border-b border-white/10 pb-3"><h3 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="calendar-days" class="text-cyan-400"></i><span id="calendarActionDateText"></span></h3><button onclick="document.getElementById('calendarActionModal').classList.add('hidden')" class="text-zinc-400 hover:text-white"><i data-lucide="x"></i></button></div>
             <p class="text-xs text-zinc-400 mb-3">راجع حجوزات اليوم، ثم سجّل يومية مستقلة بجوار كل قاعة عملتم بها.</p>
             <div id="calendarDayAppointments" class="space-y-3 mb-1"></div>
+            <div class="calendar-entry-action-wrap">
+                <button type="button" class="calendar-entry-action" onclick="window.handleCalendarAction('entry')">
+                    <i data-lucide="notebook-pen" aria-hidden="true"></i><span>تسجيل يومية لهذا اليوم</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1164,23 +1169,13 @@
             <div class="glass p-3 mb-4 text-center text-emerald-400 font-bold text-sm flex items-center justify-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> <span class="dhikr-text transition-opacity duration-500">ألا بذكر الله تطمئن القلوب</span> <i data-lucide="sparkles" class="w-4 h-4"></i></div>
 
             <div id="tab-dashboard" class="space-y-6 animate-in fade-in duration-500">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-2">
-                    <div class="glass p-4 sm:p-5 lg:col-span-2">
+                <div class="grid grid-cols-1 gap-6 mb-2">
+                    <div class="glass p-4 sm:p-5">
                         <div class="dashboard-calendar-toolbar"><h3 class="font-bold flex items-center gap-2 text-sm"><i data-lucide="calendar" class="cinema-red w-4 h-4"></i> التقويم الشهري</h3>
                             <div class="dashboard-month-controls"><button type="button" onclick="window.changeMonth(-1)" class="dashboard-month-nav" aria-label="الشهر السابق" title="الشهر السابق"><i data-lucide="chevron-right" class="w-4 h-4"></i></button><span id="currentMonthYear" class="dashboard-month-title" aria-live="polite"></span><button type="button" onclick="window.changeMonth(1)" class="dashboard-month-nav" aria-label="الشهر التالي" title="الشهر التالي"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button type="button" onclick="window.goToCurrentMonth?.()" class="dashboard-month-today" title="الانتقال إلى الشهر الحالي">اليوم</button></div><div class="monthly-calendar-actions" role="group" aria-label="إجراءات التقويم"><button type="button" class="monthly-calendar-action monthly-calendar-action-income" onclick="window.showTab('inventory');window.toggleDailyEntryForm(true)" title="تسجيل دخل أو يومية"><i data-lucide="trending-up"></i><span>تسجيل الدخل</span></button><button type="button" class="monthly-calendar-action monthly-calendar-action-booking" onclick="window.showTab('bookings');window.toggleBookingForm(true)" title="إضافة حجز جديد"><i data-lucide="calendar-plus"></i><span>حجز جديد</span></button></div>
                         </div>
                         <div class="dashboard-weekdays grid grid-cols-7 gap-1 text-center text-[9px] text-zinc-500 mb-1"><div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div><div>سبت</div></div>
                         <div id="dashboardCalendar" class="grid grid-cols-7 gap-1 text-xs font-bold" aria-label="أيام الشهر"></div>
-                        <section id="monthlyReport" class="monthly-report-card" aria-labelledby="monthlyReportTitle">
-                          <div class="monthly-report-head"><div><h4 id="monthlyReportTitle"><i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i> تقرير حجوزات القاعات والمصورين</h4><p>مواعيد تمت أو متبقية، وأيام المصورين المسجلة من اليوميات</p></div><div class="monthly-nav"><button type="button" onclick="window.changeMonthlyReportMonth(-1)" aria-label="الشهر السابق للتقرير" title="الشهر السابق"><i data-lucide="chevron-right"></i></button><button type="button" onclick="window.goToCurrentMonthlyReport()" class="monthly-current-btn">هذا الشهر</button><button type="button" onclick="window.changeMonthlyReportMonth(1)" aria-label="الشهر التالي للتقرير" title="الشهر التالي"><i data-lucide="chevron-left"></i></button></div></div>
-                          <div id="monthlyReportLabel" class="monthly-report-label" aria-live="polite"></div>
-                          <div id="monthlyReportSummary" class="monthly-report-summary"></div>
-                          <h5 class="monthly-table-heading">حجوزات كل قاعة</h5><div id="monthlyHallTiles" class="monthly-hall-tiles"></div>
-                          <div class="monthly-photographer-heading"><h5 class="monthly-table-heading">أيام عمل المصورين</h5><span>الأقل أيامًا مسجلة يظهر أولًا</span></div><div id="monthlyPhotographersTable"></div>
-                        </section>
-                    </div>
-                    <div class="flex flex-col gap-3 lg:col-span-1 justify-center">
-                        
                     </div>
                 </div>
 
@@ -1261,34 +1256,26 @@
                         <div class="bg-white/5 p-4 rounded-xl border border-white/10 transition hover:bg-white/[0.07]">
                             <h5 class="text-xs font-bold mb-3">المصورين وأجورهم</h5>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="dailyPhotographerList"></div>
-                            <div class="mt-3 p-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.04]">
-                                <div class="flex items-center gap-2 mb-2"><i data-lucide="user-round-plus" class="w-4 h-4 text-amber-300"></i><span class="text-[11px] font-bold text-amber-200">إضافة مصور خارجي لهذه اليومية</span></div>
-                                <div class="grid grid-cols-1 sm:grid-cols-[1fr_130px_auto] gap-2"><input id="externalPhotographerName" type="text" class="p-2 text-xs" placeholder="اسم المصور الخارجي"><input id="externalPhotographerFee" type="number" min="0" class="p-2 text-xs" placeholder="الأجر (ج.م)"><button type="button" onclick="window.addExternalDailyPhotographer()" class="bg-amber-500/15 border border-amber-400/25 text-amber-200 hover:bg-amber-500/25 px-3 py-2 rounded-lg text-xs font-bold">إضافة للقائمة</button></div>
-                                <div id="externalDailyPhotographers" class="space-y-2 mt-2"></div>
-                            </div>
-                            
-                            <div class="mt-4 pt-3 border-t border-white/10 flex flex-col gap-2">
-                                <h6 class="text-[11px] font-bold text-emerald-400">إيجار معدات للاستوديو (تخصم من الإيراد وتضاف للمستأجر منه)</h6>
-                                <div class="flex flex-col sm:flex-row gap-2 items-center">
-                                    <i data-lucide="video" class="w-4 h-4 text-blue-400 hidden sm:block"></i>
-                                    <input type="text" id="gearRentalNote" placeholder="وصف معدات الإيجار (مثال: كاميرا سوني)" class="flex-grow w-full sm:w-auto text-xs bg-black/50 border border-white/10 rounded-lg p-2 transition focus:border-indigo-500">
-                                    <select id="gearRentalType" class="w-full sm:w-auto text-xs bg-black/50 border border-white/10 rounded-lg p-2 text-zinc-300 transition focus:border-indigo-500">
-                                        <option value="external">من خارجي (مكتب/شخص)</option>
-                                    </select>
-                                    <input type="number" id="gearRentalAmount" placeholder="التكلفة" class="w-full sm:w-20 text-xs bg-black/50 border border-white/10 rounded-lg sm:text-center p-2 transition focus:border-indigo-500">
-                                </div>
-                            </div>
+                        </div>
+                        <div class="daily-transaction-tools" aria-label="إجراءات إضافية للمعاملة اليومية">
+                            <section class="daily-transaction-tool daily-tool-bonus">
+                                <h5 class="daily-transaction-tool-title"><i data-lucide="gift" aria-hidden="true"></i><span>صرف مكافأة لمصور</span></h5>
+                                <div class="daily-tool-bonus-fields"><select id="adminBonusPhotog"><option value="">اختر المصور</option></select><input type="number" id="adminBonusAmount" placeholder="المبلغ"></div>
+                                <input type="text" id="adminBonusNote" placeholder="السبب (اختياري)">
+                                <button type="button" onclick="window.adminAddBonus()">تأكيد المكافأة</button>
+                            </section>
+                            <section class="daily-transaction-tool daily-tool-gear">
+                                <h5 class="daily-transaction-tool-title"><i data-lucide="video" aria-hidden="true"></i><span>إيجار معدات للاستوديو</span></h5>
+                                <p class="daily-transaction-tool-hint">يُخصم من الإيراد ويُضاف للمستأجر منه.</p>
+                                <div class="daily-tool-gear-fields"><input type="text" id="gearRentalNote" placeholder="وصف المعدات (مثال: كاميرا سوني)"><select id="gearRentalType"><option value="external">من خارجي (مكتب/شخص)</option></select><input type="number" id="gearRentalAmount" placeholder="التكلفة"></div>
+                            </section>
+                            <section class="daily-transaction-tool daily-tool-external">
+                                <h5 class="daily-transaction-tool-title"><i data-lucide="user-round-plus" aria-hidden="true"></i><span>إضافة مصور خارجي لهذه اليومية</span></h5>
+                                <div class="daily-tool-external-fields"><input id="externalPhotographerName" type="text" placeholder="اسم المصور الخارجي"><input id="externalPhotographerFee" type="number" min="0" placeholder="الأجر (ج.م)"><button type="button" onclick="window.addExternalDailyPhotographer()">إضافة للقائمة</button></div>
+                                <div id="externalDailyPhotographers" class="space-y-2"></div>
+                            </section>
                         </div>
                         <button id="btnSaveEntry" onclick="window.recordUnifiedTransaction()" class="w-full btn-grad p-4 rounded-xl font-bold">تنفيذ وحفظ</button>
-                        <div class="glass p-4 border border-purple-500/30 rounded-xl space-y-3 transition hover:border-purple-500/50 shadow-[0_0_15px_rgba(168,85,247,0.1)] mt-6">
-                            <h5 class="text-sm font-bold text-purple-400 flex items-center gap-2"><i data-lucide="gift" class="w-4 h-4"></i> صرف مكافأة لمصور</h5>
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <select id="adminBonusPhotog" class="flex-grow p-2 text-xs glass"><option value="">اختر المصور</option></select>
-                                <input type="number" id="adminBonusAmount" placeholder="المبلغ" class="w-full sm:w-24 p-2 text-xs glass">
-                            </div>
-                            <input type="text" id="adminBonusNote" placeholder="السبب (اختياري)" class="w-full p-2 text-xs glass">
-                            <button onclick="window.adminAddBonus()" class="w-full bg-purple-600 p-3 rounded-lg text-xs font-bold transition hover:bg-purple-700">تأكيد المكافأة</button>
-                        </div>
                     </div>
                     <div class="glass p-4 sm:p-6 flex flex-col h-full min-h-[400px]">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-4 border-b border-white/10 gap-3">
@@ -3567,7 +3554,13 @@
     box.innerHTML=`${bookingsHtml}<div><div class="flex items-center justify-between gap-2 mb-2"><h4 class="text-xs font-bold text-white flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-cyan-300"></i> يوميات القاعات</h4><span class="text-[9px] text-zinc-500">${names.length} قاعة</span></div><div class="space-y-2">${cards||'<p class="text-center text-zinc-500 text-xs p-4 rounded-xl bg-white/[0.025]">أضف القاعات من قسم إدارة القاعات لبدء التسجيل.</p>'}</div></div>${unmatchedHtml}`;
     $('calendarActionModal')?.classList.remove('hidden');if(window.lucide)window.lucide.createIcons();
   };
-  window.handleCalendarAction=function(){ $('calendarActionModal')?.classList.add('hidden'); };
+  window.handleCalendarAction=function(action){
+    $('calendarActionModal')?.classList.add('hidden');
+    if(action!=='entry')return;
+    window.showTab('inventory');window.currentEditEntryId=null;window.toggleDailyEntryForm(true);
+    const dateInput=$('dailyEntryDate');if(dateInput)dateInput.value=window.selectedCalendarDate||today();
+    window.renderPhotographers?.();
+  };
 
   window.renderCalendar=function(){
     const cal=$('dashboardCalendar');if(!cal)return;
@@ -5869,5 +5862,190 @@ window.selectPersonalWithdrawalType=function(button,type){
   }
 </style>
 
+<style id="daily-photographer-cards-redesign">
+  /* بطاقات أجور المصورين ضمن المعاملة المالية اليومية */
+  #tab-inventory #dailyEntryFormContainer #dailyPhotographerList{
+    display:grid!important;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important;
+    align-items:stretch!important;
+    gap:.75rem!important;
+    margin-top:.15rem;
+  }
+  #tab-inventory #dailyEntryFormContainer #dailyPhotographerList>div{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(132px,.48fr)!important;
+    align-items:center!important;
+    gap:.8rem!important;
+    min-width:0!important;
+    padding:.85rem .95rem!important;
+    border:1px solid rgba(148,163,184,.16)!important;
+    border-right:3px solid rgba(52,211,153,.58)!important;
+    border-radius:1rem!important;
+    background:linear-gradient(135deg,rgba(15,31,31,.82),rgba(15,19,27,.94))!important;
+    box-shadow:0 8px 20px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.025);
+    transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+  }
+  #tab-inventory #dailyEntryFormContainer #dailyPhotographerList>div:hover{
+    transform:translateY(-2px);
+    border-color:rgba(52,211,153,.3)!important;
+    box-shadow:0 12px 26px rgba(0,0,0,.24),0 0 18px rgba(16,185,129,.045);
+  }
+  #tab-inventory #dailyEntryFormContainer #dailyPhotographerList>div:has(.daily-photog-check:checked){
+    border-color:rgba(52,211,153,.38)!important;
+    border-right-color:#34d399!important;
+    background:linear-gradient(135deg,rgba(6,78,59,.25),rgba(15,19,27,.96))!important;
+    box-shadow:inset 0 0 0 1px rgba(52,211,153,.06),0 8px 22px rgba(0,0,0,.18);
+  }
+  #tab-inventory #dailyPhotographerList>div>label{
+    display:flex!important;
+    align-items:flex-start!important;
+    gap:.7rem!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  #tab-inventory #dailyPhotographerList .daily-photog-check{
+    width:1.1rem!important;height:1.1rem!important;flex:0 0 1.1rem!important;
+    margin:.12rem 0 0!important;accent-color:#34d399!important;cursor:pointer;
+  }
+  #tab-inventory #dailyPhotographerList>div>label>div{
+    display:flex!important;flex-direction:column!important;justify-content:center!important;
+    gap:.32rem!important;min-width:0!important;
+  }
+  #tab-inventory #dailyPhotographerList>div>label>div>div:first-child{
+    display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+    gap:.35rem .55rem!important;min-width:0!important;
+  }
+  #tab-inventory #dailyPhotographerList>div>label>div>div:first-child>span{
+    color:#f4f4f5!important;font-size:.82rem!important;font-weight:800!important;
+    line-height:1.4!important;overflow-wrap:anywhere;
+  }
+  #tab-inventory #dailyPhotographerList>div>label>div>div:first-child>div{align-items:center!important}
+  #tab-inventory #dailyPhotographerList>div>label>div>span.flex{
+    display:flex!important;flex-wrap:wrap!important;gap:.28rem!important;margin:.05rem 0 0!important;
+  }
+  #tab-inventory #dailyPhotographerList>div>label>div>span.flex>span{
+    display:inline-flex!important;align-items:center!important;min-height:1.35rem!important;
+    padding:.22rem .42rem!important;border:1px solid rgba(148,163,184,.12)!important;
+    border-radius:.48rem!important;background:rgba(255,255,255,.035)!important;
+    font-size:.56rem!important;line-height:1.25!important;white-space:normal!important;
+  }
+  #tab-inventory #dailyPhotographerList>div>div:last-child{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:.45rem!important;min-width:0!important;width:100%!important;
+  }
+  #tab-inventory #dailyPhotographerList>div>div:last-child>div:first-child{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:.4rem!important;min-width:0!important;padding:.38rem .48rem!important;
+    border:1px solid rgba(52,211,153,.16)!important;border-radius:.68rem!important;
+    background:rgba(16,185,129,.055)!important;
+  }
+  #tab-inventory #dailyPhotographerList>div>div:last-child>div:first-child>span{
+    flex:none!important;color:#a1a1aa!important;font-size:.61rem!important;font-weight:700!important;
+  }
+  #tab-inventory #dailyPhotographerList input[id^="entry-fee-"]{
+    width:clamp(74px,7vw,98px)!important;min-width:0!important;min-height:36px!important;
+    padding:.35rem .45rem!important;border:1px solid rgba(52,211,153,.22)!important;
+    border-radius:.55rem!important;background:rgba(2,12,10,.68)!important;
+    color:#6ee7b7!important;font-size:.82rem!important;font-weight:800!important;
+    text-align:center!important;direction:ltr;font-variant-numeric:tabular-nums;
+  }
+  #tab-inventory #dailyPhotographerList input[id^="entry-fee-"]:focus{
+    border-color:rgba(52,211,153,.65)!important;box-shadow:0 0 0 3px rgba(16,185,129,.11)!important;
+  }
+  #tab-inventory #dailyPhotographerList label:has(.daily-photog-paid){
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:.4rem!important;min-height:34px!important;margin:0!important;padding:.38rem .5rem!important;
+    border:1px solid rgba(148,163,184,.15)!important;border-radius:.62rem!important;
+    background:rgba(255,255,255,.035)!important;color:#a1a1aa!important;
+    font-size:.61rem!important;font-weight:700!important;white-space:nowrap;
+    transition:background .16s ease,border-color .16s ease,color .16s ease;
+  }
+  #tab-inventory #dailyPhotographerList label:has(.daily-photog-paid:checked){
+    color:#a7f3d0!important;border-color:rgba(52,211,153,.3)!important;background:rgba(16,185,129,.1)!important;
+  }
+  #tab-inventory #dailyPhotographerList .daily-photog-paid{
+    width:.9rem!important;height:.9rem!important;margin:0!important;accent-color:#34d399!important;cursor:pointer;
+  }
+  @media(max-width:520px){
+    #tab-inventory #dailyEntryFormContainer #dailyPhotographerList{grid-template-columns:minmax(0,1fr)!important;gap:.58rem!important}
+    #tab-inventory #dailyEntryFormContainer #dailyPhotographerList>div{
+      grid-template-columns:minmax(0,1fr) minmax(118px,.42fr)!important;
+      gap:.55rem!important;padding:.72rem .72rem!important;border-radius:.85rem!important;
+    }
+    #tab-inventory #dailyPhotographerList>div>label{gap:.5rem!important}
+    #tab-inventory #dailyPhotographerList>div>label>div>div:first-child>span{font-size:.75rem!important}
+    #tab-inventory #dailyPhotographerList>div>label>div>span.flex>span{font-size:.51rem!important;padding:.2rem .32rem!important}
+    #tab-inventory #dailyPhotographerList input[id^="entry-fee-"]{width:72px!important;min-height:34px!important;font-size:.76rem!important}
+    #tab-inventory #dailyPhotographerList>div>div:last-child>div:first-child{padding:.3rem .38rem!important}
+    #tab-inventory #dailyPhotographerList label:has(.daily-photog-paid){min-height:32px!important;font-size:.57rem!important}
+  }
+  @media(max-width:360px){
+    #tab-inventory #dailyEntryFormContainer #dailyPhotographerList>div{grid-template-columns:minmax(0,1fr)!important}
+    #tab-inventory #dailyPhotographerList>div>div:last-child{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(105px,.8fr)!important;align-items:center!important}
+  }
+  @media(prefers-reduced-motion:reduce){#tab-inventory #dailyPhotographerList>div{transition:none!important}#tab-inventory #dailyPhotographerList>div:hover{transform:none}}
+</style>
+
+<style id="viewport-centering-final">
+  /* إطار موحّد في منتصف الشاشة، مع ترك النصوص والحقول باتجاه RTL */
+  #mainContent{
+    width:min(100%,1540px)!important;max-width:1540px!important;
+    margin-inline:auto!important;box-sizing:border-box!important;
+  }
+  #mainContent>nav{
+    width:min(calc(100% - clamp(1rem,2.4vw,2rem)),1480px)!important;
+    max-width:1480px!important;margin-inline:auto!important;
+    inset-inline:auto!important;box-sizing:border-box!important;
+  }
+  #mainContent>.container{
+    width:min(calc(100% - clamp(1rem,3vw,2rem)),1380px)!important;
+    max-width:1380px!important;margin-inline:auto!important;box-sizing:border-box!important;
+  }
+  #mainContent>.container>div[id^="tab-"],#mainContent [id$="FormContainer"]{
+    width:100%!important;max-width:100%!important;margin-inline:auto!important;box-sizing:border-box!important;
+  }
+  #mainContent input:not([type=checkbox]):not([type=radio]),#mainContent select,#mainContent textarea{
+    max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  }
+  @media(max-width:760px){
+    #mainContent>nav{width:calc(100% - 1rem)!important;max-width:720px!important;margin-inline:auto!important}
+    #mainContent>.container{width:calc(100% - 1rem)!important}
+  }
+</style>
+
+<style id="daily-transaction-tools-layout">
+  .daily-transaction-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;align-items:stretch;direction:rtl}
+  .daily-transaction-tool{display:flex;flex-direction:column;gap:.55rem;min-width:0;padding:.85rem;border:1px solid rgba(148,163,184,.16);border-radius:1rem;background:linear-gradient(145deg,rgba(15,23,42,.82),rgba(2,6,23,.62));box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 20px rgba(0,0,0,.12)}
+  .daily-tool-bonus{border-color:rgba(167,139,250,.24);background:linear-gradient(145deg,rgba(76,29,149,.13),rgba(2,6,23,.62))}
+  .daily-tool-gear{border-color:rgba(52,211,153,.2);background:linear-gradient(145deg,rgba(6,78,59,.12),rgba(2,6,23,.62))}
+  .daily-tool-external{border-color:rgba(251,191,36,.22);background:linear-gradient(145deg,rgba(120,53,15,.13),rgba(2,6,23,.62))}
+  .daily-transaction-tool-title{display:flex;align-items:center;gap:.45rem;min-height:1.8rem;margin:0;color:#e4e4e7;font-size:.7rem;font-weight:900;line-height:1.5}
+  .daily-tool-bonus .daily-transaction-tool-title{color:#ddd6fe}.daily-tool-bonus .daily-transaction-tool-title svg{color:#c4b5fd}
+  .daily-tool-gear .daily-transaction-tool-title{color:#a7f3d0}.daily-tool-gear .daily-transaction-tool-title svg{color:#6ee7b7}
+  .daily-tool-external .daily-transaction-tool-title{color:#fde68a}.daily-tool-external .daily-transaction-tool-title svg{color:#fbbf24}
+  .daily-transaction-tool-title svg{width:1rem;height:1rem;flex:none}
+  .daily-transaction-tool-hint{margin:-.35rem 0 0;color:#94a3b8;font-size:.56rem;line-height:1.5}
+  .daily-transaction-tool input,.daily-transaction-tool select{width:100%;min-width:0;min-height:38px;padding:.48rem .58rem;border:1px solid rgba(148,163,184,.18)!important;border-radius:.65rem!important;background:rgba(2,6,23,.58)!important;color:#f8fafc!important;font-size:.63rem!important;box-sizing:border-box}
+  .daily-tool-bonus-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(5rem,.45fr);gap:.45rem}
+  .daily-tool-gear-fields{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(5.2rem,.55fr);gap:.45rem;align-items:center}
+  .daily-tool-external-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(5rem,.55fr) auto;gap:.45rem;align-items:center}
+  .daily-tool-external-fields button,.daily-tool-bonus>button{min-height:38px;padding:.45rem .65rem;border:1px solid rgba(148,163,184,.18);border-radius:.65rem;background:rgba(255,255,255,.06);color:#e4e4e7;font-size:.61rem;font-weight:800;white-space:nowrap;transition:background .18s,border-color .18s}
+  .daily-tool-bonus>button{border-color:rgba(167,139,250,.28);background:rgba(124,58,237,.2);color:#ddd6fe}
+  .daily-tool-external-fields button{border-color:rgba(251,191,36,.25);background:rgba(245,158,11,.12);color:#fde68a}
+  .daily-transaction-tool button:hover{filter:brightness(1.13)}
+  #externalDailyPhotographers{min-width:0}
+  .calendar-entry-action-wrap{margin-top:.85rem;padding-top:.8rem;border-top:1px solid rgba(148,163,184,.13)}
+  .calendar-entry-action{display:flex;align-items:center;justify-content:center;gap:.55rem;width:100%;min-height:44px;padding:.7rem 1rem;border:1px solid rgba(52,211,153,.3);border-radius:.8rem;background:linear-gradient(110deg,rgba(16,185,129,.18),rgba(6,95,70,.24));color:#a7f3d0;font-size:.72rem;font-weight:900;transition:filter .18s,transform .18s}
+  .calendar-entry-action:hover{filter:brightness(1.15);transform:translateY(-1px)}
+  .calendar-entry-action svg{width:1rem;height:1rem}
+  @media(max-width:1050px){.daily-transaction-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:680px){.daily-transaction-tools{grid-template-columns:minmax(0,1fr)}.daily-transaction-tool{padding:.75rem}.daily-tool-gear-fields{grid-template-columns:minmax(0,1fr) minmax(0,.7fr)}.daily-tool-gear-fields #gearRentalNote{grid-column:1/-1}}
+  @media(max-width:390px){.daily-tool-external-fields{grid-template-columns:minmax(0,1fr) minmax(0,.7fr)}.daily-tool-external-fields button{grid-column:1/-1}.daily-tool-bonus-fields{grid-template-columns:minmax(0,1fr) minmax(0,.7fr)}}
+</style>
+
+    <link rel="stylesheet" href="./finance-ui.css">
+    <script src="./finance-core.js"></script>
+    <script src="./finance-ui.js"></script>
 </body>
 </html>
